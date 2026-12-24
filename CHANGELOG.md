@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ### Added
 
+- Added automated post-task Obsidian vault sync (`npm run sync:obsidian` / `scripts/sync-obsidian.mjs` + `scripts/sync-obsidian.test.mjs`): builds and validates `theme.css`, resolves the active Obsidian vault from `obsidian.json` (or `--vault` / `OBSIDIAN_VAULT`), atomically syncs `manifest.json` and `theme.css` to `.obsidian/themes/Yomi Reading/`, and activates `"cssTheme": "Yomi Reading"` in `appearance.json` while preserving all existing settings.
 - Built **Yomi Reading** `v0.1.0` (`manifest.json`, `tokens/palette.json`, modular `src/01-typography.css`–`src/05-style-settings.css`, compiled root `theme.css`, `scripts/build.mjs`, `scripts/check.mjs`, and `preview/index.html`).
   - Pure `#FFFFFF` light and `#000000` (Lights Out) dark monochrome palette inspired by X / Twitter Articles, with zero competing default chromatic accent.
   - Centered `640px` reading column, bold grotesque H1 title, monochrome underlined links, borderless `16px` rounded article media, quiet article-header properties strip, book-style horizontal-rule tables, single-owner monochrome callouts, and calm Live Preview syntax dimming.

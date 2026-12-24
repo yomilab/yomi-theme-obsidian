@@ -11,9 +11,13 @@ Designed for long-form reading, essays, clipped articles, and book highlights wi
 
 ## Install
 
-### Manual (for local testing)
+### Live local sync (automatic)
 
-Copy `manifest.json` and `theme.css` into `<your-vault>/.obsidian/themes/Yomi Reading/`, then enable **Yomi Reading** in **Settings → Appearance → Themes**.
+```bash
+npm run sync:obsidian
+```
+
+Runs `build` + `check`, copies `manifest.json` and `theme.css` into your active Obsidian vault's `.obsidian/themes/Yomi Reading/`, and activates **Yomi Reading** in `appearance.json` (preserving all other appearance settings). Obsidian hot-reloads the updated theme automatically. Pass `--vault <path>` or `OBSIDIAN_VAULT=<path>` to target a specific vault, or `--no-activate` to copy without switching themes.
 
 ### Community Themes
 
