@@ -1,0 +1,112 @@
+{
+  "name": "Yomi Reading",
+  "version": "0.1.0",
+  "homepage": "https://theme.yomilab.app",
+  "typography": {
+    "sans": "'Chirp', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, 'Hiragino Sans', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans CJK JP', sans-serif",
+    "serif": "'Literata', 'Source Serif 4', 'Newsreader', 'Charter', Georgia, 'Hiragino Mincho ProN', 'Noto Serif CJK SC', 'Noto Serif CJK JP', serif",
+    "mono": "'SF Mono', 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace",
+    "bodySize": "17px",
+    "lineHeight": 1.65,
+    "measure": "640px"
+  },
+  "geometry": {
+    "radiusSm": "6px",
+    "radiusMd": "12px",
+    "radiusLg": "14px",
+    "radiusMedia": "16px",
+    "radiusPill": "999px"
+  },
+  "modes": {
+    "light": {
+      "label": "White",
+      "page": "#FFFFFF",
+      "chrome": "#FFFFFF",
+      "well": "#F7F9F9",
+      "wellHover": "#EFF3F4",
+      "rule": "#EFF3F4",
+      "ruleStrong": "#CFD9DE",
+      "ink": "#0F1419",
+      "inkSoft": "#536471",
+      "inkMuted": "#657786",
+      "solid": "#0F1419",
+      "solidHover": "#272C30",
+      "onSolid": "#FFFFFF",
+      "selection": "#DCE3E8",
+      "accentHsl": [0, "0%", "8%"],
+      "shadowAlpha": 0.08,
+      "hoverAlpha": 0.05,
+      "scrollAlpha": 0.16,
+      "scrollActiveAlpha": 0.30,
+      "highlight": {
+        "yellow": "#FEF3B0",
+        "blue": "#D4EAFC",
+        "pink": "#FADCE6",
+        "orange": "#FCE1C2",
+        "green": "#D7F0D4",
+        "mono": "#EAECEF"
+      },
+      "highlightStroke": {
+        "yellow": "#B58900",
+        "blue": "#1D6FA5",
+        "pink": "#B03A6E",
+        "orange": "#B85C14",
+        "green": "#2E7D46",
+        "mono": "#536471"
+      },
+      "syntax": {
+        "keyword": "#B42318",
+        "string": "#25663A",
+        "number": "#7A5B00",
+        "function": "#1D568F",
+        "type": "#5E3E8C",
+        "constant": "#9A4D09"
+      }
+    },
+    "dark": {
+      "label": "Black",
+      "page": "#000000",
+      "chrome": "#000000",
+      "well": "#16181C",
+      "wellHover": "#1D1F23",
+      "rule": "#2F3336",
+      "ruleStrong": "#3E4144",
+      "ink": "#E7E9EA",
+      "inkSoft": "#888E94",
+      "inkMuted": "#71767B",
+      "solid": "#EFF3F4",
+      "solidHover": "#D7DBDC",
+      "onSolid": "#0F1419",
+      "selection": "#2F363D",
+      "accentHsl": [0, "0%", "93%"],
+      "shadowAlpha": 0.48,
+      "hoverAlpha": 0.08,
+      "scrollAlpha": 0.20,
+      "scrollActiveAlpha": 0.34,
+      "highlight": {
+        "yellow": "#4D3E0E",
+        "blue": "#163854",
+        "pink": "#522236",
+        "orange": "#542F10",
+        "green": "#1B4229",
+        "mono": "#272B30"
+      },
+      "highlightStroke": {
+        "yellow": "#D4B44C",
+        "blue": "#6CAEE0",
+        "pink": "#DC85A8",
+        "orange": "#DF9B5C",
+        "green": "#76BD8C",
+        "mono": "#888E94"
+      },
+      "syntax": {
+        "keyword": "#F08A82",
+        "string": "#8FD1A4",
+        "number": "#DCD084",
+        "function": "#8CBDF2",
+        "type": "#C7AEEC",
+        "constant": "#E8AA70"
+      }
+    }
+  }
+}

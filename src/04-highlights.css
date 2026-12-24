@@ -1,0 +1,41 @@
+/* ==========================================================================
+   04. Five Book-Highlight Colors (Kindle / Apple Books / Yomi Highlights)
+   ========================================================================== */
+
+.markdown-rendered mark,
+.cm-s-obsidian span.cm-highlight {
+  background-color: var(--yomi-hl-yellow);
+  color: var(--yomi-ink);
+  border-radius: 3px;
+  padding: 0.06em 0.2em;
+}
+
+.yomi-hl-yellow,
+mark.yomi-hl-yellow {
+  background-color: var(--yomi-hl-yellow);
+  color: var(--yomi-ink);
+}
+
+.yomi-hl-blue,
+mark.yomi-hl-blue {
+  background-color: var(--yomi-hl-blue);
+  color: var(--yomi-ink);
+}
+
+.yomi-hl-pink,
+mark.yomi-hl-pink {
+  background-color: var(--yomi-hl-pink);
+  color: var(--yomi-ink);
+}
+
+.yomi-hl-orange,
+mark.yomi-hl-orange {
+  background-color: var(--yomi-hl-orange);
+  color: var(--yomi-ink);
+}
+
+.yomi-hl-green,
+mark.yomi-hl-green {
+  background-color: var(--yomi-hl-green);
+  color: var(--yomi-ink);
+}

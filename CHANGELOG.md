@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Yomi for Obsidian are documented in this file.
+All notable changes to Yomi Reading are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/).
 
@@ -8,4 +8,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ### Added
 
-- Initial standalone repository scaffold (`manifest.json`, `package.json`, `README.md`, `LICENSE`, `fixtures/reading-sample.md`, and `scripts/check-manifest.mjs`) for the reading-first Obsidian sub-project of Yomi Theme.
+- Built **Yomi Reading** `v0.1.0` (`manifest.json`, `tokens/palette.json`, modular `src/01-typography.css`–`src/05-style-settings.css`, compiled root `theme.css`, `scripts/build.mjs`, `scripts/check.mjs`, and `preview/index.html`).
+  - Pure `#FFFFFF` light and `#000000` (Lights Out) dark monochrome palette inspired by X / Twitter Articles, with zero competing default chromatic accent.
+  - Centered `640px` reading column, bold grotesque H1 title, monochrome underlined links, borderless `16px` rounded article media, quiet article-header properties strip, book-style horizontal-rule tables, single-owner monochrome callouts, and calm Live Preview syntax dimming.
+  - Five book-highlight colors (yellow, blue, pink, orange, green) plus monochrome gray and colored-underline modes via 10 focused Style Settings controls.
+  - Automated `npm test` checks enforcing WCAG contrast ratios, single-source CSS tokens, optical corner clearance, single-owner nested framing, and Style Settings YAML integrity.
+- Initial standalone repository scaffold (`manifest.json`, `package.json`, `README.md`, `LICENSE`, `fixtures/reading-sample.md`).

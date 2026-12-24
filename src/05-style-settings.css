@@ -1,0 +1,137 @@
+/* ==========================================================================
+   05. Focused Style Settings Controls
+   ========================================================================== */
+
+/* Column width presets */
+body.yomi-width-compact { --file-line-width: 580px; }
+body.yomi-width-article { --file-line-width: 640px; }
+body.yomi-width-wide { --file-line-width: 740px; }
+body.yomi-width-full { --file-line-width: 100%; }
+
+/* Line height presets */
+body.yomi-leading-compact { --line-height-normal: 1.5; }
+body.yomi-leading-article { --line-height-normal: 1.65; }
+body.yomi-leading-airy { --line-height-normal: 1.8; }
+
+/* Quiet Focus chrome: gently dim sidebars, ribbon, and status bar until hover */
+body.yomi-focus-chrome .workspace-ribbon,
+body.yomi-focus-chrome .workspace-split.mod-left-split,
+body.yomi-focus-chrome .workspace-split.mod-right-split,
+body.yomi-focus-chrome .status-bar {
+  opacity: 0.22;
+  transition: opacity 200ms ease;
+}
+
+body.yomi-focus-chrome .workspace-ribbon:hover,
+body.yomi-focus-chrome .workspace-split.mod-left-split:hover,
+body.yomi-focus-chrome .workspace-split.mod-right-split:hover,
+body.yomi-focus-chrome .workspace-split.mod-left-split:focus-within,
+body.yomi-focus-chrome .workspace-split.mod-right-split:focus-within,
+body.yomi-focus-chrome .status-bar:hover {
+  opacity: 1;
+}
+
+/* Properties visibility in Reading View */
+body.yomi-props-hidden .markdown-preview-view .metadata-container {
+  display: none;
+}
+
+body.yomi-props-default .metadata-properties-heading {
+  display: flex;
+}
+
+/* Typography style presets */
+body.yomi-font-serif {
+  --font-text-theme: var(--yomi-font-serif);
+}
+
+body.yomi-font-obsidian {
+  --font-interface-theme: initial;
+  --font-text-theme: initial;
+}
+
+/* Title alignment */
+body.yomi-title-center .inline-title,
+body.yomi-title-center .markdown-rendered h1:first-child {
+  text-align: center;
+}
+
+/* Link underline preference */
+body.yomi-links-hover .markdown-rendered a,
+body.yomi-links-hover .markdown-rendered a.internal-link,
+body.yomi-links-hover .markdown-rendered a.external-link {
+  text-decoration-color: transparent;
+}
+
+body.yomi-links-hover .markdown-rendered a:hover,
+body.yomi-links-hover .markdown-rendered a.internal-link:hover,
+body.yomi-links-hover .markdown-rendered a.external-link:hover {
+  text-decoration-color: var(--yomi-ink);
+}
+
+/* Highlight presentation modes */
+body.yomi-hl-underline .markdown-rendered mark,
+body.yomi-hl-underline .cm-s-obsidian span.cm-highlight {
+  background-color: transparent;
+  border-radius: 0;
+  padding: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: var(--yomi-hl-stroke-yellow);
+}
+
+body.yomi-hl-underline mark.yomi-hl-blue,
+body.yomi-hl-underline .yomi-hl-blue {
+  background-color: transparent;
+  text-decoration-color: var(--yomi-hl-stroke-blue);
+}
+
+body.yomi-hl-underline mark.yomi-hl-pink,
+body.yomi-hl-underline .yomi-hl-pink {
+  background-color: transparent;
+  text-decoration-color: var(--yomi-hl-stroke-pink);
+}
+
+body.yomi-hl-underline mark.yomi-hl-orange,
+body.yomi-hl-underline .yomi-hl-orange {
+  background-color: transparent;
+  text-decoration-color: var(--yomi-hl-stroke-orange);
+}
+
+body.yomi-hl-underline mark.yomi-hl-green,
+body.yomi-hl-underline .yomi-hl-green {
+  background-color: transparent;
+  text-decoration-color: var(--yomi-hl-stroke-green);
+}
+
+body.yomi-hl-mono .markdown-rendered mark,
+body.yomi-hl-mono .cm-s-obsidian span.cm-highlight,
+body.yomi-hl-mono mark.yomi-hl-yellow,
+body.yomi-hl-mono mark.yomi-hl-blue,
+body.yomi-hl-mono mark.yomi-hl-pink,
+body.yomi-hl-mono mark.yomi-hl-orange,
+body.yomi-hl-mono mark.yomi-hl-green,
+body.yomi-hl-mono .yomi-hl-yellow,
+body.yomi-hl-mono .yomi-hl-blue,
+body.yomi-hl-mono .yomi-hl-pink,
+body.yomi-hl-mono .yomi-hl-orange,
+body.yomi-hl-mono .yomi-hl-green {
+  background-color: var(--yomi-hl-mono);
+  color: var(--yomi-ink);
+}
+
+/* Image corner radius options */
+body.yomi-media-subtle { --yomi-media-radius: 8px; }
+body.yomi-media-square { --yomi-media-radius: 0px; }
+
+/* Optional soft-tinted code syntax mode */
+body.yomi-code-tinted {
+  --code-keyword: var(--yomi-syn-keyword);
+  --code-string: var(--yomi-syn-string);
+  --code-value: var(--yomi-syn-number);
+  --code-function: var(--yomi-syn-function);
+  --code-tag: var(--yomi-syn-type);
+  --code-property: var(--yomi-syn-function);
+  --code-important: var(--yomi-syn-constant);
+}

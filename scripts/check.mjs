@@ -1,0 +1,199 @@
+#!/usr/bin/env node
+// Automated fitness function for Yomi Reading:
+// 1. Validates manifest.json (Obsidian Community Theme invariants)
+// 2. Verifies WCAG contrast invariants across Light & Dark palettes
+// 3. Verifies theme.css is up to date with tokens/palette.json + src/*.css
+// 4. Enforces single-source tokens (no raw hex/rgb/hsl literals in src/*.css)
+// 5. Enforces optical corner clearance (p >= ceil(0.293 * R + 4.2)) & bans pill radii on multi-row containers
+// 6. Enforces single-owner nested-framing resets (callout pre, blockquote callout, embedded notes)
+// 7. Validates embedded Style Settings @settings metadata
+
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { checkPaletteContrasts, compileTheme, root } from './build.mjs';
+
+const failures = [];
+const pass = (label) => console.log(`  PASS  ${label}`);
+const fail = (label) => failures.push(label);
+
+// 1. Manifest check
+const manifest = JSON.parse(readFileSync(join(root, 'manifest.json'), 'utf8'));
+const palette = JSON.parse(readFileSync(join(root, 'tokens/palette.json'), 'utf8'));
+const semver = /^\d+\.\d+\.\d+$/;
+
+for (const key of ['name', 'version', 'minAppVersion', 'author', 'authorUrl']) {
+  if (typeof manifest[key] !== 'string' || !manifest[key].trim()) {
+    fail(`manifest.json: "${key}" must be a non-empty string`);
+  }
+}
+if (!semver.test(manifest.version)) fail(`manifest.json: invalid semver version "${manifest.version}"`);
+if (!semver.test(manifest.minAppVersion)) fail(`manifest.json: invalid semver minAppVersion "${manifest.minAppVersion}"`);
+if (!/^https:\/\//.test(manifest.authorUrl)) fail(`manifest.json: authorUrl must use https://`);
+if (manifest.version !== palette.version) fail(`version mismatch: manifest.json (${manifest.version}) != palette.json (${palette.version})`);
+if (!failures.length) pass(`manifest.json (${manifest.name} v${manifest.version}, minAppVersion ${manifest.minAppVersion})`);
+
+// 2. Contrast gate
+const contrastProblems = checkPaletteContrasts(palette);
+if (contrastProblems.length) {
+  for (const p of contrastProblems) fail(`contrast: ${p}`);
+} else {
+  pass('WCAG contrast invariants (Light + Dark: ink >= 7:1, soft >= 4.5:1, muted >= 3:1, highlights >= 4.5:1, solid >= 7:1)');
+}
+
+// 3. Build freshness
+const expectedCss = compileTheme();
+let actualCss = '';
+try {
+  actualCss = readFileSync(join(root, 'theme.css'), 'utf8');
+} catch {
+  fail('theme.css does not exist — run `npm run build`');
+}
+if (actualCss && actualCss !== expectedCss) {
+  fail('theme.css is out of date with tokens/palette.json or src/*.css — run `npm run build`');
+} else if (actualCss) {
+  pass('theme.css matches deterministic build output');
+}
+
+// 4. Single-source token lint (no raw colors in src/*.css)
+const srcDir = join(root, 'src');
+const srcFiles = readdirSync(srcDir).filter((f) => f.endsWith('.css')).sort();
+const rawColorRe = /(#[0-9a-fA-F]{3,8}\b|\brgba?\s*\(|\bhsla?\s*\()/g;
+let tokenViolations = 0;
+for (const file of srcFiles) {
+  const text = readFileSync(join(srcDir, file), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const matches = text.match(rawColorRe);
+  if (matches) {
+    tokenViolations += matches.length;
+    fail(`src/${file}: raw color literal(s) found (${[...new Set(matches)].join(', ')}); use --yomi-* tokens`);
+  }
+}
+if (tokenViolations === 0) pass('single-source token lint (0 raw color literals in src/*.css)');
+
+// 5. Optical corner clearance & multi-row capsule ban
+const radiusTokenPx = {
+  'var(--yomi-radius-sm)': parseFloat(palette.geometry.radiusSm),
+  'var(--yomi-radius-md)': parseFloat(palette.geometry.radiusMd),
+  'var(--yomi-radius-lg)': parseFloat(palette.geometry.radiusLg),
+  'var(--yomi-radius-media)': parseFloat(palette.geometry.radiusMedia),
+  'var(--yomi-media-radius)': parseFloat(palette.geometry.radiusMedia),
+  'var(--yomi-radius-pill)': parseFloat(palette.geometry.radiusPill),
+};
+
+const parsePx = (val) => {
+  const trimmed = val.trim();
+  if (trimmed in radiusTokenPx) return radiusTokenPx[trimmed];
+  const m = trimmed.match(/^(\d+(?:\.\d+)?)px$/);
+  return m ? parseFloat(m[1]) : null;
+};
+
+const minPaddingPx = (val) => {
+  const parts = val.trim().split(/\s+/).map(parsePx).filter((n) => n !== null);
+  return parts.length ? Math.min(...parts) : null;
+};
+
+const multiRowSelectors = [
+  '.callout',
+  '.markdown-rendered pre',
+  '.modal',
+  '.prompt',
+  '.menu',
+  '.suggestion-container',
+  '.nav-file-title',
+  '.nav-folder-title',
+  '.tree-item-self',
+  '.markdown-embed',
+  '.suggestion-item',
+];
+
+let geometryViolations = 0;
+const ruleRe = /([^{}]+)\{([^{}]+)\}/g;
+for (const file of srcFiles) {
+  const text = readFileSync(join(srcDir, file), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const [, rawSel, body] of text.matchAll(ruleRe)) {
+    const sel = rawSel.trim().replace(/\s+/g, ' ');
+    const rMatch = body.match(/border-radius\s*:\s*([^;]+);/);
+    if (!rMatch) continue;
+    const radius = parsePx(rMatch[1]);
+    if (radius === null) continue;
+
+    // Ban capsule/pill radius on multi-row containers
+    if (radius >= 99) {
+      const hitMultiRow = multiRowSelectors.some((s) => sel.includes(s));
+      if (hitMultiRow) {
+        geometryViolations++;
+        fail(`src/${file}: capsule radius (${radius}px) forbidden on multi-row container "${sel}"`);
+      }
+      continue;
+    }
+
+    // Check optical corner clearance when explicit padding is present on a rounded container
+    const pMatch = body.match(/(?:^|;)\s*padding\s*:\s*([^;]+);/);
+    if (pMatch && radius >= 6) {
+      const minPad = minPaddingPx(pMatch[1]);
+      const required = Math.ceil(0.293 * radius + 4.2);
+      if (minPad !== null && minPad < required) {
+        // Ignore single-line horizontal controls (tabs/buttons/inputs with explicit height <= 40px or top/bottom 4-6px)
+        const isCompactSingleLine =
+          sel.includes('workspace-tab-header') ||
+          sel.includes('input[') ||
+          sel.includes('select.dropdown') ||
+          sel.includes('menu-item') ||
+          sel.includes('nav-file-title') ||
+          sel.includes('nav-folder-title') ||
+          sel.includes('tree-item-self');
+        if (!isCompactSingleLine) {
+          geometryViolations++;
+          fail(`src/${file}: "${sel}" padding (${minPad}px) < optical clearance ${required}px for radius ${radius}px`);
+        }
+      }
+    }
+  }
+}
+if (geometryViolations === 0) pass('optical corner clearance & multi-row capsule ban');
+
+// 6. Single-owner nested-framing lint
+const readingElementsCss = readFileSync(join(srcDir, '03-reading-elements.css'), 'utf8');
+for (const requiredSelector of ['.markdown-rendered .callout pre', 'blockquote .callout', '.markdown-embed .markdown-embed-content']) {
+  if (!readingElementsCss.includes(requiredSelector)) {
+    fail(`src/03-reading-elements.css: missing single-owner nested reset for "${requiredSelector}"`);
+  }
+}
+const basePreIdx = readingElementsCss.indexOf('.markdown-rendered pre {');
+const nestedPreIdx = readingElementsCss.indexOf('.markdown-rendered .callout pre');
+if (basePreIdx !== -1 && nestedPreIdx !== -1 && nestedPreIdx < basePreIdx) {
+  fail('src/03-reading-elements.css: nested .callout pre reset must appear after base .markdown-rendered pre rule');
+}
+if (!failures.some((f) => f.includes('nested'))) {
+  pass('single-owner nested-framing resets present & ordered after base rules');
+}
+
+// 7. Style Settings YAML header validation
+const settingsMatch = actualCss.match(/\/\*\s*@settings([\s\S]*?)\*\//);
+if (!settingsMatch) {
+  fail('theme.css: missing /* @settings ... */ Style Settings block');
+} else {
+  const yaml = settingsMatch[1];
+  const hasName = new RegExp(`^name:\\s*${manifest.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*$`, 'm').test(yaml);
+  const hasId = /^id:\s*yomi-reading\s*$/m.test(yaml);
+  const ids = [...yaml.matchAll(/^\s*-\s+id:\s*([a-z0-9-]+)\s*$/gm)].map((m) => m[1]);
+  const types = [...yaml.matchAll(/^\s+type:\s*([a-z-]+)\s*$/gm)].map((m) => m[1]);
+  const validTypes = new Set(['heading', 'class-toggle', 'class-select']);
+
+  if (!hasName) fail('Style Settings: name must match manifest.json name');
+  if (!hasId) fail('Style Settings: id must be yomi-reading');
+  if (ids.length < 10) fail(`Style Settings: expected >= 10 entries, found ${ids.length}`);
+  if (new Set(ids).size !== ids.length) fail('Style Settings: duplicate setting ids found');
+  for (const t of types) {
+    if (!validTypes.has(t)) fail(`Style Settings: unexpected type "${t}"`);
+  }
+  if (!failures.some((f) => f.startsWith('Style Settings:'))) {
+    pass(`Style Settings metadata valid (${ids.length} entries, 0 duplicate ids)`);
+  }
+}
+
+if (failures.length) {
+  console.error('\nChecks failed:\n  - ' + failures.join('\n  - '));
+  process.exit(1);
+}
+
+console.log('\nAll Yomi Reading checks passed.');

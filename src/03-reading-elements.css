@@ -1,0 +1,299 @@
+/* ==========================================================================
+   03. Reading Elements: Links, Media, Properties, Quotes, Callouts, Code
+   ========================================================================== */
+
+/* Prose links: pure monochrome body ink with crisp underline (X Articles) */
+.markdown-rendered a,
+.markdown-rendered a.internal-link,
+.markdown-rendered a.external-link,
+.cm-s-obsidian span.cm-hmd-internal-link,
+.cm-s-obsidian span.cm-link,
+.cm-s-obsidian span.cm-url {
+  color: var(--yomi-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--yomi-link-underline);
+  background-image: none;
+  padding-inline-end: 0;
+  transition: text-decoration-color 140ms ease, opacity 140ms ease;
+}
+
+.markdown-rendered a:hover,
+.markdown-rendered a.internal-link:hover,
+.markdown-rendered a.external-link:hover,
+.cm-s-obsidian span.cm-hmd-internal-link:hover,
+.cm-s-obsidian span.cm-link:hover {
+  color: var(--yomi-ink);
+  text-decoration-color: var(--yomi-ink);
+  text-decoration-thickness: 1.5px;
+}
+
+.markdown-rendered a.internal-link.is-unresolved,
+.cm-s-obsidian .is-unresolved .cm-hmd-internal-link {
+  color: var(--yomi-ink-muted);
+  text-decoration-style: dashed;
+  text-decoration-color: var(--yomi-rule-strong);
+  opacity: 1;
+}
+
+/* Borderless rounded article imagery (matches X Articles hero media) */
+.markdown-rendered img,
+.markdown-source-view.mod-cm6 img {
+  display: block;
+  border-radius: var(--yomi-media-radius);
+  margin: 1.75em auto;
+  border: none;
+  box-shadow: none;
+}
+
+/* Properties / Frontmatter: compact byline strip separated by a 1px hairline */
+.metadata-container {
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid var(--yomi-rule);
+  border-radius: 0;
+  padding: 0 0 14px 0;
+  margin-bottom: 1.75em;
+  color: var(--yomi-ink-soft);
+}
+
+.metadata-properties-heading {
+  display: none;
+}
+
+.metadata-property {
+  border-radius: 0;
+  padding: 4px 0;
+}
+
+.metadata-property-key {
+  color: var(--yomi-ink-muted);
+  font-size: 0.875rem;
+}
+
+.metadata-property-value {
+  color: var(--yomi-ink-soft);
+  font-size: 0.875rem;
+}
+
+/* Horizontal rules */
+.markdown-rendered hr {
+  border: none;
+  border-top: 1px solid var(--yomi-rule);
+  margin: 2em 0;
+}
+
+/* Blockquotes: quiet editorial left bar, no boxed card chrome */
+.markdown-rendered blockquote {
+  background-color: transparent;
+  border: none;
+  border-inline-start: 3px solid var(--yomi-rule-strong);
+  border-radius: 0;
+  margin: 1.5em 0;
+  padding: 0.15em 0 0.15em 1.15em;
+  color: var(--yomi-ink-soft);
+  font-style: normal;
+}
+
+.markdown-rendered blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* Callouts: single-owner quiet monochrome well with optical corner clearance */
+.callout {
+  background-color: var(--yomi-well);
+  border: 1px solid var(--yomi-rule);
+  border-radius: var(--yomi-radius-md);
+  padding: 16px 18px;
+  margin: 1.5em 0;
+  box-shadow: none;
+  mix-blend-mode: normal;
+}
+
+.callout-title {
+  color: var(--yomi-ink);
+  font-weight: 700;
+  gap: 8px;
+  padding: 0;
+  background-color: transparent;
+}
+
+.callout-icon svg {
+  color: var(--yomi-ink-soft);
+}
+
+.callout-content {
+  color: var(--yomi-ink-soft);
+  padding: 8px 0 0 0;
+  background-color: transparent;
+}
+
+.callout-content > :first-child {
+  margin-top: 0;
+}
+
+.callout-content > :last-child {
+  margin-bottom: 0;
+}
+
+/* Embedded notes: single hairline left rule, never nested card-in-card */
+.markdown-embed,
+.internal-embed.markdown-embed {
+  background-color: transparent;
+  border: none;
+  border-inline-start: 2px solid var(--yomi-rule-strong);
+  border-radius: 0;
+  padding: 4px 0 4px 16px;
+  margin: 1.5em 0;
+  box-shadow: none;
+}
+
+.markdown-embed-title {
+  color: var(--yomi-ink);
+  font-weight: 700;
+  margin-bottom: 0.4em;
+}
+
+/* Editorial book-style tables: horizontal rules only, zero cell cages */
+.markdown-rendered table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.6em 0;
+  border-top: 1px solid var(--yomi-rule-strong);
+  border-bottom: 1px solid var(--yomi-rule-strong);
+  font-size: 0.94em;
+}
+
+.markdown-rendered th,
+.markdown-rendered td {
+  border: none;
+  border-bottom: 1px solid var(--yomi-rule);
+  padding: 10px 12px;
+  text-align: start;
+}
+
+.markdown-rendered th {
+  color: var(--yomi-ink);
+  font-weight: 700;
+  border-bottom: 1px solid var(--yomi-rule-strong);
+  background-color: transparent;
+}
+
+.markdown-rendered tr:last-child td {
+  border-bottom: none;
+}
+
+/* Code blocks and inline code: quiet monochrome well */
+.markdown-rendered code {
+  font-family: var(--font-monospace-theme);
+  font-size: 0.875em;
+  background-color: var(--yomi-well);
+  color: var(--yomi-ink);
+  border-radius: var(--yomi-radius-sm);
+  padding: 0.14em 0.42em;
+}
+
+.markdown-rendered pre {
+  background-color: var(--yomi-well);
+  border: 1px solid var(--yomi-rule);
+  border-radius: var(--yomi-radius-md);
+  padding: 16px 18px;
+  margin: 1.5em 0;
+  overflow-x: auto;
+  box-shadow: none;
+}
+
+.markdown-rendered pre > code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.875em;
+  line-height: 1.6;
+}
+
+/* Single-owner nesting resets (placed after base rules to win cleanly) */
+.markdown-rendered .callout pre,
+.callout pre,
+.markdown-rendered .callout blockquote,
+.markdown-rendered blockquote .callout,
+.markdown-embed .markdown-embed-content {
+  border: none;
+  box-shadow: none;
+  background-color: transparent;
+}
+
+.markdown-rendered .callout pre,
+.callout pre {
+  border-radius: var(--yomi-radius-sm);
+  padding: 12px 14px;
+  margin: 0.85em 0 0 0;
+  background-color: var(--yomi-page);
+}
+
+.markdown-rendered blockquote .callout,
+blockquote .callout {
+  padding: 10px 12px;
+  border-radius: var(--yomi-radius-sm);
+  border-inline-start: 2px solid var(--yomi-rule-strong);
+}
+
+/* Quiet single-line tag pills */
+a.tag,
+.cm-s-obsidian span.cm-hashtag {
+  background-color: var(--yomi-well);
+  color: var(--yomi-ink-soft);
+  border: 1px solid var(--yomi-rule);
+  border-radius: var(--yomi-radius-pill);
+  padding: 2px 10px;
+  font-size: 0.82em;
+  text-decoration: none;
+  line-height: 1.4;
+}
+
+a.tag:hover {
+  color: var(--yomi-ink);
+  background-color: var(--yomi-well-hover);
+  text-decoration: none;
+}
+
+/* Footnotes */
+.markdown-rendered .footnotes {
+  margin-top: 2.5em;
+  padding-top: 1.25em;
+  border-top: 1px solid var(--yomi-rule);
+  font-size: 0.9em;
+  color: var(--yomi-ink-soft);
+}
+
+.markdown-rendered .footnotes hr {
+  display: none;
+}
+
+.markdown-rendered sup.footnote-ref a {
+  text-decoration: none;
+  color: var(--yomi-ink-soft);
+  font-weight: 600;
+  padding-inline: 2px;
+}
+
+.markdown-rendered sup.footnote-ref a:hover {
+  color: var(--yomi-ink);
+  text-decoration: underline;
+}
+
+/* Live Preview calm syntax markers */
+.cm-s-obsidian .cm-formatting,
+.cm-s-obsidian .cm-formatting-header,
+.cm-s-obsidian .cm-formatting-strong,
+.cm-s-obsidian .cm-formatting-em,
+.cm-s-obsidian .cm-formatting-link,
+.cm-s-obsidian .cm-formatting-highlight {
+  color: var(--yomi-ink-muted);
+}
+
+/* Mobile & narrow split panes keep comfortable optical margins */
+.is-mobile .markdown-preview-view,
+.is-mobile .markdown-source-view.mod-cm6 .cm-scroller {
+  padding-inline: 18px;
+}

@@ -1,0 +1,156 @@
+/* ==========================================================================
+   01. Typography & Centered Reading Measure (X Articles Rhythm)
+   ========================================================================== */
+
+body {
+  --font-interface-theme: var(--yomi-font-sans);
+  --font-text-theme: var(--yomi-font-sans);
+  --font-monospace-theme: var(--yomi-font-mono);
+
+  --font-text-size: var(--yomi-body-size);
+  --line-height-normal: var(--yomi-line-height);
+  --line-height-tight: 1.3;
+  --file-line-width: var(--yomi-measure);
+  --file-margins: clamp(24px, 4vw, 48px) clamp(20px, 4vw, 36px);
+
+  --p-spacing: 1.25em;
+  --list-spacing: 0.45em;
+  --list-indent: 1.6em;
+
+  /* Strictly monochrome heading hierarchy */
+  --inline-title-font: var(--font-text-theme);
+  --inline-title-size: 2.125rem;
+  --inline-title-weight: 800;
+  --inline-title-line-height: 1.18;
+  --inline-title-color: var(--yomi-ink);
+  --inline-title-margin-bottom: 0.55em;
+
+  --h1-font: var(--font-text-theme);
+  --h2-font: var(--font-text-theme);
+  --h3-font: var(--font-text-theme);
+  --h4-font: var(--font-text-theme);
+  --h5-font: var(--font-text-theme);
+  --h6-font: var(--font-text-theme);
+
+  --h1-size: 2rem;
+  --h2-size: 1.5rem;
+  --h3-size: 1.22rem;
+  --h4-size: 1.0625rem;
+  --h5-size: 0.9375rem;
+  --h6-size: 0.875rem;
+
+  --h1-weight: 800;
+  --h2-weight: 700;
+  --h3-weight: 700;
+  --h4-weight: 700;
+  --h5-weight: 600;
+  --h6-weight: 600;
+
+  --h1-line-height: 1.18;
+  --h2-line-height: 1.28;
+  --h3-line-height: 1.32;
+  --h4-line-height: 1.4;
+  --h5-line-height: 1.45;
+  --h6-line-height: 1.45;
+
+  --h1-color: var(--yomi-ink);
+  --h2-color: var(--yomi-ink);
+  --h3-color: var(--yomi-ink);
+  --h4-color: var(--yomi-ink);
+  --h5-color: var(--yomi-ink-soft);
+  --h6-color: var(--yomi-ink-soft);
+
+  --bold-weight: 700;
+  --bold-color: var(--yomi-ink);
+  --italic-color: var(--yomi-ink);
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.inline-title,
+.markdown-rendered h1,
+.HyperMD-header-1 {
+  letter-spacing: -0.028em;
+}
+
+.markdown-rendered h2,
+.HyperMD-header-2 {
+  letter-spacing: -0.02em;
+}
+
+.markdown-rendered h3,
+.HyperMD-header-3 {
+  letter-spacing: -0.014em;
+}
+
+.markdown-rendered h1 {
+  margin-top: 1.8em;
+  margin-bottom: 0.65em;
+}
+
+.markdown-rendered h2 {
+  margin-top: 2.1em;
+  margin-bottom: 0.6em;
+}
+
+.markdown-rendered h3 {
+  margin-top: 1.75em;
+  margin-bottom: 0.5em;
+}
+
+.markdown-rendered h4,
+.markdown-rendered h5,
+.markdown-rendered h6 {
+  margin-top: 1.45em;
+  margin-bottom: 0.45em;
+}
+
+.markdown-rendered h1:first-child,
+.markdown-rendered h2:first-child {
+  margin-top: 0;
+}
+
+.markdown-preview-view,
+.markdown-source-view.mod-cm6 .cm-content {
+  font-size: var(--font-text-size);
+  line-height: var(--line-height-normal);
+  color: var(--yomi-ink);
+}
+
+.markdown-rendered p {
+  margin-top: 0;
+  margin-bottom: var(--p-spacing);
+}
+
+.markdown-rendered strong,
+.cm-strong {
+  font-weight: var(--bold-weight);
+  color: var(--yomi-ink);
+}
+
+.markdown-rendered ul,
+.markdown-rendered ol {
+  padding-inline-start: var(--list-indent);
+  margin-bottom: var(--p-spacing);
+}
+
+.markdown-rendered li {
+  margin-bottom: var(--list-spacing);
+}
+
+.markdown-rendered li > p {
+  margin-bottom: 0.45em;
+}
+
+.markdown-rendered li::marker {
+  color: var(--yomi-ink-soft);
+}
+
+/* Readable column enforcement in Reading View and Live Preview */
+.markdown-preview-view.is-readable-line-width .markdown-preview-sizer,
+.markdown-source-view.mod-cm6.is-readable-line-width .cm-sizer {
+  max-width: var(--file-line-width);
+  margin-inline: auto;
+}

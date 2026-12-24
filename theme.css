@@ -1,0 +1,1229 @@
+/* Yomi Reading 0.1.0 — generated from tokens/palette.json + src/*.css.
+   Do not edit theme.css by hand; run `npm run build`.
+   https://theme.yomilab.app */
+
+/* @settings
+name: Yomi Reading
+id: yomi-reading
+settings:
+  - id: yomi-section-layout
+    title: Reading Layout
+    type: heading
+    level: 2
+  - id: yomi-width
+    title: Column width
+    description: Centered reading column width (default matches X Articles at 640px).
+    type: class-select
+    default: yomi-width-article
+    options:
+      - label: Compact (580px)
+        value: yomi-width-compact
+      - label: Article (640px)
+        value: yomi-width-article
+      - label: Wide (740px)
+        value: yomi-width-wide
+      - label: Full width
+        value: yomi-width-full
+  - id: yomi-leading
+    title: Line height
+    type: class-select
+    default: yomi-leading-article
+    options:
+      - label: Compact (1.5)
+        value: yomi-leading-compact
+      - label: Article (1.65)
+        value: yomi-leading-article
+      - label: Airy (1.8)
+        value: yomi-leading-airy
+  - id: yomi-focus-chrome
+    title: Quiet Focus chrome
+    description: Gently dims sidebars, ribbon, and status bar until hovered.
+    type: class-toggle
+    default: false
+  - id: yomi-props
+    title: Properties in Reading View
+    type: class-select
+    default: yomi-props-quiet
+    options:
+      - label: Quiet article header
+        value: yomi-props-quiet
+      - label: Hidden in Reading View
+        value: yomi-props-hidden
+      - label: Obsidian default
+        value: yomi-props-default
+  - id: yomi-section-typography
+    title: Typography
+    type: heading
+    level: 2
+  - id: yomi-font
+    title: Font style
+    type: class-select
+    default: yomi-font-sans
+    options:
+      - label: Editorial Sans (X Articles)
+        value: yomi-font-sans
+      - label: Book Serif
+        value: yomi-font-serif
+      - label: Obsidian default
+        value: yomi-font-obsidian
+  - id: yomi-title-center
+    title: Center note title
+    type: class-toggle
+    default: false
+  - id: yomi-links-hover
+    title: Underline links only on hover
+    description: Off keeps monochrome underlined links like X Articles.
+    type: class-toggle
+    default: false
+  - id: yomi-section-elements
+    title: Reading Elements & Highlights
+    type: heading
+    level: 2
+  - id: yomi-hl-style
+    title: Highlight style
+    type: class-select
+    default: yomi-hl-wash
+    options:
+      - label: Soft book wash
+        value: yomi-hl-wash
+      - label: Colored underline
+        value: yomi-hl-underline
+      - label: Monochrome gray
+        value: yomi-hl-mono
+  - id: yomi-media
+    title: Image corners
+    type: class-select
+    default: yomi-media-rounded
+    options:
+      - label: Rounded (16px)
+        value: yomi-media-rounded
+      - label: Subtle (8px)
+        value: yomi-media-subtle
+      - label: Square (0px)
+        value: yomi-media-square
+  - id: yomi-code-tinted
+    title: Soft-tinted code syntax
+    description: Off keeps calm monochrome syntax inside code blocks.
+    type: class-toggle
+    default: false
+*/
+
+:root {
+  --yomi-font-sans: 'Chirp', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, 'Hiragino Sans', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans CJK JP', sans-serif;
+  --yomi-font-serif: 'Literata', 'Source Serif 4', 'Newsreader', 'Charter', Georgia, 'Hiragino Mincho ProN', 'Noto Serif CJK SC', 'Noto Serif CJK JP', serif;
+  --yomi-font-mono: 'SF Mono', 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+  --yomi-body-size: 17px;
+  --yomi-line-height: 1.65;
+  --yomi-measure: 640px;
+  --yomi-radius-sm: 6px;
+  --yomi-radius-md: 12px;
+  --yomi-radius-lg: 14px;
+  --yomi-radius-media: 16px;
+  --yomi-media-radius: 16px;
+  --yomi-radius-pill: 999px;
+}
+
+.theme-light {
+  color-scheme: light;
+  --yomi-page: #FFFFFF;
+  --yomi-chrome: #FFFFFF;
+  --yomi-well: #F7F9F9;
+  --yomi-well-hover: #EFF3F4;
+  --yomi-rule: #EFF3F4;
+  --yomi-rule-strong: #CFD9DE;
+  --yomi-ink: #0F1419;
+  --yomi-ink-soft: #536471;
+  --yomi-ink-muted: #657786;
+  --yomi-solid: #0F1419;
+  --yomi-solid-hover: #272C30;
+  --yomi-on-solid: #FFFFFF;
+  --yomi-selection: #DCE3E8;
+  --yomi-link-underline: #0F14198C;
+  --yomi-shadow: #00000014;
+  --yomi-hl-yellow: #FEF3B0;
+  --yomi-hl-blue: #D4EAFC;
+  --yomi-hl-pink: #FADCE6;
+  --yomi-hl-orange: #FCE1C2;
+  --yomi-hl-green: #D7F0D4;
+  --yomi-hl-mono: #EAECEF;
+  --yomi-hl-stroke-yellow: #B58900;
+  --yomi-hl-stroke-blue: #1D6FA5;
+  --yomi-hl-stroke-pink: #B03A6E;
+  --yomi-hl-stroke-orange: #B85C14;
+  --yomi-hl-stroke-green: #2E7D46;
+  --yomi-syn-keyword: #B42318;
+  --yomi-syn-string: #25663A;
+  --yomi-syn-number: #7A5B00;
+  --yomi-syn-function: #1D568F;
+  --yomi-syn-type: #5E3E8C;
+  --yomi-syn-constant: #9A4D09;
+  --accent-h: 0;
+  --accent-s: 0%;
+  --accent-l: 8%;
+  --color-accent: #0F1419;
+  --color-accent-1: #0F1419;
+  --color-accent-2: #272C30;
+  --background-primary: #FFFFFF;
+  --background-primary-alt: #F7F9F9;
+  --background-secondary: #FFFFFF;
+  --background-secondary-alt: #F7F9F9;
+  --background-modifier-border: #EFF3F4;
+  --background-modifier-border-hover: #CFD9DE;
+  --background-modifier-border-focus: #0F1419;
+  --background-modifier-hover: #0F14190D;
+  --background-modifier-active-hover: #EFF3F4;
+  --background-modifier-form-field: #F7F9F9;
+  --background-modifier-box-shadow: #00000014;
+  --text-normal: #0F1419;
+  --text-muted: #536471;
+  --text-faint: #657786;
+  --text-accent: #0F1419;
+  --text-accent-hover: #536471;
+  --text-on-accent: #FFFFFF;
+  --text-selection: #DCE3E8;
+  --text-highlight-bg: #FEF3B0;
+  --text-highlight-bg-active: #FCE1C2;
+  --caret-color: #0F1419;
+  --interactive-normal: #F7F9F9;
+  --interactive-hover: #EFF3F4;
+  --interactive-accent: #0F1419;
+  --interactive-accent-hover: #272C30;
+  --link-color: #0F1419;
+  --link-color-hover: #0F1419;
+  --link-external-color: #0F1419;
+  --link-external-color-hover: #0F1419;
+  --link-unresolved-color: #657786;
+  --link-decoration: underline;
+  --link-decoration-hover: underline;
+  --link-external-decoration: underline;
+  --link-external-decoration-hover: underline;
+  --blockquote-border-color: #CFD9DE;
+  --blockquote-color: #536471;
+  --hr-color: #EFF3F4;
+  --divider-color: #EFF3F4;
+  --divider-color-hover: #CFD9DE;
+  --table-border-color: #EFF3F4;
+  --tag-color: #536471;
+  --tag-color-hover: #0F1419;
+  --tag-background: #F7F9F9;
+  --tag-background-hover: #EFF3F4;
+  --checkbox-color: #0F1419;
+  --checkbox-color-hover: #272C30;
+  --checkbox-marker-color: #FFFFFF;
+  --code-background: #F7F9F9;
+  --code-normal: #0F1419;
+  --code-comment: #657786;
+  --code-keyword: #0F1419;
+  --code-string: #536471;
+  --code-value: #536471;
+  --code-function: #0F1419;
+  --code-tag: #0F1419;
+  --code-property: #536471;
+  --code-important: #0F1419;
+  --titlebar-background: #FFFFFF;
+  --titlebar-background-focused: #FFFFFF;
+  --titlebar-text-color: #536471;
+  --titlebar-text-color-focused: #0F1419;
+  --ribbon-background: #FFFFFF;
+  --ribbon-background-collapsed: #FFFFFF;
+  --tab-container-background: #FFFFFF;
+  --tab-background-active: #F7F9F9;
+  --tab-text-color: #657786;
+  --tab-text-color-active: #0F1419;
+  --tab-text-color-focused-active: #0F1419;
+  --nav-item-color: #536471;
+  --nav-item-color-hover: #0F1419;
+  --nav-item-color-active: #0F1419;
+  --nav-item-background-hover: #EFF3F4;
+  --nav-item-background-active: #F7F9F9;
+  --icon-color: #657786;
+  --icon-color-hover: #0F1419;
+  --icon-color-active: #0F1419;
+  --icon-color-focused: #0F1419;
+  --scrollbar-thumb-bg: #0F141929;
+  --scrollbar-active-thumb-bg: #0F14194D;
+  --callout-default: #536471;
+}
+
+.theme-dark {
+  color-scheme: dark;
+  --yomi-page: #000000;
+  --yomi-chrome: #000000;
+  --yomi-well: #16181C;
+  --yomi-well-hover: #1D1F23;
+  --yomi-rule: #2F3336;
+  --yomi-rule-strong: #3E4144;
+  --yomi-ink: #E7E9EA;
+  --yomi-ink-soft: #888E94;
+  --yomi-ink-muted: #71767B;
+  --yomi-solid: #EFF3F4;
+  --yomi-solid-hover: #D7DBDC;
+  --yomi-on-solid: #0F1419;
+  --yomi-selection: #2F363D;
+  --yomi-link-underline: #E7E9EA8C;
+  --yomi-shadow: #0000007A;
+  --yomi-hl-yellow: #4D3E0E;
+  --yomi-hl-blue: #163854;
+  --yomi-hl-pink: #522236;
+  --yomi-hl-orange: #542F10;
+  --yomi-hl-green: #1B4229;
+  --yomi-hl-mono: #272B30;
+  --yomi-hl-stroke-yellow: #D4B44C;
+  --yomi-hl-stroke-blue: #6CAEE0;
+  --yomi-hl-stroke-pink: #DC85A8;
+  --yomi-hl-stroke-orange: #DF9B5C;
+  --yomi-hl-stroke-green: #76BD8C;
+  --yomi-syn-keyword: #F08A82;
+  --yomi-syn-string: #8FD1A4;
+  --yomi-syn-number: #DCD084;
+  --yomi-syn-function: #8CBDF2;
+  --yomi-syn-type: #C7AEEC;
+  --yomi-syn-constant: #E8AA70;
+  --accent-h: 0;
+  --accent-s: 0%;
+  --accent-l: 93%;
+  --color-accent: #EFF3F4;
+  --color-accent-1: #EFF3F4;
+  --color-accent-2: #D7DBDC;
+  --background-primary: #000000;
+  --background-primary-alt: #16181C;
+  --background-secondary: #000000;
+  --background-secondary-alt: #16181C;
+  --background-modifier-border: #2F3336;
+  --background-modifier-border-hover: #3E4144;
+  --background-modifier-border-focus: #E7E9EA;
+  --background-modifier-hover: #E7E9EA14;
+  --background-modifier-active-hover: #1D1F23;
+  --background-modifier-form-field: #16181C;
+  --background-modifier-box-shadow: #0000007A;
+  --text-normal: #E7E9EA;
+  --text-muted: #888E94;
+  --text-faint: #71767B;
+  --text-accent: #E7E9EA;
+  --text-accent-hover: #888E94;
+  --text-on-accent: #0F1419;
+  --text-selection: #2F363D;
+  --text-highlight-bg: #4D3E0E;
+  --text-highlight-bg-active: #542F10;
+  --caret-color: #E7E9EA;
+  --interactive-normal: #16181C;
+  --interactive-hover: #1D1F23;
+  --interactive-accent: #EFF3F4;
+  --interactive-accent-hover: #D7DBDC;
+  --link-color: #E7E9EA;
+  --link-color-hover: #E7E9EA;
+  --link-external-color: #E7E9EA;
+  --link-external-color-hover: #E7E9EA;
+  --link-unresolved-color: #71767B;
+  --link-decoration: underline;
+  --link-decoration-hover: underline;
+  --link-external-decoration: underline;
+  --link-external-decoration-hover: underline;
+  --blockquote-border-color: #3E4144;
+  --blockquote-color: #888E94;
+  --hr-color: #2F3336;
+  --divider-color: #2F3336;
+  --divider-color-hover: #3E4144;
+  --table-border-color: #2F3336;
+  --tag-color: #888E94;
+  --tag-color-hover: #E7E9EA;
+  --tag-background: #16181C;
+  --tag-background-hover: #1D1F23;
+  --checkbox-color: #EFF3F4;
+  --checkbox-color-hover: #D7DBDC;
+  --checkbox-marker-color: #0F1419;
+  --code-background: #16181C;
+  --code-normal: #E7E9EA;
+  --code-comment: #71767B;
+  --code-keyword: #E7E9EA;
+  --code-string: #888E94;
+  --code-value: #888E94;
+  --code-function: #E7E9EA;
+  --code-tag: #E7E9EA;
+  --code-property: #888E94;
+  --code-important: #E7E9EA;
+  --titlebar-background: #000000;
+  --titlebar-background-focused: #000000;
+  --titlebar-text-color: #888E94;
+  --titlebar-text-color-focused: #E7E9EA;
+  --ribbon-background: #000000;
+  --ribbon-background-collapsed: #000000;
+  --tab-container-background: #000000;
+  --tab-background-active: #16181C;
+  --tab-text-color: #71767B;
+  --tab-text-color-active: #E7E9EA;
+  --tab-text-color-focused-active: #E7E9EA;
+  --nav-item-color: #888E94;
+  --nav-item-color-hover: #E7E9EA;
+  --nav-item-color-active: #E7E9EA;
+  --nav-item-background-hover: #1D1F23;
+  --nav-item-background-active: #16181C;
+  --icon-color: #71767B;
+  --icon-color-hover: #E7E9EA;
+  --icon-color-active: #E7E9EA;
+  --icon-color-focused: #E7E9EA;
+  --scrollbar-thumb-bg: #E7E9EA33;
+  --scrollbar-active-thumb-bg: #E7E9EA57;
+  --callout-default: #888E94;
+}
+
+/* ==========================================================================
+   01. Typography & Centered Reading Measure (X Articles Rhythm)
+   ========================================================================== */
+
+body {
+  --font-interface-theme: var(--yomi-font-sans);
+  --font-text-theme: var(--yomi-font-sans);
+  --font-monospace-theme: var(--yomi-font-mono);
+
+  --font-text-size: var(--yomi-body-size);
+  --line-height-normal: var(--yomi-line-height);
+  --line-height-tight: 1.3;
+  --file-line-width: var(--yomi-measure);
+  --file-margins: clamp(24px, 4vw, 48px) clamp(20px, 4vw, 36px);
+
+  --p-spacing: 1.25em;
+  --list-spacing: 0.45em;
+  --list-indent: 1.6em;
+
+  /* Strictly monochrome heading hierarchy */
+  --inline-title-font: var(--font-text-theme);
+  --inline-title-size: 2.125rem;
+  --inline-title-weight: 800;
+  --inline-title-line-height: 1.18;
+  --inline-title-color: var(--yomi-ink);
+  --inline-title-margin-bottom: 0.55em;
+
+  --h1-font: var(--font-text-theme);
+  --h2-font: var(--font-text-theme);
+  --h3-font: var(--font-text-theme);
+  --h4-font: var(--font-text-theme);
+  --h5-font: var(--font-text-theme);
+  --h6-font: var(--font-text-theme);
+
+  --h1-size: 2rem;
+  --h2-size: 1.5rem;
+  --h3-size: 1.22rem;
+  --h4-size: 1.0625rem;
+  --h5-size: 0.9375rem;
+  --h6-size: 0.875rem;
+
+  --h1-weight: 800;
+  --h2-weight: 700;
+  --h3-weight: 700;
+  --h4-weight: 700;
+  --h5-weight: 600;
+  --h6-weight: 600;
+
+  --h1-line-height: 1.18;
+  --h2-line-height: 1.28;
+  --h3-line-height: 1.32;
+  --h4-line-height: 1.4;
+  --h5-line-height: 1.45;
+  --h6-line-height: 1.45;
+
+  --h1-color: var(--yomi-ink);
+  --h2-color: var(--yomi-ink);
+  --h3-color: var(--yomi-ink);
+  --h4-color: var(--yomi-ink);
+  --h5-color: var(--yomi-ink-soft);
+  --h6-color: var(--yomi-ink-soft);
+
+  --bold-weight: 700;
+  --bold-color: var(--yomi-ink);
+  --italic-color: var(--yomi-ink);
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.inline-title,
+.markdown-rendered h1,
+.HyperMD-header-1 {
+  letter-spacing: -0.028em;
+}
+
+.markdown-rendered h2,
+.HyperMD-header-2 {
+  letter-spacing: -0.02em;
+}
+
+.markdown-rendered h3,
+.HyperMD-header-3 {
+  letter-spacing: -0.014em;
+}
+
+.markdown-rendered h1 {
+  margin-top: 1.8em;
+  margin-bottom: 0.65em;
+}
+
+.markdown-rendered h2 {
+  margin-top: 2.1em;
+  margin-bottom: 0.6em;
+}
+
+.markdown-rendered h3 {
+  margin-top: 1.75em;
+  margin-bottom: 0.5em;
+}
+
+.markdown-rendered h4,
+.markdown-rendered h5,
+.markdown-rendered h6 {
+  margin-top: 1.45em;
+  margin-bottom: 0.45em;
+}
+
+.markdown-rendered h1:first-child,
+.markdown-rendered h2:first-child {
+  margin-top: 0;
+}
+
+.markdown-preview-view,
+.markdown-source-view.mod-cm6 .cm-content {
+  font-size: var(--font-text-size);
+  line-height: var(--line-height-normal);
+  color: var(--yomi-ink);
+}
+
+.markdown-rendered p {
+  margin-top: 0;
+  margin-bottom: var(--p-spacing);
+}
+
+.markdown-rendered strong,
+.cm-strong {
+  font-weight: var(--bold-weight);
+  color: var(--yomi-ink);
+}
+
+.markdown-rendered ul,
+.markdown-rendered ol {
+  padding-inline-start: var(--list-indent);
+  margin-bottom: var(--p-spacing);
+}
+
+.markdown-rendered li {
+  margin-bottom: var(--list-spacing);
+}
+
+.markdown-rendered li > p {
+  margin-bottom: 0.45em;
+}
+
+.markdown-rendered li::marker {
+  color: var(--yomi-ink-soft);
+}
+
+/* Readable column enforcement in Reading View and Live Preview */
+.markdown-preview-view.is-readable-line-width .markdown-preview-sizer,
+.markdown-source-view.mod-cm6.is-readable-line-width .cm-sizer {
+  max-width: var(--file-line-width);
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   02. Seamless White / Black Workspace Chrome & Geometry Invariants
+   ========================================================================== */
+
+body {
+  accent-color: var(--yomi-solid);
+  --radius-s: var(--yomi-radius-sm);
+  --radius-m: var(--yomi-radius-md);
+  --radius-l: var(--yomi-radius-lg);
+  --radius-xl: var(--yomi-radius-media);
+
+  --divider-width: 1px;
+  --divider-width-hover: 2px;
+  --tab-outline-width: 1px;
+  --tab-radius: var(--yomi-radius-sm);
+  --tab-radius-active: var(--yomi-radius-sm);
+  --tab-curve: 0px;
+  --tab-divider-color: transparent;
+
+  --ribbon-width: 44px;
+  --header-height: 40px;
+  --status-bar-border-width: 1px 0 0 0;
+  --status-bar-radius: 0;
+}
+
+/* Seamless pure canvas across titlebar, ribbon, tabs, sidebars, and note */
+.titlebar,
+.workspace-ribbon,
+.workspace-tab-header-container,
+.workspace-split.mod-left-split,
+.workspace-split.mod-right-split,
+.workspace-leaf-content,
+.view-header,
+.status-bar {
+  background-color: var(--yomi-chrome);
+}
+
+.view-header {
+  border-bottom: none;
+}
+
+.workspace-tab-header-container {
+  border-bottom: 1px solid var(--yomi-rule);
+}
+
+.workspace-ribbon.mod-left {
+  border-right: 1px solid var(--yomi-rule);
+}
+
+.workspace-tab-header {
+  color: var(--yomi-ink-muted);
+  border-radius: var(--yomi-radius-sm);
+  padding: 4px 10px;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.workspace-tab-header:hover {
+  color: var(--yomi-ink);
+  background-color: var(--yomi-well-hover);
+}
+
+.workspace-tab-header.is-active {
+  color: var(--yomi-ink);
+  background-color: var(--yomi-well);
+  box-shadow: none;
+}
+
+.workspace-tab-header.is-active::before,
+.workspace-tab-header.is-active::after {
+  display: none;
+}
+
+/* Quiet sidebar navigation items: bounded radius (never pill on multi-line rows) */
+.nav-file-title,
+.nav-folder-title,
+.tree-item-self {
+  border-radius: var(--yomi-radius-sm);
+  padding: 6px 10px;
+  color: var(--yomi-ink-soft);
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.nav-file-title:hover,
+.nav-folder-title:hover,
+.tree-item-self:hover {
+  color: var(--yomi-ink);
+  background-color: var(--yomi-well-hover);
+}
+
+.nav-file-title.is-active,
+.tree-item-self.is-active {
+  color: var(--yomi-ink);
+  background-color: var(--yomi-well);
+  font-weight: 600;
+}
+
+/* Quiet icon buttons in titlebar, ribbon, and view actions */
+.clickable-icon {
+  color: var(--yomi-ink-muted);
+  border-radius: var(--yomi-radius-sm);
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.clickable-icon:hover {
+  color: var(--yomi-ink);
+  background-color: var(--yomi-well-hover);
+}
+
+.clickable-icon.is-active {
+  color: var(--yomi-ink);
+  background-color: var(--yomi-well);
+}
+
+/* Monochrome controls: primary CTA, toggles, checkboxes, inputs */
+button.mod-cta {
+  background-color: var(--yomi-solid);
+  color: var(--yomi-on-solid);
+  border: 1px solid var(--yomi-solid);
+  border-radius: var(--yomi-radius-pill);
+  padding: 6px 16px;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+button.mod-cta:hover {
+  background-color: var(--yomi-solid-hover);
+  border-color: var(--yomi-solid-hover);
+}
+
+.checkbox-container {
+  background-color: var(--yomi-rule-strong);
+  box-shadow: none;
+}
+
+.checkbox-container.is-enabled {
+  background-color: var(--yomi-solid);
+}
+
+.checkbox-container::after {
+  background-color: var(--yomi-page);
+}
+
+input[type='checkbox'].task-list-item-checkbox {
+  border: 1.5px solid var(--yomi-rule-strong);
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+input[type='checkbox'].task-list-item-checkbox:checked {
+  background-color: var(--yomi-solid);
+  border-color: var(--yomi-solid);
+}
+
+input[type='text'],
+input[type='search'],
+textarea,
+select.dropdown {
+  background-color: var(--yomi-well);
+  color: var(--yomi-ink);
+  border: 1px solid var(--yomi-rule);
+  border-radius: var(--yomi-radius-sm);
+  padding: 6px 10px;
+  box-shadow: none;
+}
+
+input[type='text']:focus,
+input[type='search']:focus,
+textarea:focus,
+select.dropdown:focus {
+  border-color: var(--yomi-ink);
+  box-shadow: none;
+}
+
+/* Modals, popovers, command palette: generous optical corner clearance */
+.modal,
+.prompt,
+.menu,
+.suggestion-container {
+  background-color: var(--yomi-page);
+  border: 1px solid var(--yomi-rule);
+  border-radius: var(--yomi-radius-lg);
+  box-shadow: 0 12px 32px var(--yomi-shadow);
+}
+
+.modal {
+  padding: 20px 24px;
+}
+
+.menu {
+  padding: 8px;
+}
+
+.menu-item {
+  border-radius: var(--yomi-radius-sm);
+  padding: 6px 10px;
+}
+
+.prompt-input {
+  background-color: var(--yomi-page);
+  border-bottom: 1px solid var(--yomi-rule);
+  padding: 14px 18px;
+}
+
+.prompt-results {
+  padding: 8px;
+}
+
+.suggestion-item {
+  border-radius: var(--yomi-radius-sm);
+  padding: 8px 12px;
+}
+
+.suggestion-item.is-selected {
+  background-color: var(--yomi-well);
+  color: var(--yomi-ink);
+}
+
+/* Quiet status bar */
+.status-bar {
+  color: var(--yomi-ink-muted);
+  border-top: 1px solid var(--yomi-rule);
+  padding: 4px 12px;
+}
+
+/* ==========================================================================
+   03. Reading Elements: Links, Media, Properties, Quotes, Callouts, Code
+   ========================================================================== */
+
+/* Prose links: pure monochrome body ink with crisp underline (X Articles) */
+.markdown-rendered a,
+.markdown-rendered a.internal-link,
+.markdown-rendered a.external-link,
+.cm-s-obsidian span.cm-hmd-internal-link,
+.cm-s-obsidian span.cm-link,
+.cm-s-obsidian span.cm-url {
+  color: var(--yomi-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--yomi-link-underline);
+  background-image: none;
+  padding-inline-end: 0;
+  transition: text-decoration-color 140ms ease, opacity 140ms ease;
+}
+
+.markdown-rendered a:hover,
+.markdown-rendered a.internal-link:hover,
+.markdown-rendered a.external-link:hover,
+.cm-s-obsidian span.cm-hmd-internal-link:hover,
+.cm-s-obsidian span.cm-link:hover {
+  color: var(--yomi-ink);
+  text-decoration-color: var(--yomi-ink);
+  text-decoration-thickness: 1.5px;
+}
+
+.markdown-rendered a.internal-link.is-unresolved,
+.cm-s-obsidian .is-unresolved .cm-hmd-internal-link {
+  color: var(--yomi-ink-muted);
+  text-decoration-style: dashed;
+  text-decoration-color: var(--yomi-rule-strong);
+  opacity: 1;
+}
+
+/* Borderless rounded article imagery (matches X Articles hero media) */
+.markdown-rendered img,
+.markdown-source-view.mod-cm6 img {
+  display: block;
+  border-radius: var(--yomi-media-radius);
+  margin: 1.75em auto;
+  border: none;
+  box-shadow: none;
+}
+
+/* Properties / Frontmatter: compact byline strip separated by a 1px hairline */
+.metadata-container {
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid var(--yomi-rule);
+  border-radius: 0;
+  padding: 0 0 14px 0;
+  margin-bottom: 1.75em;
+  color: var(--yomi-ink-soft);
+}
+
+.metadata-properties-heading {
+  display: none;
+}
+
+.metadata-property {
+  border-radius: 0;
+  padding: 4px 0;
+}
+
+.metadata-property-key {
+  color: var(--yomi-ink-muted);
+  font-size: 0.875rem;
+}
+
+.metadata-property-value {
+  color: var(--yomi-ink-soft);
+  font-size: 0.875rem;
+}
+
+/* Horizontal rules */
+.markdown-rendered hr {
+  border: none;
+  border-top: 1px solid var(--yomi-rule);
+  margin: 2em 0;
+}
+
+/* Blockquotes: quiet editorial left bar, no boxed card chrome */
+.markdown-rendered blockquote {
+  background-color: transparent;
+  border: none;
+  border-inline-start: 3px solid var(--yomi-rule-strong);
+  border-radius: 0;
+  margin: 1.5em 0;
+  padding: 0.15em 0 0.15em 1.15em;
+  color: var(--yomi-ink-soft);
+  font-style: normal;
+}
+
+.markdown-rendered blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* Callouts: single-owner quiet monochrome well with optical corner clearance */
+.callout {
+  background-color: var(--yomi-well);
+  border: 1px solid var(--yomi-rule);
+  border-radius: var(--yomi-radius-md);
+  padding: 16px 18px;
+  margin: 1.5em 0;
+  box-shadow: none;
+  mix-blend-mode: normal;
+}
+
+.callout-title {
+  color: var(--yomi-ink);
+  font-weight: 700;
+  gap: 8px;
+  padding: 0;
+  background-color: transparent;
+}
+
+.callout-icon svg {
+  color: var(--yomi-ink-soft);
+}
+
+.callout-content {
+  color: var(--yomi-ink-soft);
+  padding: 8px 0 0 0;
+  background-color: transparent;
+}
+
+.callout-content > :first-child {
+  margin-top: 0;
+}
+
+.callout-content > :last-child {
+  margin-bottom: 0;
+}
+
+/* Embedded notes: single hairline left rule, never nested card-in-card */
+.markdown-embed,
+.internal-embed.markdown-embed {
+  background-color: transparent;
+  border: none;
+  border-inline-start: 2px solid var(--yomi-rule-strong);
+  border-radius: 0;
+  padding: 4px 0 4px 16px;
+  margin: 1.5em 0;
+  box-shadow: none;
+}
+
+.markdown-embed-title {
+  color: var(--yomi-ink);
+  font-weight: 700;
+  margin-bottom: 0.4em;
+}
+
+/* Editorial book-style tables: horizontal rules only, zero cell cages */
+.markdown-rendered table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.6em 0;
+  border-top: 1px solid var(--yomi-rule-strong);
+  border-bottom: 1px solid var(--yomi-rule-strong);
+  font-size: 0.94em;
+}
+
+.markdown-rendered th,
+.markdown-rendered td {
+  border: none;
+  border-bottom: 1px solid var(--yomi-rule);
+  padding: 10px 12px;
+  text-align: start;
+}
+
+.markdown-rendered th {
+  color: var(--yomi-ink);
+  font-weight: 700;
+  border-bottom: 1px solid var(--yomi-rule-strong);
+  background-color: transparent;
+}
+
+.markdown-rendered tr:last-child td {
+  border-bottom: none;
+}
+
+/* Code blocks and inline code: quiet monochrome well */
+.markdown-rendered code {
+  font-family: var(--font-monospace-theme);
+  font-size: 0.875em;
+  background-color: var(--yomi-well);
+  color: var(--yomi-ink);
+  border-radius: var(--yomi-radius-sm);
+  padding: 0.14em 0.42em;
+}
+
+.markdown-rendered pre {
+  background-color: var(--yomi-well);
+  border: 1px solid var(--yomi-rule);
+  border-radius: var(--yomi-radius-md);
+  padding: 16px 18px;
+  margin: 1.5em 0;
+  overflow-x: auto;
+  box-shadow: none;
+}
+
+.markdown-rendered pre > code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.875em;
+  line-height: 1.6;
+}
+
+/* Single-owner nesting resets (placed after base rules to win cleanly) */
+.markdown-rendered .callout pre,
+.callout pre,
+.markdown-rendered .callout blockquote,
+.markdown-rendered blockquote .callout,
+.markdown-embed .markdown-embed-content {
+  border: none;
+  box-shadow: none;
+  background-color: transparent;
+}
+
+.markdown-rendered .callout pre,
+.callout pre {
+  border-radius: var(--yomi-radius-sm);
+  padding: 12px 14px;
+  margin: 0.85em 0 0 0;
+  background-color: var(--yomi-page);
+}
+
+.markdown-rendered blockquote .callout,
+blockquote .callout {
+  padding: 10px 12px;
+  border-radius: var(--yomi-radius-sm);
+  border-inline-start: 2px solid var(--yomi-rule-strong);
+}
+
+/* Quiet single-line tag pills */
+a.tag,
+.cm-s-obsidian span.cm-hashtag {
+  background-color: var(--yomi-well);
+  color: var(--yomi-ink-soft);
+  border: 1px solid var(--yomi-rule);
+  border-radius: var(--yomi-radius-pill);
+  padding: 2px 10px;
+  font-size: 0.82em;
+  text-decoration: none;
+  line-height: 1.4;
+}
+
+a.tag:hover {
+  color: var(--yomi-ink);
+  background-color: var(--yomi-well-hover);
+  text-decoration: none;
+}
+
+/* Footnotes */
+.markdown-rendered .footnotes {
+  margin-top: 2.5em;
+  padding-top: 1.25em;
+  border-top: 1px solid var(--yomi-rule);
+  font-size: 0.9em;
+  color: var(--yomi-ink-soft);
+}
+
+.markdown-rendered .footnotes hr {
+  display: none;
+}
+
+.markdown-rendered sup.footnote-ref a {
+  text-decoration: none;
+  color: var(--yomi-ink-soft);
+  font-weight: 600;
+  padding-inline: 2px;
+}
+
+.markdown-rendered sup.footnote-ref a:hover {
+  color: var(--yomi-ink);
+  text-decoration: underline;
+}
+
+/* Live Preview calm syntax markers */
+.cm-s-obsidian .cm-formatting,
+.cm-s-obsidian .cm-formatting-header,
+.cm-s-obsidian .cm-formatting-strong,
+.cm-s-obsidian .cm-formatting-em,
+.cm-s-obsidian .cm-formatting-link,
+.cm-s-obsidian .cm-formatting-highlight {
+  color: var(--yomi-ink-muted);
+}
+
+/* Mobile & narrow split panes keep comfortable optical margins */
+.is-mobile .markdown-preview-view,
+.is-mobile .markdown-source-view.mod-cm6 .cm-scroller {
+  padding-inline: 18px;
+}
+
+/* ==========================================================================
+   04. Five Book-Highlight Colors (Kindle / Apple Books / Yomi Highlights)
+   ========================================================================== */
+
+.markdown-rendered mark,
+.cm-s-obsidian span.cm-highlight {
+  background-color: var(--yomi-hl-yellow);
+  color: var(--yomi-ink);
+  border-radius: 3px;
+  padding: 0.06em 0.2em;
+}
+
+.yomi-hl-yellow,
+mark.yomi-hl-yellow {
+  background-color: var(--yomi-hl-yellow);
+  color: var(--yomi-ink);
+}
+
+.yomi-hl-blue,
+mark.yomi-hl-blue {
+  background-color: var(--yomi-hl-blue);
+  color: var(--yomi-ink);
+}
+
+.yomi-hl-pink,
+mark.yomi-hl-pink {
+  background-color: var(--yomi-hl-pink);
+  color: var(--yomi-ink);
+}
+
+.yomi-hl-orange,
+mark.yomi-hl-orange {
+  background-color: var(--yomi-hl-orange);
+  color: var(--yomi-ink);
+}
+
+.yomi-hl-green,
+mark.yomi-hl-green {
+  background-color: var(--yomi-hl-green);
+  color: var(--yomi-ink);
+}
+
+/* ==========================================================================
+   05. Focused Style Settings Controls
+   ========================================================================== */
+
+/* Column width presets */
+body.yomi-width-compact { --file-line-width: 580px; }
+body.yomi-width-article { --file-line-width: 640px; }
+body.yomi-width-wide { --file-line-width: 740px; }
+body.yomi-width-full { --file-line-width: 100%; }
+
+/* Line height presets */
+body.yomi-leading-compact { --line-height-normal: 1.5; }
+body.yomi-leading-article { --line-height-normal: 1.65; }
+body.yomi-leading-airy { --line-height-normal: 1.8; }
+
+/* Quiet Focus chrome: gently dim sidebars, ribbon, and status bar until hover */
+body.yomi-focus-chrome .workspace-ribbon,
+body.yomi-focus-chrome .workspace-split.mod-left-split,
+body.yomi-focus-chrome .workspace-split.mod-right-split,
+body.yomi-focus-chrome .status-bar {
+  opacity: 0.22;
+  transition: opacity 200ms ease;
+}
+
+body.yomi-focus-chrome .workspace-ribbon:hover,
+body.yomi-focus-chrome .workspace-split.mod-left-split:hover,
+body.yomi-focus-chrome .workspace-split.mod-right-split:hover,
+body.yomi-focus-chrome .workspace-split.mod-left-split:focus-within,
+body.yomi-focus-chrome .workspace-split.mod-right-split:focus-within,
+body.yomi-focus-chrome .status-bar:hover {
+  opacity: 1;
+}
+
+/* Properties visibility in Reading View */
+body.yomi-props-hidden .markdown-preview-view .metadata-container {
+  display: none;
+}
+
+body.yomi-props-default .metadata-properties-heading {
+  display: flex;
+}
+
+/* Typography style presets */
+body.yomi-font-serif {
+  --font-text-theme: var(--yomi-font-serif);
+}
+
+body.yomi-font-obsidian {
+  --font-interface-theme: initial;
+  --font-text-theme: initial;
+}
+
+/* Title alignment */
+body.yomi-title-center .inline-title,
+body.yomi-title-center .markdown-rendered h1:first-child {
+  text-align: center;
+}
+
+/* Link underline preference */
+body.yomi-links-hover .markdown-rendered a,
+body.yomi-links-hover .markdown-rendered a.internal-link,
+body.yomi-links-hover .markdown-rendered a.external-link {
+  text-decoration-color: transparent;
+}
+
+body.yomi-links-hover .markdown-rendered a:hover,
+body.yomi-links-hover .markdown-rendered a.internal-link:hover,
+body.yomi-links-hover .markdown-rendered a.external-link:hover {
+  text-decoration-color: var(--yomi-ink);
+}
+
+/* Highlight presentation modes */
+body.yomi-hl-underline .markdown-rendered mark,
+body.yomi-hl-underline .cm-s-obsidian span.cm-highlight {
+  background-color: transparent;
+  border-radius: 0;
+  padding: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: var(--yomi-hl-stroke-yellow);
+}
+
+body.yomi-hl-underline mark.yomi-hl-blue,
+body.yomi-hl-underline .yomi-hl-blue {
+  background-color: transparent;
+  text-decoration-color: var(--yomi-hl-stroke-blue);
+}
+
+body.yomi-hl-underline mark.yomi-hl-pink,
+body.yomi-hl-underline .yomi-hl-pink {
+  background-color: transparent;
+  text-decoration-color: var(--yomi-hl-stroke-pink);
+}
+
+body.yomi-hl-underline mark.yomi-hl-orange,
+body.yomi-hl-underline .yomi-hl-orange {
+  background-color: transparent;
+  text-decoration-color: var(--yomi-hl-stroke-orange);
+}
+
+body.yomi-hl-underline mark.yomi-hl-green,
+body.yomi-hl-underline .yomi-hl-green {
+  background-color: transparent;
+  text-decoration-color: var(--yomi-hl-stroke-green);
+}
+
+body.yomi-hl-mono .markdown-rendered mark,
+body.yomi-hl-mono .cm-s-obsidian span.cm-highlight,
+body.yomi-hl-mono mark.yomi-hl-yellow,
+body.yomi-hl-mono mark.yomi-hl-blue,
+body.yomi-hl-mono mark.yomi-hl-pink,
+body.yomi-hl-mono mark.yomi-hl-orange,
+body.yomi-hl-mono mark.yomi-hl-green,
+body.yomi-hl-mono .yomi-hl-yellow,
+body.yomi-hl-mono .yomi-hl-blue,
+body.yomi-hl-mono .yomi-hl-pink,
+body.yomi-hl-mono .yomi-hl-orange,
+body.yomi-hl-mono .yomi-hl-green {
+  background-color: var(--yomi-hl-mono);
+  color: var(--yomi-ink);
+}
+
+/* Image corner radius options */
+body.yomi-media-subtle { --yomi-media-radius: 8px; }
+body.yomi-media-square { --yomi-media-radius: 0px; }
+
+/* Optional soft-tinted code syntax mode */
+body.yomi-code-tinted {
+  --code-keyword: var(--yomi-syn-keyword);
+  --code-string: var(--yomi-syn-string);
+  --code-value: var(--yomi-syn-number);
+  --code-function: var(--yomi-syn-function);
+  --code-tag: var(--yomi-syn-type);
+  --code-property: var(--yomi-syn-function);
+  --code-important: var(--yomi-syn-constant);
+}

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yomi Reading — Obsidian Visual QA Preview</title>
+<link rel="stylesheet" href="../theme.css">
+<style>
+  /* Minimal Obsidian layout shell (strictly structural, all styling comes from ../theme.css) */
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; background: var(--background-primary); color: var(--text-normal); font-family: var(--font-interface-theme); }
+  .app-shell { display: flex; min-height: 100vh; width: 100%; background: var(--background-primary); }
+  .workspace-ribbon { width: var(--ribbon-width); flex-shrink: 0; display: flex; flex-direction: column; align-items: center; padding: 14px 0; gap: 14px; }
+  .workspace-split.mod-left-split { width: 224px; flex-shrink: 0; border-right: 1px solid var(--divider-color); padding: 12px 10px; display: flex; flex-direction: column; gap: 2px; }
+  .nav-header { font-size: 12px; font-weight: 600; color: var(--text-faint); padding: 4px 10px 10px; letter-spacing: 0.02em; }
+  .nav-file-title { font-size: 13.5px; cursor: pointer; display: block; text-decoration: none; }
+  .workspace-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .workspace-tab-header-container { height: var(--header-height); display: flex; align-items: center; padding: 0 12px; gap: 6px; }
+  .workspace-tab-header { font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+  .qa-controls { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+  .qa-controls button { font: inherit; font-size: 12px; padding: 4px 10px; border-radius: var(--radius-s); border: 1px solid var(--background-modifier-border); background: var(--interactive-normal); color: var(--text-normal); cursor: pointer; }
+  .qa-controls button.active { background: var(--interactive-accent); color: var(--text-on-accent); border-color: var(--interactive-accent); }
+  .workspace-leaf-content { flex: 1; display: flex; flex-direction: column; }
+  .markdown-preview-view { flex: 1; padding: var(--file-margins); font-family: var(--font-text-theme); }
+  .inline-title { font-family: var(--inline-title-font); font-size: var(--inline-title-size); font-weight: var(--inline-title-weight); line-height: var(--inline-title-line-height); color: var(--inline-title-color); margin: 0 0 var(--inline-title-margin-bottom); }
+  .metadata-properties { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+  .metadata-property { display: flex; align-items: center; gap: 6px; }
+  .markdown-rendered h1 { font-size: var(--h1-size); font-weight: var(--h1-weight); line-height: var(--h1-line-height); color: var(--h1-color); }
+  .markdown-rendered h2 { font-size: var(--h2-size); font-weight: var(--h2-weight); line-height: var(--h2-line-height); color: var(--h2-color); }
+  .markdown-rendered h3 { font-size: var(--h3-size); font-weight: var(--h3-weight); line-height: var(--h3-line-height); color: var(--h3-color); }
+  .markdown-rendered h4 { font-size: var(--h4-size); font-weight: var(--h4-weight); line-height: var(--h4-line-height); color: var(--h4-color); }
+  .markdown-rendered img { max-width: 100%; height: auto; }
+  .callout-title { display: flex; align-items: center; }
+  .callout-icon { display: inline-flex; width: 16px; height: 16px; }
+  .status-bar { display: flex; justify-content: flex-end; gap: 16px; font-size: 12px; }
+  .clickable-icon { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+  .task-list-item { list-style: none; margin-left: -1.4em; display: flex; align-items: baseline; gap: 8px; }
+  body.hide-chrome .workspace-ribbon,
+  body.hide-chrome .workspace-split.mod-left-split,
+  body.hide-chrome .workspace-tab-header-container,
+  body.hide-chrome .status-bar { display: none; }
+  @media (max-width: 780px) {
+    .workspace-ribbon, .workspace-split.mod-left-split { display: none; }
+  }
+</style>
+</head>
+<body class="theme-dark yomi-width-article yomi-leading-article">
+<div class="app-shell">
+  <aside class="workspace-ribbon mod-left" aria-label="Ribbon">
+    <span class="clickable-icon" title="Search">⌕</span>
+    <span class="clickable-icon is-active" title="Reading">▤</span>
+    <span class="clickable-icon" title="Bookmarks">☆</span>
+  </aside>
+
+  <nav class="workspace-split mod-left-split" aria-label="Vault files">
+    <div class="nav-header">READING VAULT</div>
+    <a class="nav-file-title is-active">On Reading Well in a Vault</a>
+    <a class="nav-file-title">Notes on Typography</a>
+    <a class="nav-file-title">2026 Reading Highlights</a>
+    <a class="nav-file-title">Clipped Essays</a>
+  </nav>
+
+  <div class="workspace-main">
+    <header class="workspace-tab-header-container">
+      <div class="workspace-tab-header is-active">On Reading Well in a Vault</div>
+      <div class="workspace-tab-header">2026 Reading Highlights</div>
+      <div class="qa-controls" id="qa-controls">
+        <button data-mode="theme-dark" class="active">Dark (Black)</button>
+        <button data-mode="theme-light">Light (White)</button>
+        <button data-toggle="yomi-focus-chrome">Focus</button>
+        <button data-toggle="yomi-hl-underline">HL Underline</button>
+        <button data-toggle="yomi-hl-mono">HL Mono</button>
+      </div>
+    </header>
+
+    <main class="workspace-leaf-content">
+      <div class="markdown-preview-view is-readable-line-width">
+        <div class="markdown-preview-sizer">
+          <h1 class="inline-title">70 thoughts on quiet reading and clear typography in 2026</h1>
+
+          <div class="metadata-container">
+            <div class="metadata-properties">
+              <div class="metadata-property"><span class="metadata-property-key">Author</span><span class="metadata-property-value">Yomi Reading</span></div>
+              <div class="metadata-property"><span class="metadata-property-key">Date</span><span class="metadata-property-value">Dec 24, 2026</span></div>
+              <div class="metadata-property"><span class="metadata-property-key">Tags</span><a class="tag">#reading</a> <a class="tag">#typography</a></div>
+            </div>
+          </div>
+
+          <article class="markdown-rendered">
+            <p>Consider this a year's worth of reading lessons in one place. When a screen drops all decorative noise—pure white paper in daylight, pure black void at night, a single centered column, and links that stay quiet in body ink with a crisp underline—you stop noticing the interface and start absorbing the words.</p>
+
+            <img alt="Minimal editorial banner" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1280' height='520' viewBox='0 0 1280 520'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23F7F9F9'/%3E%3Cstop offset='100%25' stop-color='%23E8EEF2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1280' height='520' fill='url(%23bg)'/%3E%3Ccircle cx='780' cy='260' r='145' fill='%230F1419' opacity='0.08'/%3E%3Ccircle cx='760' cy='250' r='110' fill='%230F1419' opacity='0.92'/%3E%3Ctext x='180' y='295' font-family='-apple-system,Helvetica,Arial,sans-serif' font-size='116' font-weight='700' letter-spacing='-4' fill='%230F1419'%3ERead%3C/text%3E%3C/svg%3E">
+
+            <p><strong>1. Let monochrome links stay in rhythm with your prose.</strong><br>
+            Read long essays without neon distractions. <a class="internal-link" href="#">Yomi Reading keeps links in body ink</a> with a steady hairline underline, while <a class="internal-link is-unresolved" href="#">Unresolved Notes</a> step back subtly with a dashed rule.</p>
+
+            <p><strong>2. Mixed Latin and CJK reading without awkward shifts.</strong><br>
+            好的阅读界面不会抢走文字的风头。纯白与纯黑的画布、克制的留白、清晰的对比度，以及恰到好处的行距，让长时间阅读变得安静而自然。読書のためのテーマは、装飾ではなく呼吸を整える道具である。</p>
+
+            <h2>Highlights Carried From Your Books</h2>
+            <p>Even inside a pure white-and-black theme, the five book-highlight colors stay legible so exported notes from <a class="external-link" href="#">Yomi Highlights</a> keep their original meaning:</p>
+            <ul>
+              <li><mark class="yomi-hl-yellow">Yellow highlight: a key passage worth remembering</mark></li>
+              <li><mark class="yomi-hl-blue">Blue highlight: a crisp definition or core fact</mark></li>
+              <li><mark class="yomi-hl-pink">Pink highlight: a question or counterpoint to revisit</mark></li>
+              <li><mark class="yomi-hl-orange">Orange highlight: a reference to look up later</mark></li>
+              <li><mark class="yomi-hl-green">Green highlight: a sentence worth quoting verbatim</mark></li>
+            </ul>
+
+            <blockquote>
+              <p>Typography exists to honor content. The finest reading layout is one you feel in your shoulders an hour into an essay, long before you notice any rule or margin.<sup class="footnote-ref"><a href="#fn-1">1</a></sup></p>
+            </blockquote>
+
+            <div class="callout" data-callout="note">
+              <div class="callout-title"><span class="callout-icon">◈</span><div class="callout-title-inner">Quiet Editorial Callout</div></div>
+              <div class="callout-content">
+                <p>Callouts sit on one subtle tonal surface with generous optical corner clearance and zero double borders—even when code appears inside:</p>
+                <pre><code>const columnWidth = '640px';</code></pre>
+              </div>
+            </div>
+
+            <h3>Clean Tables, Tasks &amp; Code</h3>
+            <table>
+              <thead><tr><th>Surface</th><th>Light</th><th>Dark</th></tr></thead>
+              <tbody>
+                <tr><td>Canvas &amp; Chrome</td><td><code>#FFFFFF</code></td><td><code>#000000</code></td></tr>
+                <tr><td>Body Ink</td><td><code>#0F1419</code></td><td><code>#E7E9EA</code></td></tr>
+                <tr><td>Hairline Rule</td><td><code>#EFF3F4</code></td><td><code>#2F3336</code></td></tr>
+              </tbody>
+            </table>
+
+            <ul>
+              <li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" checked> <span>Verify monochrome contrast across Light and Dark</span></li>
+              <li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"> <span>Test in a live Obsidian vault with Style Settings</span></li>
+            </ul>
+
+            <pre><code>export const yomiReading = {
+  modes: ['light', 'dark'],
+  measure: '640px',
+  lineHeight: 1.65,
+};</code></pre>
+
+            <section class="footnotes" id="fn-1">
+              <ol>
+                <li>Footnotes remain compact, calm, and separated by a single quiet hairline.</li>
+              </ol>
+            </section>
+          </article>
+        </div>
+      </div>
+    </main>
+
+    <footer class="status-bar">
+      <span>412 words</span>
+      <span>Reading View</span>
+    </footer>
+  </div>
+</div>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  const body = document.body;
+  if (params.get('mode') === 'light') {
+    body.classList.remove('theme-dark');
+    body.classList.add('theme-light');
+  }
+  if (params.get('chrome') === 'none') {
+    body.classList.add('hide-chrome');
+  }
+  if (params.get('focus') === '1') {
+    body.classList.add('yomi-focus-chrome');
+  }
+  const controls = document.getElementById('qa-controls');
+  if (params.get('shot') === '1') controls.style.display = 'none';
+  controls.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    if (btn.dataset.mode) {
+      body.classList.remove('theme-dark', 'theme-light');
+      body.classList.add(btn.dataset.mode);
+      controls.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('active', b === btn));
+    } else if (btn.dataset.toggle) {
+      body.classList.toggle(btn.dataset.toggle);
+      btn.classList.toggle('active', body.classList.contains(btn.dataset.toggle));
+    }
+  });
+</script>
+</body>
+</html>

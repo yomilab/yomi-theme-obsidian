@@ -1,12 +1,14 @@
 {
   "name": "@yomilab/yomi-theme-obsidian",
   "version": "0.1.0",
-  "description": "A reading-first Obsidian theme with editorial typography, curated paper surfaces, five book-highlight colors, and Style Settings controls.",
+  "description": "Yomi Reading — a pure white-and-black monochrome Obsidian theme inspired by X Articles for calm, long-form reading.",
   "license": "MIT",
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node scripts/check-manifest.mjs"
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node scripts/build.mjs && node scripts/check.mjs"
   },
   "engines": {
     "node": ">=18"

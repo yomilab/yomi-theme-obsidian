@@ -1,36 +1,49 @@
-# Yomi for Obsidian
+# Yomi Reading
 
-**A reading-first Obsidian theme** — part of the [Yomi Theme](https://theme.yomilab.app) family.
+**A pure white-and-black reading theme for Obsidian** — inspired by X / Twitter Articles, built as a standalone sub-project of [Yomi Theme](https://theme.yomilab.app).
 
-Built for people who read long notes, essays, clipped articles, and book highlights in Obsidian. Instead of porting a dark code palette, Yomi for Obsidian is designed Obsidian-first around:
+Designed for long-form reading, essays, clipped articles, and book highlights without visual clutter:
 
-- **Quiet book-like surfaces** in curated light and dark reading tones where chrome recedes behind the page.
-- **Editorial typography** with balanced Latin and CJK reading presets, calm heading hierarchy, and comfortable optical measure.
-- **Five book-highlight colors** (yellow, blue, pink, orange, green) aligned with Kindle, Apple Books, and [Yomi Highlights](https://highlights.yomilab.app).
-- **Focused Style Settings controls** for paper tone, typography preset, reading width, chrome quietness, and highlight style.
+- **Pure white and black monochrome:** Seamless `#FFFFFF` light canvas and `#000000` (Lights Out) dark canvas with no competing default chromatic accent.
+- **X Articles reading layout:** Centered `640px` editorial column, commanding heavy sans-serif title, calm `17px` / `1.65` prose rhythm, monochrome underlined links, crisp `1px` hairlines, and borderless `16px` rounded article imagery.
+- **Five book-highlight colors:** Yellow, blue, pink, orange, and green aligned with Kindle, Apple Books, and [Yomi Highlights](https://highlights.yomilab.app) — with Soft Wash, Colored Underline, and Monochrome Gray options.
+- **Focused Style Settings:** 10 reading-focused controls across 3 clean sections (*Reading Layout*, *Typography*, *Reading Elements & Highlights*).
 
-## Status
+## Install
 
-`0.1.0` — Initial standalone project scaffold. The reading-first design grammar is being finalized before generating `theme.css`.
+### Manual (for local testing)
 
-## Repository layout
+Copy `manifest.json` and `theme.css` into `<your-vault>/.obsidian/themes/Yomi Reading/`, then enable **Yomi Reading** in **Settings → Appearance → Themes**.
 
-- `manifest.json` — Obsidian Community Theme metadata (required at repo root).
-- `theme.css` — Compiled theme stylesheet (to be generated from modular sources once the design grammar is locked).
-- `fixtures/reading-sample.md` — Comprehensive reading fixture note (prose, CJK, headings, quotes, callouts, footnotes, five highlights, tables, code, properties) for visual QA in Obsidian.
-- `scripts/check-manifest.mjs` — Manifest validation check (`npm test`).
+### Community Themes
 
-## Development
+Once screenshots and vault QA are finalized, this repository can be submitted directly to Obsidian Community Themes (root `manifest.json` + compiled root `theme.css`).
+
+## Highlights
+
+`==text==` uses the soft yellow highlight by default. For the other four book-highlight colors, use `<mark class="yomi-hl-blue">` (or `pink`, `orange`, `green`) or map `--yomi-hl-yellow`, `--yomi-hl-blue`, `--yomi-hl-pink`, `--yomi-hl-orange`, `--yomi-hl-green` in the Highlightr plugin.
+
+## Development & Verification
 
 ```bash
-npm test
+npm run build   # tokens/palette.json + src/*.css -> theme.css
+npm run check   # manifest, WCAG contrast, token hygiene, optical corner clearance, Style Settings YAML
+npm test        # build + check
 ```
+
+Visual preview: open `preview/index.html` in a browser to inspect the compiled `theme.css` in Light (White) and Dark (Black) modes.
 
 No runtime dependencies; Node 18+.
 
-## Publishing to Obsidian Community Themes
+## Repository layout
 
-Obsidian's community theme directory expects `manifest.json`, `theme.css`, and a screenshot at the repository root. Once `theme.css` passes contrast, geometry, and visual checks across Light and Dark modes, this repository can be published directly to `obsidianmd/obsidian-releases`.
+- `manifest.json` — Obsidian Community Theme metadata (`Yomi Reading`).
+- `theme.css` — Generated stylesheet at repo root (never edit by hand).
+- `tokens/palette.json` — Single source of truth for Light/Dark colors, typography, and geometry tokens.
+- `src/` — Modular CSS sources (`01-typography.css` … `05-style-settings.css`).
+- `scripts/build.mjs` & `scripts/check.mjs` — Deterministic generator and automated contrast/geometry/token fitness checks.
+- `fixtures/reading-sample.md` — Bilingual Latin + CJK reading fixture for testing inside Obsidian.
+- `preview/index.html` — Local Obsidian-DOM visual QA harness loading root `theme.css`.
 
 ## License
 
