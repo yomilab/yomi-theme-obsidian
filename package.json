@@ -1,0 +1,14 @@
+{
+  "name": "@yomilab/yomi-theme-obsidian",
+  "version": "0.1.0",
+  "description": "A reading-first Obsidian theme with editorial typography, curated paper surfaces, five book-highlight colors, and Style Settings controls.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/check-manifest.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
