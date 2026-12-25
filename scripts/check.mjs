@@ -256,9 +256,12 @@ if (!actualCss.includes('--yomi-obsidian-selection: hsla(var(--accent-h)') ||
   pass('text selection highlight invariants (Obsidian native accent HSL default + CM6 selectionLayer covered)');
 }
 
-// 12. Obsidian 1.16 Settings & search-input clearance invariants
-if (!actualCss.includes('.search-input-container input') || !actualCss.includes('padding-inline-start: 34px;')) {
-  fail('Settings/Search UI: .search-input-container input must reserve >= 34px leading padding so text never overlaps the search icon');
+// 12. Obsidian 1.16 Settings, dropdown, button, and search-input native clearance invariants
+if (!actualCss.includes('--dropdown-padding-end: 34px;') || !actualCss.includes('--dropdown-icon-background: transparent;')) {
+  fail('Settings/Controls UI: must configure native --dropdown-padding-end (>= 34px) and transparent --dropdown-icon-background so dropdown text never overlaps the chevron');
+}
+if (!actualCss.includes('--setting-items-divider-width: 0px;') || !actualCss.includes('--input-padding:')) {
+  fail('Settings/Controls UI: must configure native Obsidian 1.16 --setting-items-divider-width and --input-padding tokens');
 }
 if (/\.setting-item\s*\{[^}]*padding:\s*16px\s+0\s*;/.test(actualCss)) {
   fail('Settings UI: .setting-item must never zero horizontal padding on rounded setting cards');
@@ -266,8 +269,31 @@ if (/\.setting-item\s*\{[^}]*padding:\s*16px\s+0\s*;/.test(actualCss)) {
 if (!actualCss.includes('.setting-items > .setting-item')) {
   fail('Settings UI: missing single-owner grouped reset for .setting-items > .setting-item');
 }
-if (!failures.some((f) => f.startsWith('Settings'))) {
-  pass('Obsidian 1.16 Settings card padding, grouped framing, and search icon clearance invariants');
+// Whole-class lint: forbid raw padding overrides on Obsidian icon-bearing controls (dropdowns, comboboxes, search/date/text/number inputs)
+const forbiddenPaddingTargets = [
+  'select.dropdown',
+  '.dropdown',
+  '.combobox-button',
+  "input[type='search']",
+  "input[type='text']",
+  "input[type='date']",
+  "input[type='number']",
+  '.search-input-container input',
+];
+for (const file of srcFiles) {
+  const text = readFileSync(join(srcDir, file), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const [, rawSel, body] of text.matchAll(ruleRe)) {
+    const sel = rawSel.trim().replace(/\s+/g, ' ');
+    if (!/(?:^|;)\s*padding(?:-(?:inline|left|right|top|bottom|block)(?:-(?:start|end))?)?\s*:/.test(body)) continue;
+    for (const target of forbiddenPaddingTargets) {
+      if (sel.includes(target)) {
+        fail(`Controls UI (src/${file}): never set raw padding on "${sel}" (clobbers Obsidian native icon/chevron/clear-button clearance; use --input-padding / --dropdown-padding-* tokens instead)`);
+      }
+    }
+  }
+}
+if (!failures.some((f) => f.startsWith('Settings') || f.startsWith('Controls UI'))) {
+  pass('Obsidian 1.16 native control & Settings clearance invariants (0 raw padding clobbers on dropdowns/comboboxes/search/inputs)');
 }
 
 // 13. Typography & CJK craft invariants (unified SC fonts, native smoothing, autospace, kinsoku, UI type scale)

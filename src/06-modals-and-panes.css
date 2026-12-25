@@ -102,9 +102,19 @@
   padding: 0;
 }
 
-/* Obsidian 1.16+ standalone setting cards: proximity + calm surface, generous optical clearance */
-.setting-item,
-.vertical-tab-content .setting-item {
+/* Elevate controls inside all Settings rows onto --yomi-page via native tokens (zero padding clobber) */
+.modal.mod-settings .setting-item,
+body.mod-macos:not(.is-mobile) .modal.mod-settings .setting-item {
+  --background-modifier-form-field: var(--yomi-page);
+  --dropdown-background: var(--yomi-page);
+  --dropdown-background-hover: var(--yomi-well-hover);
+  --dropdown-icon-background: transparent;
+  --interactive-normal: var(--yomi-page);
+  --interactive-hover: var(--yomi-well-hover);
+}
+
+/* Obsidian 1.16+ standalone setting cards (excludes headings and .setting-items children so zero card-in-card) */
+.modal.mod-settings .vertical-tab-content .setting-item:not(.setting-item-heading) {
   background-color: var(--yomi-well);
   border: 1px solid var(--yomi-rule);
   border-radius: var(--yomi-radius-md);
@@ -113,8 +123,8 @@
   gap: 20px;
 }
 
-.setting-item.setting-item-heading,
-.vertical-tab-content .setting-item.setting-item-heading {
+.modal.mod-settings .vertical-tab-content .setting-item.setting-item-heading,
+.setting-group .setting-item.setting-item-heading {
   background-color: transparent;
   border: none;
   border-radius: 0;
@@ -122,31 +132,32 @@
   margin: 0;
 }
 
-.setting-item.setting-item-heading:first-child,
-.vertical-tab-content .setting-item.setting-item-heading:first-child {
+.modal.mod-settings .vertical-tab-content .setting-item.setting-item-heading:first-child,
+.setting-group .setting-item.setting-item-heading:first-child {
   padding-top: 0;
 }
 
 /* Obsidian 1.16+ grouped settings containers (.setting-items): single-owner card, proximity over dividers */
 .setting-items {
-  background-color: var(--yomi-well);
-  border: 1px solid var(--yomi-rule);
-  border-radius: var(--yomi-radius-md);
+  background-color: var(--setting-items-background);
+  border: var(--setting-items-border-width) solid var(--setting-items-border-color);
+  border-radius: var(--setting-items-radius);
   overflow: hidden;
   margin-bottom: 20px;
 }
 
 .setting-items > .setting-item,
-.vertical-tab-content .setting-items > .setting-item {
+.modal.mod-settings .vertical-tab-content .setting-items > .setting-item:not(.setting-item-heading) {
   background-color: transparent;
   border: none;
   border-radius: 0;
   margin: 0;
-  padding: 16px 20px;
+  padding: var(--setting-items-padding-y) var(--setting-items-padding-x);
 }
 
+.setting-group .setting-item:not(.setting-item-heading)::before,
 .setting-items > .setting-item + .setting-item,
-.vertical-tab-content .setting-items > .setting-item + .setting-item {
+.modal.mod-settings .vertical-tab-content .setting-items > .setting-item + .setting-item {
   border-top: none;
 }
 
@@ -155,18 +166,6 @@
   background-color: transparent;
   border: none;
   padding: 6px 0 12px 0;
-}
-
-/* Inputs and dropdowns inside setting cards sit cleanly on --yomi-page for crisp hierarchy */
-.setting-item input[type='text'],
-.setting-item input[type='search'],
-.setting-item input[type='number'],
-.setting-item textarea,
-.setting-item select.dropdown {
-  background-color: var(--yomi-page);
-  border: 1px solid var(--yomi-rule-strong);
-  border-radius: var(--yomi-radius-sm);
-  padding: 7px 12px;
 }
 
 .setting-item-heading .setting-item-name {

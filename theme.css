@@ -844,6 +844,43 @@ body {
   --status-bar-font-size: var(--yomi-ui-xs);
 }
 
+/* Native Obsidian 1.16 control tokens (beats .mod-macos & .mod-settings overrides;
+   preserves native icon, chevron, calendar-picker, and clear-button clearance everywhere) */
+body,
+body.mod-macos,
+body.mod-macos:not(.is-mobile) .mod-settings {
+  --input-radius: var(--yomi-radius-sm);
+  --input-border-width: 1px;
+  --input-border-width-focus: 1px;
+  --input-padding: 5px 12px;
+  --input-shadow: none;
+  --input-shadow-hover: none;
+  --button-radius: var(--yomi-radius-sm);
+  --search-input-radius: var(--yomi-radius-sm);
+  --clickable-icon-radius: var(--yomi-radius-sm);
+  --tab-radius: var(--yomi-radius-sm);
+  --interactive-normal: var(--yomi-well);
+  --interactive-hover: var(--yomi-well-hover);
+
+  /* Dropdown geometry via native tokens so fitted-width measurement and trailing chevron never overlap */
+  --dropdown-background: var(--yomi-well);
+  --dropdown-background-hover: var(--yomi-well-hover);
+  --dropdown-icon-background: transparent;
+  --dropdown-padding-start: 12px;
+  --dropdown-padding-end: 34px;
+  --dropdown-icon-inset: 10px;
+  --dropdown-text-align: start;
+
+  /* Obsidian 1.16 grouped Settings cards: generous optical clearance, proximity over ::before dividers */
+  --setting-items-background: var(--yomi-well);
+  --setting-items-padding-x: 20px;
+  --setting-items-padding-y: 16px;
+  --setting-items-radius: var(--yomi-radius-md);
+  --setting-items-border-width: 1px;
+  --setting-items-border-color: var(--yomi-rule);
+  --setting-items-divider-width: 0px;
+}
+
 /* Guarantee exact pure #FFFFFF (Light) and #000000 (Dark) background even when
    Obsidian's macOS translucency option (body.is-translucent) is turned on. */
 body.theme-light,
@@ -1096,24 +1133,23 @@ body.is-translucent .status-bar {
   background-color: var(--yomi-well);
 }
 
-/* Unified monochrome buttons, toggles, and form fields (descender-safe line-height) */
+/* Unified monochrome buttons, toggles, and form fields via native Obsidian tokens
+   (never clobber native padding on dropdowns, comboboxes, search fields, date pickers, or metadata inputs) */
 button {
-  border-radius: var(--yomi-radius-sm);
+  border-radius: var(--button-radius);
   font-weight: 500;
-  line-height: 1.45;
   box-shadow: none;
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
-button:not(.clickable-icon):not(.mod-cta):not(.mod-warning):not(.copy-code-button) {
-  background-color: var(--yomi-well);
+button:not(.clickable-icon):not(.combobox-button):not(.stepper-button):not(.metadata-add-button):not(.search-input-clear-button):not(.modal-close-button):not(.hotkey-filter-clear):not(.mod-cta):not(.mod-warning):not(.copy-code-button) {
+  background-color: var(--interactive-normal);
   color: var(--yomi-ink);
   border: 1px solid var(--yomi-rule-strong);
-  padding: 6px 14px;
 }
 
-button:not(.clickable-icon):not(.mod-cta):not(.mod-warning):not(.copy-code-button):hover {
-  background-color: var(--yomi-well-hover);
+button:not(.clickable-icon):not(.combobox-button):not(.stepper-button):not(.metadata-add-button):not(.search-input-clear-button):not(.modal-close-button):not(.hotkey-filter-clear):not(.mod-cta):not(.mod-warning):not(.copy-code-button):hover {
+  background-color: var(--interactive-hover);
   border-color: var(--yomi-ink-muted);
 }
 
@@ -1122,7 +1158,6 @@ button.mod-cta {
   color: var(--yomi-on-solid);
   border: 1px solid var(--yomi-solid);
   border-radius: var(--yomi-radius-pill);
-  padding: 6px 16px;
   font-weight: 600;
   box-shadow: none;
 }
@@ -1155,53 +1190,55 @@ button.mod-cta:hover {
   background-color: var(--yomi-on-solid);
 }
 
-input[type='text'],
-input[type='search'],
-input[type='email'],
-input[type='password'],
-input[type='number'],
-textarea,
-select.dropdown {
-  background-color: var(--yomi-well);
-  color: var(--yomi-ink);
+/* Crisp monochrome borders for standalone dropdowns & comboboxes while preserving native --dropdown-padding */
+select.dropdown:not(.conjunction),
+button.combobox-button {
   border: 1px solid var(--yomi-rule-strong);
-  border-radius: var(--yomi-radius-sm);
-  padding: 7px 12px;
   box-shadow: none;
   transition: border-color 140ms ease, background-color 140ms ease;
 }
 
-/* Preserve icon and clear-button clearance inside every Obsidian search field
-   (Settings search, Global Search, Hotkeys, Core/Community Plugins, Graph filter) */
-.search-input-container {
-  position: relative;
+.search-results-info select.dropdown {
+  border: none;
 }
 
-.search-input-container::before {
-  inset-inline-start: 11px;
+select.dropdown:not(.conjunction):hover,
+button.combobox-button:hover {
+  border-color: var(--yomi-ink-muted);
+  box-shadow: none;
 }
 
-body .search-input-container input,
-body .search-input-container input[type='search'],
-body .search-input-container input[type='text'] {
-  padding-inline-start: 34px;
-  padding-inline-end: 30px;
+select.dropdown:focus-visible,
+button.combobox-button:focus-visible {
+  border-color: var(--yomi-ink);
+  box-shadow: none;
+  outline: none;
 }
 
-input[type='text']:hover,
-input[type='search']:hover,
-textarea:hover,
-select.dropdown:hover {
+/* Subtle borders for standard form inputs without overriding native padding or borderless metadata/combobox fields */
+textarea:not(.metadata-input-longtext),
+input[type='text']:not(.metadata-input-text):not(.metadata-property-key-input):not(.prompt-input),
+input[type='search']:not(.prompt-input),
+input[type='email'],
+input[type='password'],
+input[type='number']:not(.metadata-input-number) {
   border-color: var(--yomi-rule-strong);
+  box-shadow: none;
+  transition: border-color 140ms ease, background-color 140ms ease;
 }
 
-input[type='text']:focus,
-input[type='search']:focus,
+.combobox .search-input-container input[type='search'],
+.bases-toolbar-menu-container .search-input-container input[type='search'] {
+  border: 0;
+  background-color: transparent;
+}
+
+textarea:not(.metadata-input-longtext):focus,
+input[type='text']:not(.metadata-input-text):not(.metadata-property-key-input):not(.prompt-input):focus,
+input[type='search']:not(.prompt-input):focus,
 input[type='email']:focus,
 input[type='password']:focus,
-input[type='number']:focus,
-textarea:focus,
-select.dropdown:focus {
+input[type='number']:not(.metadata-input-number):focus {
   border-color: var(--yomi-ink);
   background-color: var(--yomi-page);
   box-shadow: none;
@@ -1999,9 +2036,19 @@ body.yomi-sel-mono {
   padding: 0;
 }
 
-/* Obsidian 1.16+ standalone setting cards: proximity + calm surface, generous optical clearance */
-.setting-item,
-.vertical-tab-content .setting-item {
+/* Elevate controls inside all Settings rows onto --yomi-page via native tokens (zero padding clobber) */
+.modal.mod-settings .setting-item,
+body.mod-macos:not(.is-mobile) .modal.mod-settings .setting-item {
+  --background-modifier-form-field: var(--yomi-page);
+  --dropdown-background: var(--yomi-page);
+  --dropdown-background-hover: var(--yomi-well-hover);
+  --dropdown-icon-background: transparent;
+  --interactive-normal: var(--yomi-page);
+  --interactive-hover: var(--yomi-well-hover);
+}
+
+/* Obsidian 1.16+ standalone setting cards (excludes headings and .setting-items children so zero card-in-card) */
+.modal.mod-settings .vertical-tab-content .setting-item:not(.setting-item-heading) {
   background-color: var(--yomi-well);
   border: 1px solid var(--yomi-rule);
   border-radius: var(--yomi-radius-md);
@@ -2010,8 +2057,8 @@ body.yomi-sel-mono {
   gap: 20px;
 }
 
-.setting-item.setting-item-heading,
-.vertical-tab-content .setting-item.setting-item-heading {
+.modal.mod-settings .vertical-tab-content .setting-item.setting-item-heading,
+.setting-group .setting-item.setting-item-heading {
   background-color: transparent;
   border: none;
   border-radius: 0;
@@ -2019,31 +2066,32 @@ body.yomi-sel-mono {
   margin: 0;
 }
 
-.setting-item.setting-item-heading:first-child,
-.vertical-tab-content .setting-item.setting-item-heading:first-child {
+.modal.mod-settings .vertical-tab-content .setting-item.setting-item-heading:first-child,
+.setting-group .setting-item.setting-item-heading:first-child {
   padding-top: 0;
 }
 
 /* Obsidian 1.16+ grouped settings containers (.setting-items): single-owner card, proximity over dividers */
 .setting-items {
-  background-color: var(--yomi-well);
-  border: 1px solid var(--yomi-rule);
-  border-radius: var(--yomi-radius-md);
+  background-color: var(--setting-items-background);
+  border: var(--setting-items-border-width) solid var(--setting-items-border-color);
+  border-radius: var(--setting-items-radius);
   overflow: hidden;
   margin-bottom: 20px;
 }
 
 .setting-items > .setting-item,
-.vertical-tab-content .setting-items > .setting-item {
+.modal.mod-settings .vertical-tab-content .setting-items > .setting-item:not(.setting-item-heading) {
   background-color: transparent;
   border: none;
   border-radius: 0;
   margin: 0;
-  padding: 16px 20px;
+  padding: var(--setting-items-padding-y) var(--setting-items-padding-x);
 }
 
+.setting-group .setting-item:not(.setting-item-heading)::before,
 .setting-items > .setting-item + .setting-item,
-.vertical-tab-content .setting-items > .setting-item + .setting-item {
+.modal.mod-settings .vertical-tab-content .setting-items > .setting-item + .setting-item {
   border-top: none;
 }
 
@@ -2052,18 +2100,6 @@ body.yomi-sel-mono {
   background-color: transparent;
   border: none;
   padding: 6px 0 12px 0;
-}
-
-/* Inputs and dropdowns inside setting cards sit cleanly on --yomi-page for crisp hierarchy */
-.setting-item input[type='text'],
-.setting-item input[type='search'],
-.setting-item input[type='number'],
-.setting-item textarea,
-.setting-item select.dropdown {
-  background-color: var(--yomi-page);
-  border: 1px solid var(--yomi-rule-strong);
-  border-radius: var(--yomi-radius-sm);
-  padding: 7px 12px;
 }
 
 .setting-item-heading .setting-item-name {
