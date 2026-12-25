@@ -115,13 +115,11 @@ settings:
     default: false
   - id: yomi-selection
     title: Text selection highlight
-    description: Follows your OS Highlight color by default, or switch to Obsidian's accent or neutral gray.
+    description: Uses Obsidian's Appearance accent color by default (matching Obsidian's native selection), or switch to neutral monochrome.
     type: class-select
-    default: yomi-sel-system
+    default: yomi-sel-obsidian
     options:
-      - label: System highlight color (default)
-        value: yomi-sel-system
-      - label: Obsidian accent color
+      - label: Obsidian accent color (default)
         value: yomi-sel-obsidian
       - label: Neutral monochrome
         value: yomi-sel-mono
@@ -158,8 +156,7 @@ settings:
   --yomi-solid-hover: #272C30;
   --yomi-on-solid: #FFFFFF;
   --yomi-selection: #DCE3E8;
-  --yomi-system-selection: color-mix(in srgb, Highlight 65%, transparent);
-  --yomi-obsidian-selection: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.25);
+  --yomi-obsidian-selection: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.28);
   --yomi-link-underline: #0F14193D;
   --yomi-link-underline-hover: #0F1419A6;
   --yomi-shadow: #00000014;
@@ -200,7 +197,7 @@ settings:
   --text-accent: #0F1419;
   --text-accent-hover: #536471;
   --text-on-accent: #FFFFFF;
-  --text-selection: var(--yomi-system-selection);
+  --text-selection: var(--yomi-obsidian-selection);
   --text-highlight-bg: #FEF3B0;
   --text-highlight-bg-active: #FCE1C2;
   --caret-color: #0F1419;
@@ -281,8 +278,7 @@ settings:
   --yomi-solid-hover: #D7DBDC;
   --yomi-on-solid: #0F1419;
   --yomi-selection: #2F363D;
-  --yomi-system-selection: color-mix(in srgb, Highlight 36%, transparent);
-  --yomi-obsidian-selection: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.33);
+  --yomi-obsidian-selection: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.35);
   --yomi-link-underline: #E7E9EA42;
   --yomi-link-underline-hover: #E7E9EAA6;
   --yomi-shadow: #0000007A;
@@ -323,7 +319,7 @@ settings:
   --text-accent: #E7E9EA;
   --text-accent-hover: #888E94;
   --text-on-accent: #0F1419;
-  --text-selection: var(--yomi-system-selection);
+  --text-selection: var(--yomi-obsidian-selection);
   --text-highlight-bg: #4D3E0E;
   --text-highlight-bg-active: #542F10;
   --caret-color: #E7E9EA;
@@ -642,7 +638,6 @@ body:not(.yomi-width-full) .markdown-source-view.mod-cm6 .cm-content {
    ========================================================================== */
 
 body {
-  accent-color: var(--yomi-solid);
   --radius-s: var(--yomi-radius-sm);
   --radius-m: var(--yomi-radius-md);
   --radius-l: var(--yomi-radius-lg);
@@ -1465,13 +1460,14 @@ a.tag:hover {
   border-radius: 3px;
 }
 
-/* Text selection: follows OS system Highlight color by default across Reading View & Live Preview */
+/* Text selection: follows Obsidian's native accent color across Reading View, Live Preview, and Vim visual mode */
 ::selection {
   background-color: var(--text-selection);
   color: inherit;
 }
 
-.markdown-source-view.mod-cm6 .cm-focused .cm-selectionBackground,
+.markdown-source-view.mod-cm6 .cm-editor .cm-selectionLayer .cm-selectionBackground,
+.markdown-source-view.mod-cm6 .cm-editor.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground,
 .cm-s-obsidian .cm-focused .cm-selectionBackground {
   background-color: var(--text-selection);
 }
@@ -1684,10 +1680,6 @@ body.yomi-code-tinted {
 }
 
 /* Text selection highlight options */
-body.yomi-sel-system {
-  --text-selection: var(--yomi-system-selection);
-}
-
 body.yomi-sel-obsidian {
   --text-selection: var(--yomi-obsidian-selection);
 }

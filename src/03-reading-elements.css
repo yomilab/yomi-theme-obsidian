@@ -410,13 +410,14 @@ a.tag:hover {
   border-radius: 3px;
 }
 
-/* Text selection: follows OS system Highlight color by default across Reading View & Live Preview */
+/* Text selection: follows Obsidian's native accent color across Reading View, Live Preview, and Vim visual mode */
 ::selection {
   background-color: var(--text-selection);
   color: inherit;
 }
 
-.markdown-source-view.mod-cm6 .cm-focused .cm-selectionBackground,
+.markdown-source-view.mod-cm6 .cm-editor .cm-selectionLayer .cm-selectionBackground,
+.markdown-source-view.mod-cm6 .cm-editor.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground,
 .cm-s-obsidian .cm-focused .cm-selectionBackground {
   background-color: var(--text-selection);
 }

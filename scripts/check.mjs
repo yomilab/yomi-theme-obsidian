@@ -246,13 +246,14 @@ if (missingApp.length) {
   pass(`unified whole-app interface surfaces (${requiredAppSelectors.length}/${requiredAppSelectors.length} present)`);
 }
 
-// 11. Text selection highlight invariants (system Highlight default + Obsidian accent option)
-if (!actualCss.includes('--yomi-system-selection: color-mix(in srgb, Highlight') ||
-    !actualCss.includes('--text-selection: var(--yomi-system-selection);') ||
-    !actualCss.includes('--yomi-obsidian-selection: hsla(var(--accent-h)')) {
-  fail('Text selection: expected system Highlight default and Obsidian accent selection option');
+// 11. Text selection highlight invariants (Obsidian native accent HSL default + monochrome option)
+if (!actualCss.includes('--yomi-obsidian-selection: hsla(var(--accent-h)') ||
+    !actualCss.includes('--text-selection: var(--yomi-obsidian-selection);') ||
+    !actualCss.includes('.cm-selectionLayer .cm-selectionBackground') ||
+    actualCss.includes('color-mix(in srgb, Highlight')) {
+  fail('Text selection: expected Obsidian native accent HSL default (not broken Electron Highlight color-mix) and CM6 selectionLayer coverage');
 } else {
-  pass('text selection highlight invariants (OS Highlight default + Obsidian accent & monochrome options)');
+  pass('text selection highlight invariants (Obsidian native accent HSL default + CM6 selectionLayer covered)');
 }
 
 if (failures.length) {

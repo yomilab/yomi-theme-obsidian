@@ -3,7 +3,6 @@
    ========================================================================== */
 
 body {
-  accent-color: var(--yomi-solid);
   --radius-s: var(--yomi-radius-sm);
   --radius-m: var(--yomi-radius-md);
   --radius-l: var(--yomi-radius-lg);

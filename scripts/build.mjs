@@ -163,13 +163,11 @@ settings:
     default: false
   - id: yomi-selection
     title: Text selection highlight
-    description: Follows your OS Highlight color by default, or switch to Obsidian's accent or neutral gray.
+    description: Uses Obsidian's Appearance accent color by default (matching Obsidian's native selection), or switch to neutral monochrome.
     type: class-select
-    default: yomi-sel-system
+    default: yomi-sel-obsidian
     options:
-      - label: System highlight color (default)
-        value: yomi-sel-system
-      - label: Obsidian accent color
+      - label: Obsidian accent color (default)
         value: yomi-sel-obsidian
       - label: Neutral monochrome
         value: yomi-sel-mono
@@ -183,12 +181,9 @@ function modeVars(m, modeName) {
   const scrollThumb = alphaHex(m.ink, m.scrollAlpha);
   const scrollActive = alphaHex(m.ink, m.scrollActiveAlpha);
   const isDark = modeName === 'dark';
-  const systemSelection = isDark
-    ? 'color-mix(in srgb, Highlight 36%, transparent)'
-    : 'color-mix(in srgb, Highlight 65%, transparent)';
   const obsidianSelection = isDark
-    ? 'hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.33)'
-    : 'hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.25)';
+    ? 'hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.35)'
+    : 'hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.28)';
 
   const vars = [
     `--yomi-page: ${m.page};`,
@@ -204,7 +199,6 @@ function modeVars(m, modeName) {
     `--yomi-solid-hover: ${m.solidHover};`,
     `--yomi-on-solid: ${m.onSolid};`,
     `--yomi-selection: ${m.selection};`,
-    `--yomi-system-selection: ${systemSelection};`,
     `--yomi-obsidian-selection: ${obsidianSelection};`,
     `--yomi-link-underline: ${linkUnderline};`,
     `--yomi-link-underline-hover: ${linkUnderlineHover};`,
@@ -256,7 +250,7 @@ function modeVars(m, modeName) {
     `--text-accent: ${m.ink};`,
     `--text-accent-hover: ${m.inkSoft};`,
     `--text-on-accent: ${m.onSolid};`,
-    `--text-selection: var(--yomi-system-selection);`,
+    `--text-selection: var(--yomi-obsidian-selection);`,
     `--text-highlight-bg: ${m.highlight.yellow};`,
     `--text-highlight-bg-active: ${m.highlight.orange};`,
     `--caret-color: ${m.ink};`,

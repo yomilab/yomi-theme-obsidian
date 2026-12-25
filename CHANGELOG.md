@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Fixed gray text-selection highlight in Obsidian on macOS: Chromium/Electron does not resolve macOS `AppleHighlightColor` reliably inside `color-mix(in srgb, Highlight ...)`, so switched default `--text-selection` directly to Obsidian's native accent selection formula (`hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.28)` Light / `0.35` Dark), removed monochrome `accent-color` from `body`, and covered CodeMirror 6's `.cm-selectionLayer .cm-selectionBackground` selector with full specificity.
+
 ### Changed
 
 - Updated cursor text-selection highlight (`--text-selection`, `::selection`, `.cm-selectionBackground`) to follow the OS system `Highlight` color by default (`color-mix(in srgb, Highlight 65%/36%, transparent)` for readable ink contrast in both Light and Dark modes), preserved Obsidian's `--accent-h/s/l` variables so selecting **Obsidian accent color** in Style Settings (`yomi-selection`) uses Obsidian's native accent selection wash, and kept **Neutral monochrome** as an optional third mode.

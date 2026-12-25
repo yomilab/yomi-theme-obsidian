@@ -158,10 +158,6 @@ body.yomi-code-tinted {
 }
 
 /* Text selection highlight options */
-body.yomi-sel-system {
-  --text-selection: var(--yomi-system-selection);
-}
-
 body.yomi-sel-obsidian {
   --text-selection: var(--yomi-obsidian-selection);
 }
