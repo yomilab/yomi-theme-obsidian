@@ -161,16 +161,34 @@ settings:
     description: Off keeps calm monochrome syntax inside code blocks.
     type: class-toggle
     default: false
+  - id: yomi-selection
+    title: Text selection highlight
+    description: Follows your OS Highlight color by default, or switch to Obsidian's accent or neutral gray.
+    type: class-select
+    default: yomi-sel-system
+    options:
+      - label: System highlight color (default)
+        value: yomi-sel-system
+      - label: Obsidian accent color
+        value: yomi-sel-obsidian
+      - label: Neutral monochrome
+        value: yomi-sel-mono
 */`;
 
-function modeVars(m) {
-  const [h, s, l] = m.accentHsl;
+function modeVars(m, modeName) {
   const linkUnderline = alphaHex(m.ink, m.linkUnderlineAlpha);
   const linkUnderlineHover = alphaHex(m.ink, m.linkUnderlineHoverAlpha);
   const hoverBg = alphaHex(m.ink, m.hoverAlpha);
   const shadow = alphaHex('#000000', m.shadowAlpha);
   const scrollThumb = alphaHex(m.ink, m.scrollAlpha);
   const scrollActive = alphaHex(m.ink, m.scrollActiveAlpha);
+  const isDark = modeName === 'dark';
+  const systemSelection = isDark
+    ? 'color-mix(in srgb, Highlight 36%, transparent)'
+    : 'color-mix(in srgb, Highlight 65%, transparent)';
+  const obsidianSelection = isDark
+    ? 'hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.33)'
+    : 'hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.25)';
 
   const vars = [
     `--yomi-page: ${m.page};`,
@@ -186,6 +204,8 @@ function modeVars(m) {
     `--yomi-solid-hover: ${m.solidHover};`,
     `--yomi-on-solid: ${m.onSolid};`,
     `--yomi-selection: ${m.selection};`,
+    `--yomi-system-selection: ${systemSelection};`,
+    `--yomi-obsidian-selection: ${obsidianSelection};`,
     `--yomi-link-underline: ${linkUnderline};`,
     `--yomi-link-underline-hover: ${linkUnderlineHover};`,
     `--yomi-shadow: ${shadow};`,
@@ -211,10 +231,7 @@ function modeVars(m) {
     `--yomi-syn-type: ${m.syntax.type};`,
     `--yomi-syn-constant: ${m.syntax.constant};`,
 
-    /* Neutralize Obsidian's default chromatic accent HSL */
-    `--accent-h: ${h};`,
-    `--accent-s: ${s};`,
-    `--accent-l: ${l};`,
+    /* Keep resting chrome monochrome while preserving Obsidian's --accent-h/s/l for optional accent selection */
     `--color-accent: ${m.solid};`,
     `--color-accent-1: ${m.solid};`,
     `--color-accent-2: ${m.solidHover};`,
@@ -239,7 +256,7 @@ function modeVars(m) {
     `--text-accent: ${m.ink};`,
     `--text-accent-hover: ${m.inkSoft};`,
     `--text-on-accent: ${m.onSolid};`,
-    `--text-selection: ${m.selection};`,
+    `--text-selection: var(--yomi-system-selection);`,
     `--text-highlight-bg: ${m.highlight.yellow};`,
     `--text-highlight-bg-active: ${m.highlight.orange};`,
     `--caret-color: ${m.ink};`,
@@ -351,8 +368,8 @@ export function compileTheme() {
   --yomi-radius-pill: ${g.radiusPill};
 }`;
 
-  const lightBlock = `.theme-light {\n  color-scheme: light;\n${modeVars(modes.light)}\n}`;
-  const darkBlock = `.theme-dark {\n  color-scheme: dark;\n${modeVars(modes.dark)}\n}`;
+  const lightBlock = `.theme-light {\n  color-scheme: light;\n${modeVars(modes.light, 'light')}\n}`;
+  const darkBlock = `.theme-dark {\n  color-scheme: dark;\n${modeVars(modes.dark, 'dark')}\n}`;
 
   return [header, STYLE_SETTINGS_HEADER, rootBlock, lightBlock, darkBlock, ...modules].join('\n\n') + '\n';
 }

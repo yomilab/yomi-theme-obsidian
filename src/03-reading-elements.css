@@ -410,6 +410,17 @@ a.tag:hover {
   border-radius: 3px;
 }
 
+/* Text selection: follows OS system Highlight color by default across Reading View & Live Preview */
+::selection {
+  background-color: var(--text-selection);
+  color: inherit;
+}
+
+.markdown-source-view.mod-cm6 .cm-focused .cm-selectionBackground,
+.cm-s-obsidian .cm-focused .cm-selectionBackground {
+  background-color: var(--text-selection);
+}
+
 /* Mobile & narrow split panes keep comfortable optical margins */
 .is-mobile .markdown-preview-view,
 .is-mobile .markdown-source-view.mod-cm6 .cm-scroller {

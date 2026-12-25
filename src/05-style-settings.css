@@ -156,3 +156,16 @@ body.yomi-code-tinted {
   --code-property: var(--yomi-syn-function);
   --code-important: var(--yomi-syn-constant);
 }
+
+/* Text selection highlight options */
+body.yomi-sel-system {
+  --text-selection: var(--yomi-system-selection);
+}
+
+body.yomi-sel-obsidian {
+  --text-selection: var(--yomi-obsidian-selection);
+}
+
+body.yomi-sel-mono {
+  --text-selection: var(--yomi-selection);
+}

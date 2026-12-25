@@ -113,6 +113,18 @@ settings:
     description: Off keeps calm monochrome syntax inside code blocks.
     type: class-toggle
     default: false
+  - id: yomi-selection
+    title: Text selection highlight
+    description: Follows your OS Highlight color by default, or switch to Obsidian's accent or neutral gray.
+    type: class-select
+    default: yomi-sel-system
+    options:
+      - label: System highlight color (default)
+        value: yomi-sel-system
+      - label: Obsidian accent color
+        value: yomi-sel-obsidian
+      - label: Neutral monochrome
+        value: yomi-sel-mono
 */
 
 :root {
@@ -146,6 +158,8 @@ settings:
   --yomi-solid-hover: #272C30;
   --yomi-on-solid: #FFFFFF;
   --yomi-selection: #DCE3E8;
+  --yomi-system-selection: color-mix(in srgb, Highlight 65%, transparent);
+  --yomi-obsidian-selection: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.25);
   --yomi-link-underline: #0F14193D;
   --yomi-link-underline-hover: #0F1419A6;
   --yomi-shadow: #00000014;
@@ -166,9 +180,6 @@ settings:
   --yomi-syn-function: #1D568F;
   --yomi-syn-type: #5E3E8C;
   --yomi-syn-constant: #9A4D09;
-  --accent-h: 0;
-  --accent-s: 0%;
-  --accent-l: 8%;
   --color-accent: #0F1419;
   --color-accent-1: #0F1419;
   --color-accent-2: #272C30;
@@ -189,7 +200,7 @@ settings:
   --text-accent: #0F1419;
   --text-accent-hover: #536471;
   --text-on-accent: #FFFFFF;
-  --text-selection: #DCE3E8;
+  --text-selection: var(--yomi-system-selection);
   --text-highlight-bg: #FEF3B0;
   --text-highlight-bg-active: #FCE1C2;
   --caret-color: #0F1419;
@@ -270,6 +281,8 @@ settings:
   --yomi-solid-hover: #D7DBDC;
   --yomi-on-solid: #0F1419;
   --yomi-selection: #2F363D;
+  --yomi-system-selection: color-mix(in srgb, Highlight 36%, transparent);
+  --yomi-obsidian-selection: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.33);
   --yomi-link-underline: #E7E9EA42;
   --yomi-link-underline-hover: #E7E9EAA6;
   --yomi-shadow: #0000007A;
@@ -290,9 +303,6 @@ settings:
   --yomi-syn-function: #8CBDF2;
   --yomi-syn-type: #C7AEEC;
   --yomi-syn-constant: #E8AA70;
-  --accent-h: 0;
-  --accent-s: 0%;
-  --accent-l: 93%;
   --color-accent: #EFF3F4;
   --color-accent-1: #EFF3F4;
   --color-accent-2: #D7DBDC;
@@ -313,7 +323,7 @@ settings:
   --text-accent: #E7E9EA;
   --text-accent-hover: #888E94;
   --text-on-accent: #0F1419;
-  --text-selection: #2F363D;
+  --text-selection: var(--yomi-system-selection);
   --text-highlight-bg: #4D3E0E;
   --text-highlight-bg-active: #542F10;
   --caret-color: #E7E9EA;
@@ -1455,6 +1465,17 @@ a.tag:hover {
   border-radius: 3px;
 }
 
+/* Text selection: follows OS system Highlight color by default across Reading View & Live Preview */
+::selection {
+  background-color: var(--text-selection);
+  color: inherit;
+}
+
+.markdown-source-view.mod-cm6 .cm-focused .cm-selectionBackground,
+.cm-s-obsidian .cm-focused .cm-selectionBackground {
+  background-color: var(--text-selection);
+}
+
 /* Mobile & narrow split panes keep comfortable optical margins */
 .is-mobile .markdown-preview-view,
 .is-mobile .markdown-source-view.mod-cm6 .cm-scroller {
@@ -1660,6 +1681,19 @@ body.yomi-code-tinted {
   --code-tag: var(--yomi-syn-type);
   --code-property: var(--yomi-syn-function);
   --code-important: var(--yomi-syn-constant);
+}
+
+/* Text selection highlight options */
+body.yomi-sel-system {
+  --text-selection: var(--yomi-system-selection);
+}
+
+body.yomi-sel-obsidian {
+  --text-selection: var(--yomi-obsidian-selection);
+}
+
+body.yomi-sel-mono {
+  --text-selection: var(--yomi-selection);
 }
 
 /* ==========================================================================

@@ -246,6 +246,15 @@ if (missingApp.length) {
   pass(`unified whole-app interface surfaces (${requiredAppSelectors.length}/${requiredAppSelectors.length} present)`);
 }
 
+// 11. Text selection highlight invariants (system Highlight default + Obsidian accent option)
+if (!actualCss.includes('--yomi-system-selection: color-mix(in srgb, Highlight') ||
+    !actualCss.includes('--text-selection: var(--yomi-system-selection);') ||
+    !actualCss.includes('--yomi-obsidian-selection: hsla(var(--accent-h)')) {
+  fail('Text selection: expected system Highlight default and Obsidian accent selection option');
+} else {
+  pass('text selection highlight invariants (OS Highlight default + Obsidian accent & monochrome options)');
+}
+
 if (failures.length) {
   console.error('\nChecks failed:\n  - ' + failures.join('\n  - '));
   process.exit(1);

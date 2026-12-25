@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ### Changed
 
+- Updated cursor text-selection highlight (`--text-selection`, `::selection`, `.cm-selectionBackground`) to follow the OS system `Highlight` color by default (`color-mix(in srgb, Highlight 65%/36%, transparent)` for readable ink contrast in both Light and Dark modes), preserved Obsidian's `--accent-h/s/l` variables so selecting **Obsidian accent color** in Style Settings (`yomi-selection`) uses Obsidian's native accent selection wash, and kept **Neutral monochrome** as an optional third mode.
 - Unified and refined the full Obsidian app interface and reading content UI (`src/01-typography.css`, `src/02-chrome.css`, `src/03-reading-elements.css`, `src/06-modals-and-panes.css`):
   - **Whole-app chrome:** hover-revealed tab close buttons, seamless quiet view headers, muted ribbon & sidebar actions, ultra-thin minimal scrollbars, tabular status bar counters, and clean monochrome buttons/toggles/inputs.
   - **Unified overlays & panes:** seamless pure white/black Settings modal with hairline vertical split (no heavy gray slab), concentric Command Palette / Quick Switcher & Context Menus, flat editorial Search & Backlinks rows (zero card-in-card nesting), single-owner Hover Preview popovers, and minimalist monochrome Notices & Tooltips.
