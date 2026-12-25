@@ -1,6 +1,88 @@
 /* ==========================================================================
-   01. Typography & Centered Reading Measure (Exact X Articles Metrics)
+   01. Typography & Centered Reading Measure (X Articles + Refined CJK)
    ========================================================================== */
+
+/* Dedicated Simplified Chinese font mapping scoped via unicode-range so Latin keeps
+   native SF Pro / Chirp while Hanzi & CJK punctuation always use crisp Simplified
+   Chinese faces (never leaking Japanese Hiragino fallbacks under lang="en" or
+   smearing faux-bold strokes on PingFang SC at weight 700/800). */
+@font-face {
+  font-family: 'Yomi CJK Sans';
+  src:
+    local('PingFang SC Regular'),
+    local('PingFangSC-Regular'),
+    local('Hiragino Sans GB W3'),
+    local('HiraginoSansGB-W3'),
+    local('Noto Sans CJK SC Regular'),
+    local('Microsoft YaHei');
+  font-weight: 100 499;
+  font-style: normal;
+  unicode-range: U+2E80-2EFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: 'Yomi CJK Sans';
+  src:
+    local('PingFang SC Medium'),
+    local('PingFangSC-Medium'),
+    local('Hiragino Sans GB W3'),
+    local('HiraginoSansGB-W3'),
+    local('Noto Sans CJK SC Medium');
+  font-weight: 500;
+  font-style: normal;
+  unicode-range: U+2E80-2EFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: 'Yomi CJK Sans';
+  src:
+    local('PingFang SC Semibold'),
+    local('PingFangSC-Semibold'),
+    local('Hiragino Sans GB W6'),
+    local('HiraginoSansGB-W6'),
+    local('Noto Sans CJK SC DemiLight');
+  font-weight: 600;
+  font-style: normal;
+  unicode-range: U+2E80-2EFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: 'Yomi CJK Sans';
+  src:
+    local('Hiragino Sans GB W6'),
+    local('HiraginoSansGB-W6'),
+    local('PingFang SC Semibold'),
+    local('PingFangSC-Semibold'),
+    local('Noto Sans CJK SC Bold'),
+    local('Microsoft YaHei Bold');
+  font-weight: 700 900;
+  font-style: normal;
+  unicode-range: U+2E80-2EFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: 'Yomi CJK Serif';
+  src:
+    local('Songti SC Regular'),
+    local('STSongti-SC-Regular'),
+    local('Noto Serif CJK SC Regular'),
+    local('STSong');
+  font-weight: 100 599;
+  font-style: normal;
+  unicode-range: U+2E80-2EFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: 'Yomi CJK Serif';
+  src:
+    local('Songti SC Bold'),
+    local('STSongti-SC-Bold'),
+    local('Noto Serif CJK SC Bold'),
+    local('STSong');
+  font-weight: 600 900;
+  font-style: normal;
+  unicode-range: U+2E80-2EFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
+}
 
 body {
   --font-interface-theme: var(--yomi-font-sans);
@@ -9,11 +91,11 @@ body {
 
   --font-text-size: var(--yomi-body-size);
   --line-height-normal: var(--yomi-line-height);
-  --line-height-tight: 1.3;
+  --line-height-tight: 1.35;
   --file-line-width: var(--yomi-measure);
   --file-margins: clamp(32px, 5vw, 56px) clamp(20px, 4vw, 36px);
 
-  /* X Articles vertical rhythm: 16px body, 27px line-height (1.6875), 27px paragraph break (54px step) */
+  /* Editorial bilingual rhythm: 17px body, 1.75 (~30px) line-height, calm 1.55em paragraph break */
   --p-spacing: var(--yomi-p-spacing);
   --list-spacing: 0.45em;
   --list-indent: 1.55em;
@@ -21,13 +103,13 @@ body {
   --indentation-guide-color: var(--yomi-rule);
   --indentation-guide-color-active: var(--yomi-rule-strong);
 
-  /* Strictly monochrome heading hierarchy matching X Articles with tight display leading */
+  /* Strictly monochrome heading hierarchy tuned for both Latin and dense CJK titles */
   --inline-title-font: var(--font-text);
-  --inline-title-size: 2.125rem;
-  --inline-title-weight: 800;
-  --inline-title-line-height: 1.16;
+  --inline-title-size: 2rem;
+  --inline-title-weight: 700;
+  --inline-title-line-height: 1.28;
   --inline-title-color: var(--yomi-ink);
-  --inline-title-margin-bottom: 0.5em;
+  --inline-title-margin-bottom: 0.55em;
 
   --h1-font: var(--font-text);
   --h2-font: var(--font-text);
@@ -36,23 +118,23 @@ body {
   --h5-font: var(--font-text);
   --h6-font: var(--font-text);
 
-  --h1-size: 2.125rem;
-  --h2-size: 1.45rem;
+  --h1-size: 2rem;
+  --h2-size: 1.4rem;
   --h3-size: 1.1875rem;
-  --h4-size: 1rem;
+  --h4-size: 1.0625rem;
   --h5-size: 0.9375rem;
   --h6-size: 0.875rem;
 
-  --h1-weight: 800;
+  --h1-weight: 700;
   --h2-weight: 700;
   --h3-weight: 700;
   --h4-weight: 600;
   --h5-weight: 600;
   --h6-weight: 600;
 
-  --h1-line-height: 1.16;
-  --h2-line-height: 1.24;
-  --h3-line-height: 1.32;
+  --h1-line-height: 1.28;
+  --h2-line-height: 1.34;
+  --h3-line-height: 1.38;
   --h4-line-height: 1.45;
   --h5-line-height: 1.5;
   --h6-line-height: 1.5;
@@ -68,9 +150,9 @@ body {
   --bold-color: var(--yomi-ink);
   --italic-color: var(--yomi-ink);
 
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
+  /* Preserve native macOS font smoothing (matches X Articles; avoids thinning Chinese strokes on #000) */
+  -webkit-font-smoothing: auto;
+  font-kerning: normal;
 }
 
 /* Enforce X Articles font stack out of the box even when appearance.json sets custom fonts.
@@ -86,6 +168,7 @@ body.yomi-font-serif:not(.yomi-font-obsidian) {
   --font-text: var(--yomi-font-serif);
   --font-text-override: var(--yomi-font-serif);
   --yomi-body-size: var(--yomi-serif-body-size);
+  --line-height-normal: 1.8;
 }
 
 body:not(.yomi-font-obsidian) .markdown-preview-view,
@@ -102,9 +185,28 @@ body:not(.yomi-font-obsidian) .markdown-source-view.mod-cm6 .cm-content {
   font-size: var(--yomi-body-size);
   line-height: var(--line-height-normal);
   color: var(--yomi-ink);
+  line-break: strict;
+  overflow-wrap: break-word;
 }
 
-/* Explicit Live Preview heading sizing so headings keep full X Articles scale */
+/* Automatic optical CJK-Latin spacing in read-only Reading View only;
+   explicitly disabled on editable CodeMirror/input/code surfaces to protect caret & IME geometry */
+.markdown-preview-view .markdown-rendered,
+.markdown-preview-view .inline-title {
+  text-autospace: normal;
+  hanging-punctuation: allow-end;
+}
+
+.cm-editor,
+[contenteditable='true'],
+textarea,
+input,
+pre,
+code {
+  text-autospace: no-autospace;
+}
+
+/* Explicit Live Preview heading sizing so headings keep full editorial scale */
 body:not(.yomi-font-obsidian) .markdown-source-view.mod-cm6 .HyperMD-header-1 {
   font-size: var(--h1-size);
   line-height: var(--h1-line-height);
@@ -130,13 +232,64 @@ body:not(.yomi-font-obsidian) .markdown-source-view.mod-cm6 .HyperMD-header-4 {
 }
 
 .inline-title {
+  font-size: var(--inline-title-size);
+  font-weight: var(--inline-title-weight);
+  line-height: var(--inline-title-line-height);
+  color: var(--inline-title-color);
+  margin-bottom: var(--inline-title-margin-bottom);
   outline: none;
+  line-break: strict;
+  overflow-wrap: break-word;
 }
 
 .inline-title[data-placeholder]::before {
   color: var(--yomi-ink-muted);
 }
 
+.markdown-rendered h1 {
+  font-size: var(--h1-size);
+  font-weight: var(--h1-weight);
+  line-height: var(--h1-line-height);
+  color: var(--h1-color);
+}
+
+.markdown-rendered h2 {
+  font-size: var(--h2-size);
+  font-weight: var(--h2-weight);
+  line-height: var(--h2-line-height);
+  color: var(--h2-color);
+}
+
+.markdown-rendered h3 {
+  font-size: var(--h3-size);
+  font-weight: var(--h3-weight);
+  line-height: var(--h3-line-height);
+  color: var(--h3-color);
+}
+
+.markdown-rendered h4 {
+  font-size: var(--h4-size);
+  font-weight: var(--h4-weight);
+  line-height: var(--h4-line-height);
+  color: var(--h4-color);
+}
+
+.markdown-rendered h5 {
+  font-size: var(--h5-size);
+  font-weight: var(--h5-weight);
+  line-height: var(--h5-line-height);
+  color: var(--h5-color);
+}
+
+.markdown-rendered h6 {
+  font-size: var(--h6-size);
+  font-weight: var(--h6-weight);
+  line-height: var(--h6-line-height);
+  color: var(--h6-color);
+}
+
+/* Use text-wrap: pretty (not balance) on headings so multi-character Chinese words
+   are never split mid-word just to force equal line widths */
 .inline-title,
 .markdown-rendered h1,
 .markdown-rendered h2,
@@ -144,23 +297,24 @@ body:not(.yomi-font-obsidian) .markdown-source-view.mod-cm6 .HyperMD-header-4 {
 .markdown-rendered h4,
 .markdown-rendered h5,
 .markdown-rendered h6 {
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
+/* Gentle negative tracking that tightens Latin display titles without crushing Hanzi */
 .inline-title,
 .markdown-rendered h1,
 .HyperMD-header-1 {
-  letter-spacing: -0.028em;
+  letter-spacing: -0.012em;
 }
 
 .markdown-rendered h2,
 .HyperMD-header-2 {
-  letter-spacing: -0.02em;
+  letter-spacing: -0.008em;
 }
 
 .markdown-rendered h3,
 .HyperMD-header-3 {
-  letter-spacing: -0.014em;
+  letter-spacing: -0.004em;
 }
 
 .markdown-rendered h1 {

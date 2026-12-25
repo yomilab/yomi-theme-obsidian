@@ -77,11 +77,11 @@ settings:
     type: class-select
     default: yomi-leading-article
     options:
-      - label: Compact (1.5)
+      - label: Compact (1.55)
         value: yomi-leading-compact
-      - label: X Article (1.69 / 27px)
+      - label: X Article (1.75 / 30px)
         value: yomi-leading-article
-      - label: Airy (1.85)
+      - label: Airy (1.9)
         value: yomi-leading-airy
   - id: yomi-focus-chrome
     title: Quiet Focus chrome

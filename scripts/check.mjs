@@ -195,11 +195,11 @@ if (!settingsMatch) {
 if (palette.typography.measure !== '600px') {
   fail(`X Articles parity: typography.measure expected "600px", got "${palette.typography.measure}"`);
 }
-if (palette.typography.bodySize !== '16px') {
-  fail(`X Articles parity: typography.bodySize expected "16px", got "${palette.typography.bodySize}"`);
+if (palette.typography.bodySize !== '17px') {
+  fail(`X Articles parity: typography.bodySize expected "17px", got "${palette.typography.bodySize}"`);
 }
-if (palette.typography.lineHeight !== 1.6875) {
-  fail(`X Articles parity: typography.lineHeight expected 1.6875 (27px @ 16px), got ${palette.typography.lineHeight}`);
+if (palette.typography.lineHeight !== 1.75) {
+  fail(`X Articles parity: typography.lineHeight expected 1.75 (~30px @ 17px), got ${palette.typography.lineHeight}`);
 }
 if (!actualCss.includes('body:not(.yomi-width-full) .markdown-preview-view .markdown-preview-sizer') ||
     !actualCss.includes('body:not(.yomi-width-full) .markdown-source-view.mod-cm6 .cm-sizer')) {
@@ -212,7 +212,7 @@ if (!actualCss.includes('body:not(.yomi-font-obsidian)')) {
   fail('X Articles parity: must enforce X Articles sans font stack unless user picks Obsidian default');
 }
 if (!failures.some((f) => f.startsWith('X Articles parity:'))) {
-  pass('X Articles parity invariants (600px width regardless of readableLineLength, opaque translucency override, 16px/27px typography override)');
+  pass('X Articles parity invariants (600px width regardless of readableLineLength, opaque translucency override, 17px/1.75 bilingual typography override)');
 }
 
 // 9. Quiet link underline invariants (dim rest opacity, dotted style, Live Preview coverage)
@@ -270,15 +270,24 @@ if (!failures.some((f) => f.startsWith('Settings'))) {
   pass('Obsidian 1.16 Settings card padding, grouped framing, and search icon clearance invariants');
 }
 
-// 13. Typography craft invariants (text-wrap balance/pretty, serif x-height compensation, UI type scale)
-if (!actualCss.includes('text-wrap: balance;') || !actualCss.includes('text-wrap: pretty;')) {
-  fail('Typography craft: expected text-wrap: balance on headings and text-wrap: pretty on prose');
+// 13. Typography & CJK craft invariants (unified SC fonts, native smoothing, autospace, kinsoku, UI type scale)
+if (!actualCss.includes('text-wrap: pretty;')) {
+  fail('Typography craft: expected text-wrap: pretty on headings and prose');
 }
-if (!actualCss.includes('--yomi-serif-body-size: 17.5px;') || !actualCss.includes('--yomi-ui-xs: 11px;')) {
-  fail('Typography craft: expected serif x-height compensation (17.5px) and tokenized micro UI type scale');
+if (!actualCss.includes('--yomi-serif-body-size: 18px;') || !actualCss.includes('--yomi-ui-xs: 11px;')) {
+  fail('Typography craft: expected serif x-height compensation (18px) and tokenized micro UI type scale');
+}
+if (!actualCss.includes("font-family: 'Yomi CJK Sans';") || !actualCss.includes("font-family: 'Yomi CJK Serif';")) {
+  fail('Typography craft: expected dedicated unicode-range @font-face rules for Yomi CJK Sans and Yomi CJK Serif');
+}
+if (actualCss.includes('-webkit-font-smoothing: antialiased')) {
+  fail('Typography craft: avoid -webkit-font-smoothing: antialiased which thins Chinese PingFang SC strokes on dark canvas');
+}
+if (!actualCss.includes('text-autospace: normal;') || !actualCss.includes('text-autospace: no-autospace;') || !actualCss.includes('line-break: strict;')) {
+  fail('Typography craft: expected Reading View text-autospace: normal, editor no-autospace guard, and line-break: strict');
 }
 if (!failures.some((f) => f.startsWith('Typography craft:'))) {
-  pass('typography craft invariants (text-wrap balance/pretty, serif x-height match, 11/12/13/14px UI scale)');
+  pass('typography & CJK craft invariants (Yomi CJK Sans/Serif unicode-range, native smoothing, Reading View autospace + CM6 guard, line-break: strict, 11–14px UI scale)');
 }
 
 if (failures.length) {
