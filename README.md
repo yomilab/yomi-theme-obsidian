@@ -4,10 +4,10 @@
 
 Designed for long-form reading, essays, clipped articles, and book highlights without visual clutter:
 
-- **Pure white and black monochrome:** Seamless `#FFFFFF` light canvas and `#000000` (Lights Out) dark canvas with no competing default chromatic accent.
-- **X Articles reading layout:** Centered `600px` editorial column (enforced in both Reading View and Live Preview even if Obsidian's Readable Line Length setting is off), commanding `34px` heavy sans-serif title, exact X Articles `16px` / `27px` (`1.6875`) prose rhythm with `27px` paragraph spacing, monochrome underlined links, crisp `1px` hairlines, and borderless `16px` rounded article imagery.
+- **Pure white and black monochrome:** Seamless `#FFFFFF` light canvas and `#000000` (Lights Out) dark canvas (overriding macOS translucency) with no competing default chromatic accent; cursor text selection follows Obsidian's native accent color (with a neutral monochrome option).
+- **X Articles & bilingual CJK reading layout:** Centered `600px` editorial column (enforced in both Reading View and Live Preview even if Obsidian's Readable Line Length setting is off), native macOS font smoothing (`auto`) for full stroke presence on `#000000`, dedicated `unicode-range` Simplified Chinese font mapping (`PingFang SC` + native `Hiragino Sans GB W6` bold in Sans mode; `Songti SC` in Book Serif mode), `17px` / `1.75` (`~30px`, ~35 Hanzi or ~70 Latin chars per line) bilingual prose rhythm, Reading View `text-autospace` + strict kinsoku line breaking, whisper-dim dotted link underlines, crisp `1px` hairlines, and borderless `16px` rounded article imagery.
 - **Five book-highlight colors:** Yellow, blue, pink, orange, and green aligned with Kindle, Apple Books, and [Yomi Highlights](https://highlights.yomilab.app) — with Soft Wash, Colored Underline, and Monochrome Gray options.
-- **Focused Style Settings:** 10 reading-focused controls across 3 clean sections (*Reading Layout*, *Typography*, *Reading Elements & Highlights*).
+- **Focused Style Settings:** 11 reading-focused controls across 3 clean sections (*Reading Layout*, *Typography*, *Reading Elements & Highlights*).
 
 ## Install
 
@@ -44,7 +44,7 @@ No runtime dependencies; Node 18+.
 - `manifest.json` — Obsidian Community Theme metadata (`Yomi Reading`).
 - `theme.css` — Generated stylesheet at repo root (never edit by hand).
 - `tokens/palette.json` — Single source of truth for Light/Dark colors, typography, and geometry tokens.
-- `src/` — Modular CSS sources (`01-typography.css` … `05-style-settings.css`).
+- `src/` — Modular CSS sources (`01-typography.css` … `06-modals-and-panes.css`).
 - `scripts/build.mjs` & `scripts/check.mjs` — Deterministic generator and automated contrast/geometry/token fitness checks.
 - `fixtures/reading-sample.md` — Bilingual Latin + CJK reading fixture for testing inside Obsidian.
 - `preview/index.html` — Local Obsidian-DOM visual QA harness loading root `theme.css`.
