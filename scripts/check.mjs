@@ -196,7 +196,7 @@ if (!settingsMatch) {
   }
 }
 
-// 8. Minimal reading baseline invariants (prevent live Obsidian override regressions)
+// 8. Minimal reading baseline & frosted sidebar split invariants
 if (palette.typography.measure !== '600px') {
   fail(`Minimal baseline: typography.measure expected "600px", got "${palette.typography.measure}"`);
 }
@@ -210,14 +210,17 @@ if (!actualCss.includes('body:not(.yomi-width-full) .markdown-preview-view .mark
     !actualCss.includes('body:not(.yomi-width-full) .markdown-source-view.mod-cm6 .cm-sizer')) {
   fail('Minimal baseline: reading column width must apply unconditionally to Reading View and Live Preview even when readableLineLength is off');
 }
-if (!actualCss.includes('body.theme-dark.is-translucent') || !actualCss.includes('body.theme-light.is-translucent')) {
-  fail('Minimal baseline: must explicitly override body.is-translucent so background stays pure #000000 / #FFFFFF');
+if (!actualCss.includes('body.is-translucent .workspace-split.mod-root') || !actualCss.includes('--workspace-background-translucent:')) {
+  fail('Minimal baseline: must keep main reading pane (.mod-root) opaque while preserving native macOS translucency on sidebars');
+}
+if (actualCss.includes('body.is-translucent .workspace-split.mod-left-split')) {
+  fail('Minimal baseline: do not force opaque fill onto body.is-translucent .workspace-split.mod-left-split (kills frosted glass sidebar)');
 }
 if (!actualCss.includes('body:not(.yomi-font-obsidian)')) {
   fail('Minimal baseline: must enforce Minimal sans font stack unless user picks Obsidian default');
 }
 if (!failures.some((f) => f.startsWith('Minimal baseline:'))) {
-  pass('Minimal reading baseline invariants (600px width regardless of readableLineLength, opaque translucency override, 17px/1.75 bilingual typography override)');
+  pass('Minimal reading baseline & frosted-sidebar split invariants (600px solid reading sheet + native translucent sidebar + 17px/1.75 bilingual typography)');
 }
 
 // 9. Quiet link underline invariants (dim rest opacity, dotted style, Live Preview coverage)
@@ -274,7 +277,7 @@ if (/\.setting-item\s*\{[^}]*padding:\s*16px\s+0\s*;/.test(actualCss)) {
 if (!actualCss.includes('.setting-items > .setting-item')) {
   fail('Settings UI: missing single-owner grouped reset for .setting-items > .setting-item');
 }
-// Whole-class lint: forbid raw padding overrides on Obsidian icon-bearing controls (dropdowns, comboboxes, search/date/text/number inputs)
+// Whole-class lint: forbid raw padding overrides on Obsidian icon-bearing controls & sidebar tree rows
 const forbiddenPaddingTargets = [
   'select.dropdown',
   '.dropdown',
@@ -284,6 +287,9 @@ const forbiddenPaddingTargets = [
   "input[type='date']",
   "input[type='number']",
   '.search-input-container input',
+  '.nav-file-title',
+  '.nav-folder-title',
+  '.tree-item-self',
 ];
 for (const file of srcFiles) {
   const text = readFileSync(join(srcDir, file), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');

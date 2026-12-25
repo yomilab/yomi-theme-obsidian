@@ -40,6 +40,26 @@ settings:
     description: Gently dims sidebars, ribbon, and status bar until hovered.
     type: class-toggle
     default: false
+  - id: yomi-sidebar-surface
+    title: Sidebar surface
+    description: Uses native macOS frosted glass vibrancy when Obsidian's Translucent window setting is enabled, while keeping the reading pane solid.
+    type: class-select
+    default: yomi-sidebar-glass
+    options:
+      - label: Frosted glass (default)
+        value: yomi-sidebar-glass
+      - label: Solid monochrome
+        value: yomi-sidebar-solid
+  - id: yomi-sidebar-density
+    title: Sidebar item density
+    description: Single-line compact rows keep long note lists crisp and scannable.
+    type: class-select
+    default: yomi-sidebar-compact
+    options:
+      - label: Compact single-line (default)
+        value: yomi-sidebar-compact
+      - label: Relaxed wrapped
+        value: yomi-sidebar-wrapped
   - id: yomi-props
     title: Properties in Reading View
     type: class-select
@@ -165,6 +185,13 @@ settings:
   --yomi-link-underline: #0F14193D;
   --yomi-link-underline-hover: #0F1419A6;
   --yomi-shadow: #00000014;
+  --yomi-tab-strip: #F7F9F9;
+  --yomi-glass-tint: #FFFFFFB8;
+  --yomi-glass-hover: #0F14190F;
+  --yomi-glass-active: #0F14191A;
+  --yomi-glass-divider: #0F141917;
+  --yomi-glass-collapse: #0F141961;
+  --workspace-background-translucent: #FFFFFFB8;
   --yomi-hl-yellow: #FEF3B0;
   --yomi-hl-blue: #D4EAFC;
   --yomi-hl-pink: #FADCE6;
@@ -287,6 +314,13 @@ settings:
   --yomi-link-underline: #E7E9EA42;
   --yomi-link-underline-hover: #E7E9EAA6;
   --yomi-shadow: #0000007A;
+  --yomi-tab-strip: #0B0C0E;
+  --yomi-glass-tint: #0000008F;
+  --yomi-glass-hover: #E7E9EA14;
+  --yomi-glass-active: #E7E9EA21;
+  --yomi-glass-divider: #E7E9EA1C;
+  --yomi-glass-collapse: #E7E9EA61;
+  --workspace-background-translucent: #0000008F;
   --yomi-hl-yellow: #4D3E0E;
   --yomi-hl-blue: #163854;
   --yomi-hl-pink: #522236;
@@ -825,23 +859,34 @@ body {
   --divider-width-hover: 2px;
   --tab-outline-width: 0px;
   --tab-radius: var(--yomi-radius-sm);
-  --tab-radius-active: var(--yomi-radius-sm);
+  --tab-radius-active: 6px 6px 0 0;
   --tab-curve: 0px;
   --tab-divider-color: transparent;
   --tab-font-size: var(--yomi-ui-sm);
   --tab-font-weight: 500;
 
+  /* Compact single-line sidebar tree (~26px rows) via native Obsidian 1.16 tokens */
   --nav-item-size: var(--yomi-ui-md);
   --nav-item-weight: 450;
-  --nav-item-weight-active: 600;
+  --nav-item-weight-hover: 450;
+  --nav-item-weight-active: 550;
+  --nav-item-radius: var(--yomi-radius-sm);
+  --nav-item-padding: 4px 8px 4px 24px;
+  --nav-item-parent-padding: 4px 8px 4px 24px;
+  --nav-item-margin-bottom: 1px;
+  --nav-item-children-padding-start: 4px;
+  --nav-item-children-margin-start: 12px;
+  --nav-item-white-space: pre;
   --nav-indentation-guide-width: 1px;
   --nav-indentation-guide-color: var(--yomi-rule);
 
   --ribbon-width: 42px;
   --header-height: 38px;
-  --status-bar-border-width: 0;
-  --status-bar-radius: 0;
+  --status-bar-border-width: 1px 0 0 1px;
+  --status-bar-radius: 8px 0 0 0;
   --status-bar-font-size: var(--yomi-ui-xs);
+  --status-bar-background: var(--yomi-well);
+  --status-bar-border-color: var(--yomi-rule);
 }
 
 /* Native Obsidian 1.16 control tokens (beats .mod-macos & .mod-settings overrides;
@@ -859,6 +904,8 @@ body.mod-macos:not(.is-mobile) .mod-settings {
   --search-input-radius: var(--yomi-radius-sm);
   --clickable-icon-radius: var(--yomi-radius-sm);
   --tab-radius: var(--yomi-radius-sm);
+  --nav-item-radius: var(--yomi-radius-sm);
+  --vault-profile-radius: var(--yomi-radius-sm);
   --interactive-normal: var(--yomi-well);
   --interactive-hover: var(--yomi-well-hover);
 
@@ -881,69 +928,87 @@ body.mod-macos:not(.is-mobile) .mod-settings {
   --setting-items-divider-width: 0px;
 }
 
-/* Guarantee exact pure #FFFFFF (Light) and #000000 (Dark) background even when
-   Obsidian's macOS translucency option (body.is-translucent) is turned on. */
-body.theme-light,
-body.theme-light.is-translucent,
-body.theme-dark,
-body.theme-dark.is-translucent {
-  --background-primary: var(--yomi-page);
-  --background-primary-alt: var(--yomi-well);
-  --background-secondary: var(--yomi-chrome);
-  --background-secondary-alt: var(--yomi-well);
-  --titlebar-background: var(--yomi-chrome);
-  --titlebar-background-focused: var(--yomi-chrome);
-  --ribbon-background: var(--yomi-chrome);
-  --ribbon-background-collapsed: var(--yomi-chrome);
-  --tab-container-background: var(--yomi-chrome);
+/* Split Surface Model:
+   1. When macOS Translucent window is enabled (and not fullscreen / not Solid monochrome mode),
+      keep sidebars, titlebar, and vault footer translucent over native macOS vibrancy.
+   2. Always keep the main reading sheet (.workspace-split.mod-root) 100% solid opaque #FFFFFF / #000000. */
+body.theme-light:not(.is-translucent),
+body.theme-light.is-fullscreen,
+body.theme-light.yomi-sidebar-solid,
+body.theme-dark:not(.is-translucent),
+body.theme-dark.is-fullscreen,
+body.theme-dark.yomi-sidebar-solid {
   background-color: var(--yomi-page);
 }
 
-/* Seamless pure canvas across app root, reading view, live preview, sidebars, tabs, ribbon.
-   Higher specificity under body.is-translucent beats Obsidian's macOS vibrancy transparent rules. */
-body .app-container,
-body .horizontal-main-container,
-body .workspace,
-body .workspace-split,
+body.is-translucent:not(.is-fullscreen):not(.yomi-sidebar-solid) {
+  background-color: transparent;
+  --workspace-background-translucent: var(--yomi-glass-tint);
+  --nav-item-background-hover: var(--yomi-glass-hover);
+  --nav-item-background-active: var(--yomi-glass-active);
+  --nav-collapse-icon-color: var(--yomi-glass-collapse);
+  --nav-collapse-icon-color-collapsed: var(--yomi-glass-collapse);
+  --nav-indentation-guide-color: var(--yomi-glass-divider);
+  --divider-color: var(--yomi-glass-divider);
+}
+
+body.is-translucent:not(.is-fullscreen):not(.yomi-sidebar-solid) .app-container,
+body.is-translucent:not(.is-fullscreen):not(.yomi-sidebar-solid) .titlebar {
+  background-color: var(--workspace-background-translucent);
+}
+
+/* Main reading pane ALWAYS stays pure solid opaque #FFFFFF (Light) / #000000 (Dark) */
 body .workspace-split.mod-root,
-body .workspace-split.mod-left-split,
-body .workspace-split.mod-right-split,
-body .workspace-tabs,
-body .workspace-tab-container,
-body .workspace-leaf,
-body .workspace-leaf-content,
-body .view-content,
-body .markdown-preview-view,
-body .markdown-source-view,
-body .markdown-source-view.mod-cm6 .cm-editor,
-body .markdown-source-view.mod-cm6 .cm-scroller,
-body .titlebar,
-body .workspace-ribbon,
-body .workspace-tab-header-container,
-body .view-header,
-body .status-bar,
-body.is-translucent .app-container,
-body.is-translucent .horizontal-main-container,
-body.is-translucent .workspace,
-body.is-translucent .workspace-split,
+body .workspace-split.mod-root .workspace-tabs,
+body .workspace-split.mod-root .workspace-tab-container,
+body .workspace-split.mod-root .workspace-leaf,
+body .workspace-split.mod-root .workspace-leaf-content,
+body .workspace-split.mod-root .view-content,
+body .workspace-split.mod-root .markdown-preview-view,
+body .workspace-split.mod-root .markdown-source-view,
+body .workspace-split.mod-root .markdown-source-view.mod-cm6 .cm-editor,
+body .workspace-split.mod-root .markdown-source-view.mod-cm6 .cm-scroller,
+body .workspace-split.mod-root .view-header,
 body.is-translucent .workspace-split.mod-root,
-body.is-translucent .workspace-split.mod-left-split,
-body.is-translucent .workspace-split.mod-right-split,
-body.is-translucent .workspace-tabs,
-body.is-translucent .workspace-tab-container,
-body.is-translucent .workspace-leaf,
-body.is-translucent .workspace-leaf-content,
-body.is-translucent .view-content,
-body.is-translucent .markdown-preview-view,
-body.is-translucent .markdown-source-view,
-body.is-translucent .markdown-source-view.mod-cm6 .cm-editor,
-body.is-translucent .markdown-source-view.mod-cm6 .cm-scroller,
-body.is-translucent .titlebar,
-body.is-translucent .workspace-ribbon,
-body.is-translucent .workspace-tab-header-container,
-body.is-translucent .view-header,
-body.is-translucent .status-bar {
-  background-color: var(--yomi-page);
+body.is-translucent .workspace-split.mod-root .workspace-tabs,
+body.is-translucent .workspace-split.mod-root .workspace-tab-container,
+body.is-translucent .workspace-split.mod-root .workspace-leaf,
+body.is-translucent .workspace-split.mod-root .workspace-leaf-content,
+body.is-translucent .workspace-split.mod-root .view-content,
+body.is-translucent .workspace-split.mod-root .markdown-preview-view,
+body.is-translucent .workspace-split.mod-root .markdown-source-view,
+body.is-translucent .workspace-split.mod-root .markdown-source-view.mod-cm6 .cm-editor,
+body.is-translucent .workspace-split.mod-root .markdown-source-view.mod-cm6 .cm-scroller,
+body.is-translucent .workspace-split.mod-root .view-header {
+  background-color: var(--yomi-page) !important;
+}
+
+/* Main reading pane tab strip uses a subtle tonal step (no divider line under the active tab) */
+body .workspace-split.mod-root .workspace-tab-header-container,
+body.is-translucent .workspace-split.mod-root .workspace-tab-header-container {
+  background-color: var(--yomi-tab-strip) !important;
+  border-bottom: none;
+  box-shadow: none;
+}
+
+/* Solid monochrome fallback when Translucent window is off, in fullscreen, or Solid sidebar is chosen */
+body:not(.is-translucent) .app-container,
+body:not(.is-translucent) .workspace-split.mod-left-split,
+body:not(.is-translucent) .workspace-split.mod-right-split,
+body:not(.is-translucent) .workspace-ribbon,
+body:not(.is-translucent) .titlebar,
+body.is-fullscreen .app-container,
+body.is-fullscreen .workspace-split.mod-left-split,
+body.is-fullscreen .workspace-split.mod-right-split,
+body.is-fullscreen .workspace-ribbon,
+body.is-fullscreen .titlebar,
+body.yomi-sidebar-solid .app-container,
+body.yomi-sidebar-solid .workspace-split.mod-left-split,
+body.yomi-sidebar-solid .workspace-split.mod-right-split,
+body.yomi-sidebar-solid .workspace-ribbon,
+body.yomi-sidebar-solid .titlebar,
+body.yomi-sidebar-solid .workspace-sidedock-vault-profile {
+  background-color: var(--yomi-chrome) !important;
 }
 
 /* Quiet view header: seamless over the reading canvas, subtle breadcrumbs and actions */
@@ -971,41 +1036,37 @@ body.is-translucent .status-bar {
   opacity: 1;
 }
 
-/* Minimal tab bar: flat hairline, quiet inactive tabs, hover-revealed close buttons */
-.workspace-tab-header-container {
-  border-bottom: 1px solid var(--yomi-rule);
+/* Seamless sidebar top strip (no harsh bottom hairline cutting across the frosted glass pane) */
+.workspace-split.mod-left-split .workspace-tab-header-container,
+.workspace-split.mod-right-split .workspace-tab-header-container,
+.workspace-split.mod-primary-split .workspace-tab-header-container,
+.workspace-split.mod-secondary-split .workspace-tab-header-container {
+  border-bottom: none;
   box-shadow: none;
 }
 
-.workspace-tab-header-inner {
-  padding: 0 10px;
-}
-
-.workspace-tab-header {
+/* Main reading pane tabs: crisp, minimal, active tab merges directly into the solid reading sheet */
+.workspace-split.mod-root .workspace-tab-header {
   color: var(--yomi-ink-muted);
-  border-radius: var(--yomi-radius-sm);
-  padding: 4px 10px;
   font-size: var(--tab-font-size);
   font-weight: var(--tab-font-weight);
-  line-height: 1.45;
   box-shadow: none;
   transition: color 140ms ease, background-color 140ms ease;
 }
 
-.workspace-tab-header:hover {
+.workspace-split.mod-root .workspace-tab-header:hover {
   color: var(--yomi-ink);
-  background-color: var(--yomi-well-hover);
 }
 
-.workspace-tab-header.is-active {
+.workspace-split.mod-root .workspace-tab-header.is-active {
   color: var(--yomi-ink);
-  background-color: var(--yomi-well);
-  font-weight: 600;
+  background-color: var(--yomi-page);
+  font-weight: 500;
   box-shadow: none;
 }
 
-.workspace-tab-header.is-active::before,
-.workspace-tab-header.is-active::after {
+.workspace-split.mod-root .workspace-tab-header.is-active::before,
+.workspace-split.mod-root .workspace-tab-header.is-active::after {
   display: none;
 }
 
@@ -1016,8 +1077,8 @@ body.is-translucent .status-bar {
 }
 
 .workspace-tab-header:hover .workspace-tab-header-inner-close-button,
-.workspace-tab-header.is-active:hover .workspace-tab-header-inner-close-button {
-  opacity: 0.85;
+.workspace-tab-header.is-active .workspace-tab-header-inner-close-button {
+  opacity: 0.65;
 }
 
 .workspace-tab-header-inner-close-button:hover {
@@ -1025,9 +1086,9 @@ body.is-translucent .status-bar {
   color: var(--yomi-ink);
 }
 
-/* Whisper-quiet ribbon and split dividers */
+/* Whisper-quiet ribbon, sidebar split dividers, and transparent vault footer */
 .workspace-ribbon.mod-left {
-  border-right: 1px solid var(--yomi-rule);
+  border-right: 1px solid var(--divider-color);
 }
 
 .workspace-ribbon .side-dock-ribbon-action {
@@ -1041,7 +1102,7 @@ body.is-translucent .status-bar {
 }
 
 .workspace-leaf-resize-handle {
-  border-color: var(--yomi-rule);
+  border-color: var(--divider-color);
   transition: border-color 160ms ease;
 }
 
@@ -1050,13 +1111,25 @@ body.is-translucent .status-bar {
   border-color: var(--yomi-rule-strong);
 }
 
-/* Unified sidebar navigation: File Explorer, Outline, Bookmarks, Tags */
+body:not(.is-mobile) .workspace-sidedock-vault-profile {
+  border-top: none;
+  padding: 6px 10px 8px;
+}
+
+body:not(.is-mobile) .workspace-sidedock-vault-profile .workspace-drawer-vault-name {
+  font-size: var(--yomi-ui-sm);
+  font-weight: 500;
+  color: var(--yomi-ink-soft);
+}
+
+/* Unified compact sidebar navigation: File Explorer, Outline, Bookmarks, Tags */
 .nav-header {
-  padding: 10px 10px 6px;
+  padding: 6px 8px 4px;
 }
 
 .nav-buttons-container {
   gap: 2px;
+  justify-content: center;
 }
 
 .nav-buttons-container .clickable-icon {
@@ -1072,19 +1145,25 @@ body.is-translucent .status-bar {
 .tag-container,
 .backlink-pane,
 .search-result-container {
-  padding: 4px 8px 16px;
+  padding: 4px 12px 16px;
 }
 
-/* Bounded radius on multi-line nav rows (never pill) */
+/* Compact single-line tree rows driven purely by native --nav-item-* tokens (preserves 24px chevron clearance) */
 .nav-file-title,
 .nav-folder-title,
 .tree-item-self {
-  border-radius: var(--yomi-radius-sm);
-  padding: 6px 10px;
+  border-radius: var(--nav-item-radius);
   font-size: var(--nav-item-size);
-  line-height: 1.45;
-  color: var(--yomi-ink-soft);
-  transition: color 140ms ease, background-color 140ms ease;
+  line-height: 1.3;
+  color: var(--nav-item-color);
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+.nav-file-title-content,
+.nav-folder-title-content {
+  white-space: var(--nav-item-white-space);
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .nav-folder-title {
@@ -1094,19 +1173,19 @@ body.is-translucent .status-bar {
 .nav-file-title:hover,
 .nav-folder-title:hover,
 .tree-item-self:hover {
-  color: var(--yomi-ink);
-  background-color: var(--yomi-well-hover);
+  color: var(--nav-item-color-hover);
+  background-color: var(--nav-item-background-hover);
 }
 
 .nav-file-title.is-active,
 .tree-item-self.is-active {
-  color: var(--yomi-ink);
-  background-color: var(--yomi-well);
+  color: var(--nav-item-color-active);
+  background-color: var(--nav-item-background-active);
   font-weight: var(--nav-item-weight-active);
 }
 
 .tree-item-icon {
-  color: var(--yomi-ink-muted);
+  color: var(--nav-collapse-icon-color);
 }
 
 .tree-item-flair {
@@ -1116,21 +1195,21 @@ body.is-translucent .status-bar {
   background-color: transparent;
 }
 
-/* Quiet icon buttons across the workspace */
+/* Quiet icon buttons across the workspace (translucent hover over glass) */
 .clickable-icon {
   color: var(--yomi-ink-muted);
-  border-radius: var(--yomi-radius-sm);
+  border-radius: var(--clickable-icon-radius);
   transition: color 140ms ease, background-color 140ms ease, opacity 140ms ease;
 }
 
 .clickable-icon:hover {
   color: var(--yomi-ink);
-  background-color: var(--yomi-well-hover);
+  background-color: var(--nav-item-background-hover);
 }
 
 .clickable-icon.is-active {
   color: var(--yomi-ink);
-  background-color: var(--yomi-well);
+  background-color: var(--nav-item-background-active);
 }
 
 /* Unified monochrome buttons, toggles, and form fields via native Obsidian tokens
@@ -1245,16 +1324,19 @@ input[type='number']:not(.metadata-input-number):focus {
   outline: none;
 }
 
-/* Quiet borderless status bar with crisp tabular counters */
+/* Quiet floating corner status pill with crisp tabular counters */
 .status-bar {
+  background-color: var(--status-bar-background);
   color: var(--yomi-ink-muted);
-  border-top: none;
-  padding: 4px 14px;
+  border-top: 1px solid var(--yomi-rule);
+  border-inline-start: 1px solid var(--yomi-rule);
+  border-radius: var(--status-bar-radius);
+  padding: 4px 10px;
   font-size: var(--status-bar-font-size);
-  line-height: 1.45;
+  line-height: 1.4;
   font-variant-numeric: tabular-nums;
-  gap: 14px;
-  opacity: 0.72;
+  gap: 10px;
+  opacity: 0.78;
   transition: opacity 160ms ease;
 }
 
@@ -1797,6 +1879,14 @@ body.yomi-focus-chrome .workspace-split.mod-left-split:focus-within,
 body.yomi-focus-chrome .workspace-split.mod-right-split:focus-within,
 body.yomi-focus-chrome .status-bar:hover {
   opacity: 1;
+}
+
+/* Sidebar item density preset */
+body.yomi-sidebar-wrapped {
+  --nav-item-white-space: normal;
+  --nav-item-padding: 5px 10px 5px 24px;
+  --nav-item-parent-padding: 5px 10px 5px 24px;
+  --nav-item-margin-bottom: 2px;
 }
 
 /* Properties visibility in Reading View */

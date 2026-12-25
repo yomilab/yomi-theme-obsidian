@@ -33,6 +33,14 @@ body.yomi-focus-chrome .status-bar:hover {
   opacity: 1;
 }
 
+/* Sidebar item density preset */
+body.yomi-sidebar-wrapped {
+  --nav-item-white-space: normal;
+  --nav-item-padding: 5px 10px 5px 24px;
+  --nav-item-parent-padding: 5px 10px 5px 24px;
+  --nav-item-margin-bottom: 2px;
+}
+
 /* Properties visibility in Reading View */
 body.yomi-props-hidden .markdown-preview-view .metadata-container {
   display: none;

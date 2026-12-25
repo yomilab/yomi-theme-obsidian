@@ -88,6 +88,26 @@ settings:
     description: Gently dims sidebars, ribbon, and status bar until hovered.
     type: class-toggle
     default: false
+  - id: yomi-sidebar-surface
+    title: Sidebar surface
+    description: Uses native macOS frosted glass vibrancy when Obsidian's Translucent window setting is enabled, while keeping the reading pane solid.
+    type: class-select
+    default: yomi-sidebar-glass
+    options:
+      - label: Frosted glass (default)
+        value: yomi-sidebar-glass
+      - label: Solid monochrome
+        value: yomi-sidebar-solid
+  - id: yomi-sidebar-density
+    title: Sidebar item density
+    description: Single-line compact rows keep long note lists crisp and scannable.
+    type: class-select
+    default: yomi-sidebar-compact
+    options:
+      - label: Compact single-line (default)
+        value: yomi-sidebar-compact
+      - label: Relaxed wrapped
+        value: yomi-sidebar-wrapped
   - id: yomi-props
     title: Properties in Reading View
     type: class-select
@@ -180,6 +200,11 @@ function modeVars(m, modeName) {
   const shadow = alphaHex('#000000', m.shadowAlpha);
   const scrollThumb = alphaHex(m.ink, m.scrollAlpha);
   const scrollActive = alphaHex(m.ink, m.scrollActiveAlpha);
+  const glassTint = alphaHex(m.page, m.glassTintAlpha);
+  const glassHover = alphaHex(m.ink, m.glassHoverAlpha);
+  const glassActive = alphaHex(m.ink, m.glassActiveAlpha);
+  const glassDivider = alphaHex(m.ink, m.glassDividerAlpha);
+  const glassCollapse = alphaHex(m.ink, m.glassCollapseAlpha);
   const isDark = modeName === 'dark';
   const obsidianSelection = isDark
     ? 'hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.35)'
@@ -203,6 +228,13 @@ function modeVars(m, modeName) {
     `--yomi-link-underline: ${linkUnderline};`,
     `--yomi-link-underline-hover: ${linkUnderlineHover};`,
     `--yomi-shadow: ${shadow};`,
+    `--yomi-tab-strip: ${m.tabStrip};`,
+    `--yomi-glass-tint: ${glassTint};`,
+    `--yomi-glass-hover: ${glassHover};`,
+    `--yomi-glass-active: ${glassActive};`,
+    `--yomi-glass-divider: ${glassDivider};`,
+    `--yomi-glass-collapse: ${glassCollapse};`,
+    `--workspace-background-translucent: ${glassTint};`,
 
     /* Five book-highlight colors + monochrome highlight */
     `--yomi-hl-yellow: ${m.highlight.yellow};`,
