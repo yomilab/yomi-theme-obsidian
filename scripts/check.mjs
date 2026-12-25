@@ -186,8 +186,13 @@ if (!settingsMatch) {
   for (const t of types) {
     if (!validTypes.has(t)) fail(`Style Settings: unexpected type "${t}"`);
   }
+  for (const stableVal of ['yomi-width-article', 'yomi-leading-article', 'yomi-font-sans']) {
+    if (!yaml.includes(`value: ${stableVal}`)) {
+      fail(`Style Settings: stable option value "${stableVal}" must remain present so saved user settings never render a blank dropdown`);
+    }
+  }
   if (!failures.some((f) => f.startsWith('Style Settings:'))) {
-    pass(`Style Settings metadata valid (${ids.length} entries, 0 duplicate ids)`);
+    pass(`Style Settings metadata valid (${ids.length} entries, 0 duplicate ids, stable option values preserved)`);
   }
 }
 
