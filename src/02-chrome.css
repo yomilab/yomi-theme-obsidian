@@ -1,5 +1,5 @@
 /* ==========================================================================
-   02. Seamless White / Black Workspace Chrome & Pure Opaque Background
+   02. Seamless White / Black Workspace Chrome, Tabs, Sidebars & Scrollbars
    ========================================================================== */
 
 body {
@@ -11,16 +11,25 @@ body {
 
   --divider-width: 1px;
   --divider-width-hover: 2px;
-  --tab-outline-width: 1px;
+  --tab-outline-width: 0px;
   --tab-radius: var(--yomi-radius-sm);
   --tab-radius-active: var(--yomi-radius-sm);
   --tab-curve: 0px;
   --tab-divider-color: transparent;
+  --tab-font-size: 12.5px;
+  --tab-font-weight: 500;
 
-  --ribbon-width: 44px;
-  --header-height: 40px;
+  --nav-item-size: 13px;
+  --nav-item-weight: 450;
+  --nav-item-weight-active: 600;
+  --nav-indentation-guide-width: 1px;
+  --nav-indentation-guide-color: var(--yomi-rule);
+
+  --ribbon-width: 42px;
+  --header-height: 38px;
   --status-bar-border-width: 1px 0 0 0;
   --status-bar-radius: 0;
+  --status-bar-font-size: 11.5px;
 }
 
 /* Guarantee exact pure #FFFFFF (Light) and #000000 (Dark) background even when
@@ -88,22 +97,48 @@ body.is-translucent .status-bar {
   background-color: var(--yomi-page);
 }
 
+/* Quiet view header: seamless over the reading canvas, subtle breadcrumbs and actions */
 .view-header {
   border-bottom: none;
+  padding-inline: 16px;
 }
 
+.view-header-title-container {
+  color: var(--yomi-ink-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.view-header-title {
+  color: var(--yomi-ink-soft);
+}
+
+.view-header .view-actions .clickable-icon {
+  opacity: 0.55;
+}
+
+.view-header:hover .view-actions .clickable-icon,
+.view-header .view-actions .clickable-icon:hover {
+  opacity: 1;
+}
+
+/* Minimal tab bar: flat hairline, quiet inactive tabs, hover-revealed close buttons */
 .workspace-tab-header-container {
   border-bottom: 1px solid var(--yomi-rule);
+  box-shadow: none;
 }
 
-.workspace-ribbon.mod-left {
-  border-right: 1px solid var(--yomi-rule);
+.workspace-tab-header-inner {
+  padding: 0 10px;
 }
 
 .workspace-tab-header {
   color: var(--yomi-ink-muted);
   border-radius: var(--yomi-radius-sm);
   padding: 4px 10px;
+  font-size: var(--tab-font-size);
+  font-weight: var(--tab-font-weight);
+  box-shadow: none;
   transition: color 140ms ease, background-color 140ms ease;
 }
 
@@ -115,6 +150,7 @@ body.is-translucent .status-bar {
 .workspace-tab-header.is-active {
   color: var(--yomi-ink);
   background-color: var(--yomi-well);
+  font-weight: 600;
   box-shadow: none;
 }
 
@@ -123,14 +159,86 @@ body.is-translucent .status-bar {
   display: none;
 }
 
-/* Quiet sidebar navigation items: bounded radius (never pill on multi-line rows) */
+.workspace-tab-header-inner-close-button {
+  opacity: 0;
+  color: var(--yomi-ink-muted);
+  transition: opacity 140ms ease, color 140ms ease;
+}
+
+.workspace-tab-header:hover .workspace-tab-header-inner-close-button,
+.workspace-tab-header.is-active:hover .workspace-tab-header-inner-close-button {
+  opacity: 0.85;
+}
+
+.workspace-tab-header-inner-close-button:hover {
+  opacity: 1;
+  color: var(--yomi-ink);
+}
+
+/* Whisper-quiet ribbon and split dividers */
+.workspace-ribbon.mod-left {
+  border-right: 1px solid var(--yomi-rule);
+}
+
+.workspace-ribbon .side-dock-ribbon-action {
+  opacity: 0.6;
+  transition: opacity 140ms ease, color 140ms ease;
+}
+
+.workspace-ribbon .side-dock-ribbon-action:hover {
+  opacity: 1;
+  color: var(--yomi-ink);
+}
+
+.workspace-leaf-resize-handle {
+  border-color: var(--yomi-rule);
+  transition: border-color 160ms ease;
+}
+
+.workspace-leaf-resize-handle:hover,
+.workspace-leaf-resize-handle:active {
+  border-color: var(--yomi-rule-strong);
+}
+
+/* Unified sidebar navigation: File Explorer, Outline, Bookmarks, Tags */
+.nav-header {
+  padding: 10px 10px 6px;
+}
+
+.nav-buttons-container {
+  gap: 2px;
+}
+
+.nav-buttons-container .clickable-icon {
+  opacity: 0.65;
+}
+
+.nav-buttons-container .clickable-icon:hover {
+  opacity: 1;
+}
+
+.nav-files-container,
+.outline,
+.tag-container,
+.backlink-pane,
+.search-result-container {
+  padding: 4px 8px 16px;
+}
+
+/* Bounded radius on multi-line nav rows (never pill) */
 .nav-file-title,
 .nav-folder-title,
 .tree-item-self {
   border-radius: var(--yomi-radius-sm);
   padding: 6px 10px;
+  font-size: var(--nav-item-size);
+  line-height: 1.4;
   color: var(--yomi-ink-soft);
   transition: color 140ms ease, background-color 140ms ease;
+}
+
+.nav-folder-title {
+  font-weight: 500;
 }
 
 .nav-file-title:hover,
@@ -144,14 +252,25 @@ body.is-translucent .status-bar {
 .tree-item-self.is-active {
   color: var(--yomi-ink);
   background-color: var(--yomi-well);
-  font-weight: 600;
+  font-weight: var(--nav-item-weight-active);
 }
 
-/* Quiet icon buttons in titlebar, ribbon, and view actions */
+.tree-item-icon {
+  color: var(--yomi-ink-muted);
+}
+
+.tree-item-flair {
+  color: var(--yomi-ink-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  background-color: transparent;
+}
+
+/* Quiet icon buttons across the workspace */
 .clickable-icon {
   color: var(--yomi-ink-muted);
   border-radius: var(--yomi-radius-sm);
-  transition: color 140ms ease, background-color 140ms ease;
+  transition: color 140ms ease, background-color 140ms ease, opacity 140ms ease;
 }
 
 .clickable-icon:hover {
@@ -164,7 +283,26 @@ body.is-translucent .status-bar {
   background-color: var(--yomi-well);
 }
 
-/* Monochrome controls: primary CTA, toggles, checkboxes, inputs */
+/* Unified monochrome buttons, toggles, and form fields */
+button {
+  border-radius: var(--yomi-radius-sm);
+  font-weight: 500;
+  box-shadow: none;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+button:not(.clickable-icon):not(.mod-cta):not(.mod-warning):not(.copy-code-button) {
+  background-color: var(--yomi-well);
+  color: var(--yomi-ink);
+  border: 1px solid var(--yomi-rule-strong);
+  padding: 6px 14px;
+}
+
+button:not(.clickable-icon):not(.mod-cta):not(.mod-warning):not(.copy-code-button):hover {
+  background-color: var(--yomi-well-hover);
+  border-color: var(--yomi-ink-muted);
+}
+
 button.mod-cta {
   background-color: var(--yomi-solid);
   color: var(--yomi-on-solid);
@@ -183,6 +321,7 @@ button.mod-cta:hover {
 .checkbox-container {
   background-color: var(--yomi-rule-strong);
   box-shadow: none;
+  transition: background-color 150ms ease;
 }
 
 .checkbox-container.is-enabled {
@@ -191,21 +330,14 @@ button.mod-cta:hover {
 
 .checkbox-container::after {
   background-color: var(--yomi-page);
-}
-
-input[type='checkbox'].task-list-item-checkbox {
-  border: 1.5px solid var(--yomi-rule-strong);
-  border-radius: 4px;
-  background-color: transparent;
-}
-
-input[type='checkbox'].task-list-item-checkbox:checked {
-  background-color: var(--yomi-solid);
-  border-color: var(--yomi-solid);
+  box-shadow: none;
 }
 
 input[type='text'],
 input[type='search'],
+input[type='email'],
+input[type='password'],
+input[type='number'],
 textarea,
 select.dropdown {
   background-color: var(--yomi-well);
@@ -214,63 +346,70 @@ select.dropdown {
   border-radius: var(--yomi-radius-sm);
   padding: 6px 10px;
   box-shadow: none;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+input[type='text']:hover,
+input[type='search']:hover,
+textarea:hover,
+select.dropdown:hover {
+  border-color: var(--yomi-rule-strong);
 }
 
 input[type='text']:focus,
 input[type='search']:focus,
+input[type='email']:focus,
+input[type='password']:focus,
+input[type='number']:focus,
 textarea:focus,
 select.dropdown:focus {
   border-color: var(--yomi-ink);
+  background-color: var(--yomi-page);
   box-shadow: none;
+  outline: none;
 }
 
-/* Modals, popovers, command palette: generous optical corner clearance */
-.modal,
-.prompt,
-.menu,
-.suggestion-container {
-  background-color: var(--yomi-page);
-  border: 1px solid var(--yomi-rule);
-  border-radius: var(--yomi-radius-lg);
-  box-shadow: 0 12px 32px var(--yomi-shadow);
-}
-
-.modal {
-  padding: 20px 24px;
-}
-
-.menu {
-  padding: 8px;
-}
-
-.menu-item {
-  border-radius: var(--yomi-radius-sm);
-  padding: 6px 10px;
-}
-
-.prompt-input {
-  background-color: var(--yomi-page);
-  border-bottom: 1px solid var(--yomi-rule);
-  padding: 14px 18px;
-}
-
-.prompt-results {
-  padding: 8px;
-}
-
-.suggestion-item {
-  border-radius: var(--yomi-radius-sm);
-  padding: 8px 12px;
-}
-
-.suggestion-item.is-selected {
-  background-color: var(--yomi-well);
-  color: var(--yomi-ink);
-}
-
-/* Quiet status bar */
+/* Quiet status bar with crisp tabular counters */
 .status-bar {
   color: var(--yomi-ink-muted);
   border-top: 1px solid var(--yomi-rule);
-  padding: 4px 12px;
+  padding: 4px 14px;
+  font-size: var(--status-bar-font-size);
+  font-variant-numeric: tabular-nums;
+  gap: 14px;
+  opacity: 0.78;
+  transition: opacity 160ms ease;
+}
+
+.status-bar:hover {
+  opacity: 1;
+}
+
+.status-bar-item {
+  color: var(--yomi-ink-muted);
+}
+
+.status-bar-item:hover {
+  color: var(--yomi-ink);
+  background-color: transparent;
+}
+
+/* Ultra-quiet minimal scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb-bg);
+  border-radius: var(--yomi-radius-pill);
+  border: none;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-active-thumb-bg);
 }

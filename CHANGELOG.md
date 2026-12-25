@@ -8,6 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ### Changed
 
+- Unified and refined the full Obsidian app interface and reading content UI (`src/01-typography.css`, `src/02-chrome.css`, `src/03-reading-elements.css`, `src/06-modals-and-panes.css`):
+  - **Whole-app chrome:** hover-revealed tab close buttons, seamless quiet view headers, muted ribbon & sidebar actions, ultra-thin minimal scrollbars, tabular status bar counters, and clean monochrome buttons/toggles/inputs.
+  - **Unified overlays & panes:** seamless pure white/black Settings modal with hairline vertical split (no heavy gray slab), concentric Command Palette / Quick Switcher & Context Menus, flat editorial Search & Backlinks rows (zero card-in-card nesting), single-owner Hover Preview popovers, and minimalist monochrome Notices & Tooltips.
+  - **Content UI polish:** quiet heading/list collapse indicators, hover-revealed copy-code buttons and Properties `+ Add property` actions, peer-parity Properties tag pills, completed task dimming + strikethrough, inline code hairlines, Live Preview table parity, and calm end-of-note backlinks/footnotes.
+  - Added whole-app surface assertions in `scripts/check.mjs` (10 checks + 3 unit tests) and expanded `preview/index.html` with Settings modal, Command Palette, and Backlinks QA views.
 - Softened prose link underlines in both Reading View and Live Preview (`.cm-underline`): reduced rest opacity from `55%` to `24%` (Light) / `26%` (Dark), switched the default style to a whisper-quiet `1px dotted` underline (`0.28em` offset, `text-decoration-skip-ink: auto`) that transitions cleanly to a `65%` solid underline on hover, and expanded Style Settings **Link underline style** to `Whisper dotted` (default), `Soft hairline`, and `Underline on hover only`.
 - Calibrated **Yomi Reading** v0.1.0 content typography, layout width, and background directly against X Articles screenshots:
   - Enforced the `600px` centered column across Reading View and Live Preview unconditionally (even when Obsidian's `readableLineLength` setting is disabled), relaxing only when `Full width` is picked in Style Settings.

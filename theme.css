@@ -392,12 +392,15 @@ body {
   --line-height-normal: var(--yomi-line-height);
   --line-height-tight: 1.3;
   --file-line-width: var(--yomi-measure);
-  --file-margins: clamp(28px, 4.5vw, 52px) clamp(20px, 4vw, 36px);
+  --file-margins: clamp(32px, 5vw, 56px) clamp(20px, 4vw, 36px);
 
   /* X Articles vertical rhythm: 16px body, 27px line-height (1.6875), 27px paragraph break (54px step) */
   --p-spacing: var(--yomi-p-spacing);
   --list-spacing: 0.45em;
-  --list-indent: 1.6em;
+  --list-indent: 1.55em;
+  --indentation-guide-width: 1px;
+  --indentation-guide-color: var(--yomi-rule);
+  --indentation-guide-color-active: var(--yomi-rule-strong);
 
   /* Strictly monochrome heading hierarchy matching X Articles */
   --inline-title-font: var(--font-text);
@@ -415,8 +418,8 @@ body {
   --h6-font: var(--font-text);
 
   --h1-size: 2.125rem;
-  --h2-size: 1.5rem;
-  --h3-size: 1.22rem;
+  --h2-size: 1.45rem;
+  --h3-size: 1.1875rem;
   --h4-size: 1.0625rem;
   --h5-size: 0.9375rem;
   --h6-size: 0.875rem;
@@ -506,6 +509,14 @@ body:not(.yomi-font-obsidian) .markdown-source-view.mod-cm6 .HyperMD-header-4 {
   font-weight: var(--h4-weight);
 }
 
+.inline-title {
+  outline: none;
+}
+
+.inline-title[data-placeholder]::before {
+  color: var(--yomi-ink-muted);
+}
+
 .inline-title,
 .markdown-rendered h1,
 .HyperMD-header-1 {
@@ -523,25 +534,25 @@ body:not(.yomi-font-obsidian) .markdown-source-view.mod-cm6 .HyperMD-header-4 {
 }
 
 .markdown-rendered h1 {
-  margin-top: 1.75em;
+  margin-top: 1.9em;
   margin-bottom: 0.6em;
 }
 
 .markdown-rendered h2 {
-  margin-top: 2.1em;
-  margin-bottom: 0.6em;
+  margin-top: 2.2em;
+  margin-bottom: 0.55em;
 }
 
 .markdown-rendered h3 {
-  margin-top: 1.75em;
-  margin-bottom: 0.5em;
+  margin-top: 1.8em;
+  margin-bottom: 0.45em;
 }
 
 .markdown-rendered h4,
 .markdown-rendered h5,
 .markdown-rendered h6 {
   margin-top: 1.45em;
-  margin-bottom: 0.45em;
+  margin-bottom: 0.4em;
 }
 
 .markdown-rendered h1:first-child,
@@ -574,8 +585,25 @@ body:not(.yomi-font-obsidian) .markdown-source-view.mod-cm6 .HyperMD-header-4 {
   margin-bottom: 0.45em;
 }
 
-.markdown-rendered li::marker {
-  color: var(--yomi-ink-soft);
+.markdown-rendered li::marker,
+.cm-s-obsidian .cm-formatting-list {
+  color: var(--yomi-ink-muted);
+}
+
+/* Quiet collapse indicators on headings and lists */
+.collapse-indicator,
+.heading-collapse-indicator,
+.list-collapse-indicator {
+  color: var(--yomi-ink-muted);
+  opacity: 0.4;
+  transition: opacity 150ms ease, color 150ms ease;
+}
+
+.collapse-indicator:hover,
+.heading-collapse-indicator:hover,
+.list-collapse-indicator:hover {
+  color: var(--yomi-ink);
+  opacity: 1;
 }
 
 /* Enforce centered X Articles 600px column in BOTH Reading View and Live Preview / Source View,
@@ -600,7 +628,7 @@ body:not(.yomi-width-full) .markdown-source-view.mod-cm6 .cm-content {
 }
 
 /* ==========================================================================
-   02. Seamless White / Black Workspace Chrome & Pure Opaque Background
+   02. Seamless White / Black Workspace Chrome, Tabs, Sidebars & Scrollbars
    ========================================================================== */
 
 body {
@@ -612,16 +640,25 @@ body {
 
   --divider-width: 1px;
   --divider-width-hover: 2px;
-  --tab-outline-width: 1px;
+  --tab-outline-width: 0px;
   --tab-radius: var(--yomi-radius-sm);
   --tab-radius-active: var(--yomi-radius-sm);
   --tab-curve: 0px;
   --tab-divider-color: transparent;
+  --tab-font-size: 12.5px;
+  --tab-font-weight: 500;
 
-  --ribbon-width: 44px;
-  --header-height: 40px;
+  --nav-item-size: 13px;
+  --nav-item-weight: 450;
+  --nav-item-weight-active: 600;
+  --nav-indentation-guide-width: 1px;
+  --nav-indentation-guide-color: var(--yomi-rule);
+
+  --ribbon-width: 42px;
+  --header-height: 38px;
   --status-bar-border-width: 1px 0 0 0;
   --status-bar-radius: 0;
+  --status-bar-font-size: 11.5px;
 }
 
 /* Guarantee exact pure #FFFFFF (Light) and #000000 (Dark) background even when
@@ -689,22 +726,48 @@ body.is-translucent .status-bar {
   background-color: var(--yomi-page);
 }
 
+/* Quiet view header: seamless over the reading canvas, subtle breadcrumbs and actions */
 .view-header {
   border-bottom: none;
+  padding-inline: 16px;
 }
 
+.view-header-title-container {
+  color: var(--yomi-ink-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.view-header-title {
+  color: var(--yomi-ink-soft);
+}
+
+.view-header .view-actions .clickable-icon {
+  opacity: 0.55;
+}
+
+.view-header:hover .view-actions .clickable-icon,
+.view-header .view-actions .clickable-icon:hover {
+  opacity: 1;
+}
+
+/* Minimal tab bar: flat hairline, quiet inactive tabs, hover-revealed close buttons */
 .workspace-tab-header-container {
   border-bottom: 1px solid var(--yomi-rule);
+  box-shadow: none;
 }
 
-.workspace-ribbon.mod-left {
-  border-right: 1px solid var(--yomi-rule);
+.workspace-tab-header-inner {
+  padding: 0 10px;
 }
 
 .workspace-tab-header {
   color: var(--yomi-ink-muted);
   border-radius: var(--yomi-radius-sm);
   padding: 4px 10px;
+  font-size: var(--tab-font-size);
+  font-weight: var(--tab-font-weight);
+  box-shadow: none;
   transition: color 140ms ease, background-color 140ms ease;
 }
 
@@ -716,6 +779,7 @@ body.is-translucent .status-bar {
 .workspace-tab-header.is-active {
   color: var(--yomi-ink);
   background-color: var(--yomi-well);
+  font-weight: 600;
   box-shadow: none;
 }
 
@@ -724,14 +788,86 @@ body.is-translucent .status-bar {
   display: none;
 }
 
-/* Quiet sidebar navigation items: bounded radius (never pill on multi-line rows) */
+.workspace-tab-header-inner-close-button {
+  opacity: 0;
+  color: var(--yomi-ink-muted);
+  transition: opacity 140ms ease, color 140ms ease;
+}
+
+.workspace-tab-header:hover .workspace-tab-header-inner-close-button,
+.workspace-tab-header.is-active:hover .workspace-tab-header-inner-close-button {
+  opacity: 0.85;
+}
+
+.workspace-tab-header-inner-close-button:hover {
+  opacity: 1;
+  color: var(--yomi-ink);
+}
+
+/* Whisper-quiet ribbon and split dividers */
+.workspace-ribbon.mod-left {
+  border-right: 1px solid var(--yomi-rule);
+}
+
+.workspace-ribbon .side-dock-ribbon-action {
+  opacity: 0.6;
+  transition: opacity 140ms ease, color 140ms ease;
+}
+
+.workspace-ribbon .side-dock-ribbon-action:hover {
+  opacity: 1;
+  color: var(--yomi-ink);
+}
+
+.workspace-leaf-resize-handle {
+  border-color: var(--yomi-rule);
+  transition: border-color 160ms ease;
+}
+
+.workspace-leaf-resize-handle:hover,
+.workspace-leaf-resize-handle:active {
+  border-color: var(--yomi-rule-strong);
+}
+
+/* Unified sidebar navigation: File Explorer, Outline, Bookmarks, Tags */
+.nav-header {
+  padding: 10px 10px 6px;
+}
+
+.nav-buttons-container {
+  gap: 2px;
+}
+
+.nav-buttons-container .clickable-icon {
+  opacity: 0.65;
+}
+
+.nav-buttons-container .clickable-icon:hover {
+  opacity: 1;
+}
+
+.nav-files-container,
+.outline,
+.tag-container,
+.backlink-pane,
+.search-result-container {
+  padding: 4px 8px 16px;
+}
+
+/* Bounded radius on multi-line nav rows (never pill) */
 .nav-file-title,
 .nav-folder-title,
 .tree-item-self {
   border-radius: var(--yomi-radius-sm);
   padding: 6px 10px;
+  font-size: var(--nav-item-size);
+  line-height: 1.4;
   color: var(--yomi-ink-soft);
   transition: color 140ms ease, background-color 140ms ease;
+}
+
+.nav-folder-title {
+  font-weight: 500;
 }
 
 .nav-file-title:hover,
@@ -745,14 +881,25 @@ body.is-translucent .status-bar {
 .tree-item-self.is-active {
   color: var(--yomi-ink);
   background-color: var(--yomi-well);
-  font-weight: 600;
+  font-weight: var(--nav-item-weight-active);
 }
 
-/* Quiet icon buttons in titlebar, ribbon, and view actions */
+.tree-item-icon {
+  color: var(--yomi-ink-muted);
+}
+
+.tree-item-flair {
+  color: var(--yomi-ink-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  background-color: transparent;
+}
+
+/* Quiet icon buttons across the workspace */
 .clickable-icon {
   color: var(--yomi-ink-muted);
   border-radius: var(--yomi-radius-sm);
-  transition: color 140ms ease, background-color 140ms ease;
+  transition: color 140ms ease, background-color 140ms ease, opacity 140ms ease;
 }
 
 .clickable-icon:hover {
@@ -765,7 +912,26 @@ body.is-translucent .status-bar {
   background-color: var(--yomi-well);
 }
 
-/* Monochrome controls: primary CTA, toggles, checkboxes, inputs */
+/* Unified monochrome buttons, toggles, and form fields */
+button {
+  border-radius: var(--yomi-radius-sm);
+  font-weight: 500;
+  box-shadow: none;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+button:not(.clickable-icon):not(.mod-cta):not(.mod-warning):not(.copy-code-button) {
+  background-color: var(--yomi-well);
+  color: var(--yomi-ink);
+  border: 1px solid var(--yomi-rule-strong);
+  padding: 6px 14px;
+}
+
+button:not(.clickable-icon):not(.mod-cta):not(.mod-warning):not(.copy-code-button):hover {
+  background-color: var(--yomi-well-hover);
+  border-color: var(--yomi-ink-muted);
+}
+
 button.mod-cta {
   background-color: var(--yomi-solid);
   color: var(--yomi-on-solid);
@@ -784,6 +950,7 @@ button.mod-cta:hover {
 .checkbox-container {
   background-color: var(--yomi-rule-strong);
   box-shadow: none;
+  transition: background-color 150ms ease;
 }
 
 .checkbox-container.is-enabled {
@@ -792,21 +959,14 @@ button.mod-cta:hover {
 
 .checkbox-container::after {
   background-color: var(--yomi-page);
-}
-
-input[type='checkbox'].task-list-item-checkbox {
-  border: 1.5px solid var(--yomi-rule-strong);
-  border-radius: 4px;
-  background-color: transparent;
-}
-
-input[type='checkbox'].task-list-item-checkbox:checked {
-  background-color: var(--yomi-solid);
-  border-color: var(--yomi-solid);
+  box-shadow: none;
 }
 
 input[type='text'],
 input[type='search'],
+input[type='email'],
+input[type='password'],
+input[type='number'],
 textarea,
 select.dropdown {
   background-color: var(--yomi-well);
@@ -815,65 +975,72 @@ select.dropdown {
   border-radius: var(--yomi-radius-sm);
   padding: 6px 10px;
   box-shadow: none;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+input[type='text']:hover,
+input[type='search']:hover,
+textarea:hover,
+select.dropdown:hover {
+  border-color: var(--yomi-rule-strong);
 }
 
 input[type='text']:focus,
 input[type='search']:focus,
+input[type='email']:focus,
+input[type='password']:focus,
+input[type='number']:focus,
 textarea:focus,
 select.dropdown:focus {
   border-color: var(--yomi-ink);
+  background-color: var(--yomi-page);
   box-shadow: none;
+  outline: none;
 }
 
-/* Modals, popovers, command palette: generous optical corner clearance */
-.modal,
-.prompt,
-.menu,
-.suggestion-container {
-  background-color: var(--yomi-page);
-  border: 1px solid var(--yomi-rule);
-  border-radius: var(--yomi-radius-lg);
-  box-shadow: 0 12px 32px var(--yomi-shadow);
-}
-
-.modal {
-  padding: 20px 24px;
-}
-
-.menu {
-  padding: 8px;
-}
-
-.menu-item {
-  border-radius: var(--yomi-radius-sm);
-  padding: 6px 10px;
-}
-
-.prompt-input {
-  background-color: var(--yomi-page);
-  border-bottom: 1px solid var(--yomi-rule);
-  padding: 14px 18px;
-}
-
-.prompt-results {
-  padding: 8px;
-}
-
-.suggestion-item {
-  border-radius: var(--yomi-radius-sm);
-  padding: 8px 12px;
-}
-
-.suggestion-item.is-selected {
-  background-color: var(--yomi-well);
-  color: var(--yomi-ink);
-}
-
-/* Quiet status bar */
+/* Quiet status bar with crisp tabular counters */
 .status-bar {
   color: var(--yomi-ink-muted);
   border-top: 1px solid var(--yomi-rule);
-  padding: 4px 12px;
+  padding: 4px 14px;
+  font-size: var(--status-bar-font-size);
+  font-variant-numeric: tabular-nums;
+  gap: 14px;
+  opacity: 0.78;
+  transition: opacity 160ms ease;
+}
+
+.status-bar:hover {
+  opacity: 1;
+}
+
+.status-bar-item {
+  color: var(--yomi-ink-muted);
+}
+
+.status-bar-item:hover {
+  color: var(--yomi-ink);
+  background-color: transparent;
+}
+
+/* Ultra-quiet minimal scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb-bg);
+  border-radius: var(--yomi-radius-pill);
+  border: none;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-active-thumb-bg);
 }
 
 /* ==========================================================================
@@ -932,14 +1099,14 @@ select.dropdown:focus {
   box-shadow: none;
 }
 
-/* Properties / Frontmatter: compact byline strip separated by a 1px hairline */
+/* Properties / Frontmatter: compact editorial byline strip separated by a 1px hairline */
 .metadata-container {
   background-color: transparent;
   border: none;
   border-bottom: 1px solid var(--yomi-rule);
   border-radius: 0;
   padding: 0 0 14px 0;
-  margin-bottom: 1.75em;
+  margin-bottom: 1.85em;
   color: var(--yomi-ink-soft);
 }
 
@@ -954,29 +1121,82 @@ select.dropdown:focus {
 
 .metadata-property-key {
   color: var(--yomi-ink-muted);
-  font-size: 0.875rem;
+  font-size: 0.85rem;
 }
 
 .metadata-property-value {
   color: var(--yomi-ink-soft);
-  font-size: 0.875rem;
+  font-size: 0.85rem;
 }
 
-/* Horizontal rules */
+.metadata-add-button {
+  color: var(--yomi-ink-muted);
+  font-size: 0.82rem;
+  opacity: 0.35;
+  padding: 4px 0;
+  transition: opacity 150ms ease, color 150ms ease;
+}
+
+.metadata-container:hover .metadata-add-button,
+.metadata-add-button:hover,
+.metadata-add-button:focus-visible {
+  opacity: 1;
+  color: var(--yomi-ink);
+}
+
+/* Multi-select pills inside Properties match prose tag pills (peer-surface parity) */
+.multi-select-pill {
+  background-color: var(--yomi-well);
+  color: var(--yomi-ink-soft);
+  border: 1px solid var(--yomi-rule);
+  border-radius: var(--yomi-radius-pill);
+  padding: 2px 10px;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+/* Monochrome task checkboxes & calm completed task dimming */
+input[type='checkbox'].task-list-item-checkbox {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--yomi-rule-strong);
+  border-radius: 4px;
+  background-color: transparent;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+input[type='checkbox'].task-list-item-checkbox:hover {
+  border-color: var(--yomi-ink);
+}
+
+input[type='checkbox'].task-list-item-checkbox:checked {
+  background-color: var(--yomi-solid);
+  border-color: var(--yomi-solid);
+}
+
+.markdown-rendered li.task-list-item.is-checked,
+.cm-s-obsidian .HyperMD-task-line[data-task='x'],
+.cm-s-obsidian .HyperMD-task-line[data-task='X'] {
+  color: var(--yomi-ink-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--yomi-rule-strong);
+}
+
+/* Horizontal rules: generous breathing room, whisper hairline */
 .markdown-rendered hr {
   border: none;
   border-top: 1px solid var(--yomi-rule);
-  margin: 2em 0;
+  margin: 2.25em 0;
 }
 
 /* Blockquotes: quiet editorial left bar, no boxed card chrome */
 .markdown-rendered blockquote {
   background-color: transparent;
   border: none;
-  border-inline-start: 3px solid var(--yomi-rule-strong);
+  border-inline-start: 2.5px solid var(--yomi-rule-strong);
   border-radius: 0;
-  margin: 1.5em 0;
-  padding: 0.15em 0 0.15em 1.15em;
+  margin: 1.65em 0;
+  padding: 0.15em 0 0.15em 1.2em;
   color: var(--yomi-ink-soft);
   font-style: normal;
 }
@@ -991,13 +1211,14 @@ select.dropdown:focus {
   border: 1px solid var(--yomi-rule);
   border-radius: var(--yomi-radius-md);
   padding: 16px 18px;
-  margin: 1.5em 0;
+  margin: 1.65em 0;
   box-shadow: none;
   mix-blend-mode: normal;
 }
 
 .callout-title {
   color: var(--yomi-ink);
+  font-size: 0.94em;
   font-weight: 700;
   gap: 8px;
   padding: 0;
@@ -1010,6 +1231,7 @@ select.dropdown:focus {
 
 .callout-content {
   color: var(--yomi-ink-soft);
+  font-size: 0.94em;
   padding: 8px 0 0 0;
   background-color: transparent;
 }
@@ -1030,71 +1252,105 @@ select.dropdown:focus {
   border-inline-start: 2px solid var(--yomi-rule-strong);
   border-radius: 0;
   padding: 4px 0 4px 16px;
-  margin: 1.5em 0;
+  margin: 1.65em 0;
   box-shadow: none;
 }
 
 .markdown-embed-title {
   color: var(--yomi-ink);
   font-weight: 700;
+  font-size: 0.95em;
   margin-bottom: 0.4em;
 }
 
-/* Editorial book-style tables: horizontal rules only, zero cell cages */
-.markdown-rendered table {
+/* Editorial book-style tables: horizontal rules only, zero cell cages, tabular figures */
+.markdown-rendered table,
+.cm-table-widget table {
   width: 100%;
   border-collapse: collapse;
-  margin: 1.6em 0;
+  margin: 1.75em 0;
   border-top: 1px solid var(--yomi-rule-strong);
   border-bottom: 1px solid var(--yomi-rule-strong);
-  font-size: 0.94em;
+  font-size: 0.92em;
+  font-variant-numeric: tabular-nums;
 }
 
 .markdown-rendered th,
-.markdown-rendered td {
+.markdown-rendered td,
+.cm-table-widget th,
+.cm-table-widget td {
   border: none;
   border-bottom: 1px solid var(--yomi-rule);
   padding: 10px 12px;
   text-align: start;
 }
 
-.markdown-rendered th {
+.markdown-rendered th,
+.cm-table-widget th {
   color: var(--yomi-ink);
   font-weight: 700;
   border-bottom: 1px solid var(--yomi-rule-strong);
   background-color: transparent;
 }
 
-.markdown-rendered tr:last-child td {
+.markdown-rendered tr:last-child td,
+.cm-table-widget tr:last-child td {
   border-bottom: none;
 }
 
 /* Code blocks and inline code: quiet monochrome well */
 .markdown-rendered code {
   font-family: var(--font-monospace-theme);
-  font-size: 0.875em;
+  font-size: 0.86em;
   background-color: var(--yomi-well);
   color: var(--yomi-ink);
+  border: 1px solid var(--yomi-rule);
   border-radius: var(--yomi-radius-sm);
-  padding: 0.14em 0.42em;
+  padding: 0.12em 0.4em;
 }
 
 .markdown-rendered pre {
+  position: relative;
   background-color: var(--yomi-well);
   border: 1px solid var(--yomi-rule);
   border-radius: var(--yomi-radius-md);
   padding: 16px 18px;
-  margin: 1.5em 0;
+  margin: 1.65em 0;
   overflow-x: auto;
   box-shadow: none;
 }
 
 .markdown-rendered pre > code {
   background-color: transparent;
+  border: none;
   padding: 0;
   border-radius: 0;
-  font-size: 0.875em;
-  line-height: 1.6;
+  font-size: 0.85em;
+  line-height: 1.65;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hover-revealed quiet copy-code button with concentric radius */
+.markdown-rendered pre button.copy-code-button {
+  background-color: var(--yomi-page);
+  color: var(--yomi-ink-muted);
+  border: 1px solid var(--yomi-rule);
+  border-radius: var(--yomi-radius-sm);
+  padding: 6px 10px;
+  font-size: 11.5px;
+  opacity: 0;
+  box-shadow: none;
+  transition: opacity 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.markdown-rendered pre:hover button.copy-code-button,
+.markdown-rendered pre button.copy-code-button:focus-visible {
+  opacity: 1;
+}
+
+.markdown-rendered pre button.copy-code-button:hover {
+  color: var(--yomi-ink);
+  border-color: var(--yomi-rule-strong);
 }
 
 /* Single-owner nesting resets (placed after base rules to win cleanly) */
@@ -1142,12 +1398,12 @@ a.tag:hover {
   text-decoration: none;
 }
 
-/* Footnotes */
+/* Footnotes & embedded backlinks: calm end-of-article rhythm */
 .markdown-rendered .footnotes {
   margin-top: 2.5em;
   padding-top: 1.25em;
   border-top: 1px solid var(--yomi-rule);
-  font-size: 0.9em;
+  font-size: 0.875em;
   color: var(--yomi-ink-soft);
 }
 
@@ -1157,7 +1413,7 @@ a.tag:hover {
 
 .markdown-rendered sup.footnote-ref a {
   text-decoration: none;
-  color: var(--yomi-ink-soft);
+  color: var(--yomi-ink-muted);
   font-weight: 600;
   padding-inline: 2px;
 }
@@ -1165,9 +1421,20 @@ a.tag:hover {
 .markdown-rendered sup.footnote-ref a:hover {
   color: var(--yomi-ink);
   text-decoration: underline;
+  text-decoration-style: solid;
 }
 
-/* Live Preview calm syntax markers */
+.embedded-backlinks {
+  border-top: 1px solid var(--yomi-rule);
+  margin-top: 2.5em;
+  padding-top: 1em;
+}
+
+.embedded-backlinks .nav-header {
+  padding: 0 0 6px 0;
+}
+
+/* Live Preview calm syntax markers & subtle in-note search highlight */
 .cm-s-obsidian .cm-formatting,
 .cm-s-obsidian .cm-formatting-header,
 .cm-s-obsidian .cm-formatting-strong,
@@ -1175,6 +1442,17 @@ a.tag:hover {
 .cm-s-obsidian .cm-formatting-link,
 .cm-s-obsidian .cm-formatting-highlight {
   color: var(--yomi-ink-muted);
+}
+
+.cm-s-obsidian .cm-active {
+  background-color: transparent;
+}
+
+.obsidian-search-match-highlight,
+.cm-s-obsidian .cm-searchMatch {
+  background-color: var(--yomi-hl-yellow);
+  color: var(--yomi-ink);
+  border-radius: 3px;
 }
 
 /* Mobile & narrow split panes keep comfortable optical margins */
@@ -1382,4 +1660,276 @@ body.yomi-code-tinted {
   --code-tag: var(--yomi-syn-type);
   --code-property: var(--yomi-syn-function);
   --code-important: var(--yomi-syn-constant);
+}
+
+/* ==========================================================================
+   06. Unified App Surfaces: Modals, Settings, Palette, Search, Popovers, Notices
+   ========================================================================== */
+
+/* Modals, Command Palette, Menus, Popovers: single-owner surface & concentric radii */
+.modal,
+.prompt,
+.menu,
+.suggestion-container,
+.popover.hover-popover {
+  background-color: var(--yomi-page);
+  border: 1px solid var(--yomi-rule-strong);
+  border-radius: var(--yomi-radius-lg);
+  box-shadow: 0 14px 36px var(--yomi-shadow);
+}
+
+.modal {
+  padding: 24px 28px;
+}
+
+.modal-title {
+  color: var(--yomi-ink);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.modal-close-button {
+  color: var(--yomi-ink-muted);
+  border-radius: var(--yomi-radius-sm);
+}
+
+.modal-close-button:hover {
+  color: var(--yomi-ink);
+  background-color: var(--yomi-well-hover);
+}
+
+/* Settings modal: seamless monochrome split (no heavy gray slab) */
+.modal.mod-settings {
+  padding: 0;
+  overflow: hidden;
+}
+
+.vertical-tab-header {
+  background-color: var(--yomi-page);
+  border-right: 1px solid var(--yomi-rule);
+  padding: 18px 12px;
+}
+
+.vertical-tab-header-group-title {
+  color: var(--yomi-ink-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 10px 10px 4px;
+}
+
+.vertical-tab-nav-item {
+  border-radius: var(--yomi-radius-sm);
+  padding: 6px 10px;
+  font-size: 13px;
+  color: var(--yomi-ink-soft);
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.vertical-tab-nav-item:hover {
+  color: var(--yomi-ink);
+  background-color: var(--yomi-well-hover);
+}
+
+.vertical-tab-nav-item.is-active {
+  color: var(--yomi-ink);
+  background-color: var(--yomi-well);
+  font-weight: 600;
+}
+
+.vertical-tab-content-container {
+  background-color: var(--yomi-page);
+}
+
+.vertical-tab-content {
+  background-color: var(--yomi-page);
+  padding: 28px 36px;
+}
+
+.setting-item {
+  border-top: 1px solid var(--yomi-rule);
+  padding: 16px 0;
+}
+
+.setting-item-heading {
+  border-top: none;
+  padding-top: 22px;
+  padding-bottom: 6px;
+}
+
+.setting-item-heading .setting-item-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--yomi-ink);
+  letter-spacing: -0.01em;
+}
+
+.setting-item-name {
+  color: var(--yomi-ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.setting-item-description {
+  color: var(--yomi-ink-soft);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+/* Command Palette & Quick Switcher: concentric 6px items inside 14px container with 8px inset */
+.prompt-input-container {
+  border-bottom: 1px solid var(--yomi-rule);
+}
+
+.prompt-input {
+  background-color: var(--yomi-page);
+  color: var(--yomi-ink);
+  border: none;
+  border-radius: 0;
+  padding: 14px 18px;
+  font-size: 15px;
+}
+
+.prompt-results {
+  padding: 8px;
+}
+
+.suggestion-item {
+  border-radius: var(--yomi-radius-sm);
+  padding: 8px 12px;
+  color: var(--yomi-ink-soft);
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.suggestion-item.is-selected {
+  background-color: var(--yomi-well);
+  color: var(--yomi-ink);
+}
+
+.suggestion-note,
+.suggestion-aux {
+  color: var(--yomi-ink-muted);
+  font-size: 12px;
+}
+
+.suggestion-hotkey {
+  background-color: var(--yomi-well);
+  color: var(--yomi-ink-soft);
+  border: 1px solid var(--yomi-rule);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-family: var(--font-monospace-theme);
+}
+
+.prompt-instructions {
+  border-top: 1px solid var(--yomi-rule);
+  padding: 10px 16px;
+  color: var(--yomi-ink-muted);
+  font-size: 12px;
+}
+
+/* Context Menus: concentric 6px items inside 12px menu with 8px optical padding */
+.menu {
+  border-radius: var(--yomi-radius-md);
+  padding: 8px;
+}
+
+.menu-item {
+  border-radius: var(--yomi-radius-sm);
+  padding: 6px 10px;
+  font-size: 13px;
+  color: var(--yomi-ink-soft);
+}
+
+.menu-item.selected,
+.menu-item:hover {
+  background-color: var(--yomi-well);
+  color: var(--yomi-ink);
+}
+
+.menu-separator {
+  border-bottom: 1px solid var(--yomi-rule);
+  margin: 4px 6px;
+}
+
+/* Search & Backlinks panes: flat editorial rows, zero nested card-in-card boxes */
+.search-result-file-title {
+  color: var(--yomi-ink);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 6px 8px;
+  border-radius: var(--yomi-radius-sm);
+}
+
+.search-result-file-title:hover {
+  background-color: var(--yomi-well-hover);
+}
+
+.search-result-file-matches {
+  background-color: transparent;
+  border: none;
+  border-inline-start: 1px solid var(--yomi-rule);
+  border-radius: 0;
+  margin: 2px 0 10px 12px;
+  padding: 0 0 0 10px;
+  box-shadow: none;
+}
+
+.search-result-file-match {
+  background-color: transparent;
+  border-radius: var(--yomi-radius-sm);
+  padding: 6px 8px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--yomi-ink-soft);
+}
+
+.search-result-file-match:hover {
+  background-color: var(--yomi-well);
+  color: var(--yomi-ink);
+}
+
+.search-result-file-matched-text {
+  background-color: var(--yomi-selection);
+  color: var(--yomi-ink);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+/* Hover Preview Popover: clean single-owner container */
+.popover.hover-popover {
+  padding: 16px 18px;
+}
+
+.popover.hover-popover .markdown-embed {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Minimal monochrome Notices & Tooltips */
+.notice {
+  background-color: var(--yomi-well);
+  color: var(--yomi-ink);
+  border: 1px solid var(--yomi-rule-strong);
+  border-radius: var(--yomi-radius-md);
+  padding: 12px 16px;
+  font-size: 13px;
+  box-shadow: 0 10px 28px var(--yomi-shadow);
+}
+
+.tooltip {
+  background-color: var(--yomi-solid);
+  color: var(--yomi-on-solid);
+  border-radius: var(--yomi-radius-sm);
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: 0 6px 18px var(--yomi-shadow);
+}
+
+.tooltip .tooltip-arrow {
+  border-bottom-color: var(--yomi-solid);
 }

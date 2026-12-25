@@ -228,6 +228,24 @@ if (!failures.some((f) => f.startsWith('Link underline'))) {
   pass('quiet link underline invariants (dim <= 0.32 alpha, dotted default style, Live Preview .cm-underline covered)');
 }
 
+// 10. Unified whole-app surface invariants
+const requiredAppSelectors = [
+  '.workspace-tab-header-inner-close-button',
+  '.copy-code-button',
+  '.modal.mod-settings',
+  '.vertical-tab-header',
+  '.search-result-file-matches',
+  '.popover.hover-popover',
+  '.notice',
+  '.tooltip',
+];
+const missingApp = requiredAppSelectors.filter((sel) => !actualCss.includes(sel));
+if (missingApp.length) {
+  fail(`Unified app surfaces: missing styling for ${missingApp.join(', ')}`);
+} else {
+  pass(`unified whole-app interface surfaces (${requiredAppSelectors.length}/${requiredAppSelectors.length} present)`);
+}
+
 if (failures.length) {
   console.error('\nChecks failed:\n  - ' + failures.join('\n  - '));
   process.exit(1);

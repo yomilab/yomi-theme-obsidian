@@ -54,14 +54,14 @@
   box-shadow: none;
 }
 
-/* Properties / Frontmatter: compact byline strip separated by a 1px hairline */
+/* Properties / Frontmatter: compact editorial byline strip separated by a 1px hairline */
 .metadata-container {
   background-color: transparent;
   border: none;
   border-bottom: 1px solid var(--yomi-rule);
   border-radius: 0;
   padding: 0 0 14px 0;
-  margin-bottom: 1.75em;
+  margin-bottom: 1.85em;
   color: var(--yomi-ink-soft);
 }
 
@@ -76,29 +76,82 @@
 
 .metadata-property-key {
   color: var(--yomi-ink-muted);
-  font-size: 0.875rem;
+  font-size: 0.85rem;
 }
 
 .metadata-property-value {
   color: var(--yomi-ink-soft);
-  font-size: 0.875rem;
+  font-size: 0.85rem;
 }
 
-/* Horizontal rules */
+.metadata-add-button {
+  color: var(--yomi-ink-muted);
+  font-size: 0.82rem;
+  opacity: 0.35;
+  padding: 4px 0;
+  transition: opacity 150ms ease, color 150ms ease;
+}
+
+.metadata-container:hover .metadata-add-button,
+.metadata-add-button:hover,
+.metadata-add-button:focus-visible {
+  opacity: 1;
+  color: var(--yomi-ink);
+}
+
+/* Multi-select pills inside Properties match prose tag pills (peer-surface parity) */
+.multi-select-pill {
+  background-color: var(--yomi-well);
+  color: var(--yomi-ink-soft);
+  border: 1px solid var(--yomi-rule);
+  border-radius: var(--yomi-radius-pill);
+  padding: 2px 10px;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+/* Monochrome task checkboxes & calm completed task dimming */
+input[type='checkbox'].task-list-item-checkbox {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--yomi-rule-strong);
+  border-radius: 4px;
+  background-color: transparent;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+input[type='checkbox'].task-list-item-checkbox:hover {
+  border-color: var(--yomi-ink);
+}
+
+input[type='checkbox'].task-list-item-checkbox:checked {
+  background-color: var(--yomi-solid);
+  border-color: var(--yomi-solid);
+}
+
+.markdown-rendered li.task-list-item.is-checked,
+.cm-s-obsidian .HyperMD-task-line[data-task='x'],
+.cm-s-obsidian .HyperMD-task-line[data-task='X'] {
+  color: var(--yomi-ink-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--yomi-rule-strong);
+}
+
+/* Horizontal rules: generous breathing room, whisper hairline */
 .markdown-rendered hr {
   border: none;
   border-top: 1px solid var(--yomi-rule);
-  margin: 2em 0;
+  margin: 2.25em 0;
 }
 
 /* Blockquotes: quiet editorial left bar, no boxed card chrome */
 .markdown-rendered blockquote {
   background-color: transparent;
   border: none;
-  border-inline-start: 3px solid var(--yomi-rule-strong);
+  border-inline-start: 2.5px solid var(--yomi-rule-strong);
   border-radius: 0;
-  margin: 1.5em 0;
-  padding: 0.15em 0 0.15em 1.15em;
+  margin: 1.65em 0;
+  padding: 0.15em 0 0.15em 1.2em;
   color: var(--yomi-ink-soft);
   font-style: normal;
 }
@@ -113,13 +166,14 @@
   border: 1px solid var(--yomi-rule);
   border-radius: var(--yomi-radius-md);
   padding: 16px 18px;
-  margin: 1.5em 0;
+  margin: 1.65em 0;
   box-shadow: none;
   mix-blend-mode: normal;
 }
 
 .callout-title {
   color: var(--yomi-ink);
+  font-size: 0.94em;
   font-weight: 700;
   gap: 8px;
   padding: 0;
@@ -132,6 +186,7 @@
 
 .callout-content {
   color: var(--yomi-ink-soft);
+  font-size: 0.94em;
   padding: 8px 0 0 0;
   background-color: transparent;
 }
@@ -152,71 +207,105 @@
   border-inline-start: 2px solid var(--yomi-rule-strong);
   border-radius: 0;
   padding: 4px 0 4px 16px;
-  margin: 1.5em 0;
+  margin: 1.65em 0;
   box-shadow: none;
 }
 
 .markdown-embed-title {
   color: var(--yomi-ink);
   font-weight: 700;
+  font-size: 0.95em;
   margin-bottom: 0.4em;
 }
 
-/* Editorial book-style tables: horizontal rules only, zero cell cages */
-.markdown-rendered table {
+/* Editorial book-style tables: horizontal rules only, zero cell cages, tabular figures */
+.markdown-rendered table,
+.cm-table-widget table {
   width: 100%;
   border-collapse: collapse;
-  margin: 1.6em 0;
+  margin: 1.75em 0;
   border-top: 1px solid var(--yomi-rule-strong);
   border-bottom: 1px solid var(--yomi-rule-strong);
-  font-size: 0.94em;
+  font-size: 0.92em;
+  font-variant-numeric: tabular-nums;
 }
 
 .markdown-rendered th,
-.markdown-rendered td {
+.markdown-rendered td,
+.cm-table-widget th,
+.cm-table-widget td {
   border: none;
   border-bottom: 1px solid var(--yomi-rule);
   padding: 10px 12px;
   text-align: start;
 }
 
-.markdown-rendered th {
+.markdown-rendered th,
+.cm-table-widget th {
   color: var(--yomi-ink);
   font-weight: 700;
   border-bottom: 1px solid var(--yomi-rule-strong);
   background-color: transparent;
 }
 
-.markdown-rendered tr:last-child td {
+.markdown-rendered tr:last-child td,
+.cm-table-widget tr:last-child td {
   border-bottom: none;
 }
 
 /* Code blocks and inline code: quiet monochrome well */
 .markdown-rendered code {
   font-family: var(--font-monospace-theme);
-  font-size: 0.875em;
+  font-size: 0.86em;
   background-color: var(--yomi-well);
   color: var(--yomi-ink);
+  border: 1px solid var(--yomi-rule);
   border-radius: var(--yomi-radius-sm);
-  padding: 0.14em 0.42em;
+  padding: 0.12em 0.4em;
 }
 
 .markdown-rendered pre {
+  position: relative;
   background-color: var(--yomi-well);
   border: 1px solid var(--yomi-rule);
   border-radius: var(--yomi-radius-md);
   padding: 16px 18px;
-  margin: 1.5em 0;
+  margin: 1.65em 0;
   overflow-x: auto;
   box-shadow: none;
 }
 
 .markdown-rendered pre > code {
   background-color: transparent;
+  border: none;
   padding: 0;
   border-radius: 0;
-  font-size: 0.875em;
-  line-height: 1.6;
+  font-size: 0.85em;
+  line-height: 1.65;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hover-revealed quiet copy-code button with concentric radius */
+.markdown-rendered pre button.copy-code-button {
+  background-color: var(--yomi-page);
+  color: var(--yomi-ink-muted);
+  border: 1px solid var(--yomi-rule);
+  border-radius: var(--yomi-radius-sm);
+  padding: 6px 10px;
+  font-size: 11.5px;
+  opacity: 0;
+  box-shadow: none;
+  transition: opacity 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.markdown-rendered pre:hover button.copy-code-button,
+.markdown-rendered pre button.copy-code-button:focus-visible {
+  opacity: 1;
+}
+
+.markdown-rendered pre button.copy-code-button:hover {
+  color: var(--yomi-ink);
+  border-color: var(--yomi-rule-strong);
 }
 
 /* Single-owner nesting resets (placed after base rules to win cleanly) */
@@ -264,12 +353,12 @@ a.tag:hover {
   text-decoration: none;
 }
 
-/* Footnotes */
+/* Footnotes & embedded backlinks: calm end-of-article rhythm */
 .markdown-rendered .footnotes {
   margin-top: 2.5em;
   padding-top: 1.25em;
   border-top: 1px solid var(--yomi-rule);
-  font-size: 0.9em;
+  font-size: 0.875em;
   color: var(--yomi-ink-soft);
 }
 
@@ -279,7 +368,7 @@ a.tag:hover {
 
 .markdown-rendered sup.footnote-ref a {
   text-decoration: none;
-  color: var(--yomi-ink-soft);
+  color: var(--yomi-ink-muted);
   font-weight: 600;
   padding-inline: 2px;
 }
@@ -287,9 +376,20 @@ a.tag:hover {
 .markdown-rendered sup.footnote-ref a:hover {
   color: var(--yomi-ink);
   text-decoration: underline;
+  text-decoration-style: solid;
 }
 
-/* Live Preview calm syntax markers */
+.embedded-backlinks {
+  border-top: 1px solid var(--yomi-rule);
+  margin-top: 2.5em;
+  padding-top: 1em;
+}
+
+.embedded-backlinks .nav-header {
+  padding: 0 0 6px 0;
+}
+
+/* Live Preview calm syntax markers & subtle in-note search highlight */
 .cm-s-obsidian .cm-formatting,
 .cm-s-obsidian .cm-formatting-header,
 .cm-s-obsidian .cm-formatting-strong,
@@ -297,6 +397,17 @@ a.tag:hover {
 .cm-s-obsidian .cm-formatting-link,
 .cm-s-obsidian .cm-formatting-highlight {
   color: var(--yomi-ink-muted);
+}
+
+.cm-s-obsidian .cm-active {
+  background-color: transparent;
+}
+
+.obsidian-search-match-highlight,
+.cm-s-obsidian .cm-searchMatch {
+  background-color: var(--yomi-hl-yellow);
+  color: var(--yomi-ink);
+  border-radius: 3px;
 }
 
 /* Mobile & narrow split panes keep comfortable optical margins */

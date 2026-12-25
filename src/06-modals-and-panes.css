@@ -1,0 +1,271 @@
+/* ==========================================================================
+   06. Unified App Surfaces: Modals, Settings, Palette, Search, Popovers, Notices
+   ========================================================================== */
+
+/* Modals, Command Palette, Menus, Popovers: single-owner surface & concentric radii */
+.modal,
+.prompt,
+.menu,
+.suggestion-container,
+.popover.hover-popover {
+  background-color: var(--yomi-page);
+  border: 1px solid var(--yomi-rule-strong);
+  border-radius: var(--yomi-radius-lg);
+  box-shadow: 0 14px 36px var(--yomi-shadow);
+}
+
+.modal {
+  padding: 24px 28px;
+}
+
+.modal-title {
+  color: var(--yomi-ink);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.modal-close-button {
+  color: var(--yomi-ink-muted);
+  border-radius: var(--yomi-radius-sm);
+}
+
+.modal-close-button:hover {
+  color: var(--yomi-ink);
+  background-color: var(--yomi-well-hover);
+}
+
+/* Settings modal: seamless monochrome split (no heavy gray slab) */
+.modal.mod-settings {
+  padding: 0;
+  overflow: hidden;
+}
+
+.vertical-tab-header {
+  background-color: var(--yomi-page);
+  border-right: 1px solid var(--yomi-rule);
+  padding: 18px 12px;
+}
+
+.vertical-tab-header-group-title {
+  color: var(--yomi-ink-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 10px 10px 4px;
+}
+
+.vertical-tab-nav-item {
+  border-radius: var(--yomi-radius-sm);
+  padding: 6px 10px;
+  font-size: 13px;
+  color: var(--yomi-ink-soft);
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.vertical-tab-nav-item:hover {
+  color: var(--yomi-ink);
+  background-color: var(--yomi-well-hover);
+}
+
+.vertical-tab-nav-item.is-active {
+  color: var(--yomi-ink);
+  background-color: var(--yomi-well);
+  font-weight: 600;
+}
+
+.vertical-tab-content-container {
+  background-color: var(--yomi-page);
+}
+
+.vertical-tab-content {
+  background-color: var(--yomi-page);
+  padding: 28px 36px;
+}
+
+.setting-item {
+  border-top: 1px solid var(--yomi-rule);
+  padding: 16px 0;
+}
+
+.setting-item-heading {
+  border-top: none;
+  padding-top: 22px;
+  padding-bottom: 6px;
+}
+
+.setting-item-heading .setting-item-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--yomi-ink);
+  letter-spacing: -0.01em;
+}
+
+.setting-item-name {
+  color: var(--yomi-ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.setting-item-description {
+  color: var(--yomi-ink-soft);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+/* Command Palette & Quick Switcher: concentric 6px items inside 14px container with 8px inset */
+.prompt-input-container {
+  border-bottom: 1px solid var(--yomi-rule);
+}
+
+.prompt-input {
+  background-color: var(--yomi-page);
+  color: var(--yomi-ink);
+  border: none;
+  border-radius: 0;
+  padding: 14px 18px;
+  font-size: 15px;
+}
+
+.prompt-results {
+  padding: 8px;
+}
+
+.suggestion-item {
+  border-radius: var(--yomi-radius-sm);
+  padding: 8px 12px;
+  color: var(--yomi-ink-soft);
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.suggestion-item.is-selected {
+  background-color: var(--yomi-well);
+  color: var(--yomi-ink);
+}
+
+.suggestion-note,
+.suggestion-aux {
+  color: var(--yomi-ink-muted);
+  font-size: 12px;
+}
+
+.suggestion-hotkey {
+  background-color: var(--yomi-well);
+  color: var(--yomi-ink-soft);
+  border: 1px solid var(--yomi-rule);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-family: var(--font-monospace-theme);
+}
+
+.prompt-instructions {
+  border-top: 1px solid var(--yomi-rule);
+  padding: 10px 16px;
+  color: var(--yomi-ink-muted);
+  font-size: 12px;
+}
+
+/* Context Menus: concentric 6px items inside 12px menu with 8px optical padding */
+.menu {
+  border-radius: var(--yomi-radius-md);
+  padding: 8px;
+}
+
+.menu-item {
+  border-radius: var(--yomi-radius-sm);
+  padding: 6px 10px;
+  font-size: 13px;
+  color: var(--yomi-ink-soft);
+}
+
+.menu-item.selected,
+.menu-item:hover {
+  background-color: var(--yomi-well);
+  color: var(--yomi-ink);
+}
+
+.menu-separator {
+  border-bottom: 1px solid var(--yomi-rule);
+  margin: 4px 6px;
+}
+
+/* Search & Backlinks panes: flat editorial rows, zero nested card-in-card boxes */
+.search-result-file-title {
+  color: var(--yomi-ink);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 6px 8px;
+  border-radius: var(--yomi-radius-sm);
+}
+
+.search-result-file-title:hover {
+  background-color: var(--yomi-well-hover);
+}
+
+.search-result-file-matches {
+  background-color: transparent;
+  border: none;
+  border-inline-start: 1px solid var(--yomi-rule);
+  border-radius: 0;
+  margin: 2px 0 10px 12px;
+  padding: 0 0 0 10px;
+  box-shadow: none;
+}
+
+.search-result-file-match {
+  background-color: transparent;
+  border-radius: var(--yomi-radius-sm);
+  padding: 6px 8px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--yomi-ink-soft);
+}
+
+.search-result-file-match:hover {
+  background-color: var(--yomi-well);
+  color: var(--yomi-ink);
+}
+
+.search-result-file-matched-text {
+  background-color: var(--yomi-selection);
+  color: var(--yomi-ink);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+/* Hover Preview Popover: clean single-owner container */
+.popover.hover-popover {
+  padding: 16px 18px;
+}
+
+.popover.hover-popover .markdown-embed {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Minimal monochrome Notices & Tooltips */
+.notice {
+  background-color: var(--yomi-well);
+  color: var(--yomi-ink);
+  border: 1px solid var(--yomi-rule-strong);
+  border-radius: var(--yomi-radius-md);
+  padding: 12px 16px;
+  font-size: 13px;
+  box-shadow: 0 10px 28px var(--yomi-shadow);
+}
+
+.tooltip {
+  background-color: var(--yomi-solid);
+  color: var(--yomi-on-solid);
+  border-radius: var(--yomi-radius-sm);
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: 0 6px 18px var(--yomi-shadow);
+}
+
+.tooltip .tooltip-arrow {
+  border-bottom-color: var(--yomi-solid);
+}

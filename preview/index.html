@@ -8,33 +8,48 @@
 <style>
   /* Minimal Obsidian layout shell (strictly structural, all styling comes from ../theme.css) */
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; height: 100%; background: var(--background-primary); color: var(--text-normal); font-family: var(--font-interface-theme); }
-  .app-shell { display: flex; min-height: 100vh; width: 100%; background: var(--background-primary); }
-  .workspace-ribbon { width: var(--ribbon-width); flex-shrink: 0; display: flex; flex-direction: column; align-items: center; padding: 14px 0; gap: 14px; }
-  .workspace-split.mod-left-split { width: 224px; flex-shrink: 0; border-right: 1px solid var(--divider-color); padding: 12px 10px; display: flex; flex-direction: column; gap: 2px; }
-  .nav-header { font-size: 12px; font-weight: 600; color: var(--text-faint); padding: 4px 10px 10px; letter-spacing: 0.02em; }
-  .nav-file-title { font-size: 13.5px; cursor: pointer; display: block; text-decoration: none; }
+  html, body { margin: 0; padding: 0; height: 100%; background: var(--background-primary); color: var(--text-normal); font-family: var(--font-interface); }
+  .app-shell { display: flex; min-height: 100vh; width: 100%; background: var(--background-primary); position: relative; }
+  .workspace-ribbon { width: var(--ribbon-width); flex-shrink: 0; display: flex; flex-direction: column; align-items: center; padding: 14px 0; gap: 12px; }
+  .workspace-split.mod-left-split { width: 236px; flex-shrink: 0; border-right: 1px solid var(--divider-color); display: flex; flex-direction: column; }
+  .nav-header-label { font-size: 11px; font-weight: 600; color: var(--text-faint); padding: 12px 14px 6px; letter-spacing: 0.05em; text-transform: uppercase; }
+  .nav-file-title { cursor: pointer; display: block; text-decoration: none; }
+  .sidebar-section-divider { border-top: 1px solid var(--divider-color); margin: 10px 10px 4px; }
   .workspace-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
   .workspace-tab-header-container { height: var(--header-height); display: flex; align-items: center; padding: 0 12px; gap: 6px; }
-  .workspace-tab-header { font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+  .workspace-tab-header { cursor: pointer; display: flex; align-items: center; gap: 8px; }
+  .workspace-tab-header-inner-close-button { font-size: 13px; line-height: 1; }
   .qa-controls { margin-left: auto; display: flex; align-items: center; gap: 6px; }
-  .qa-controls button { font: inherit; font-size: 12px; padding: 4px 10px; border-radius: var(--radius-s); border: 1px solid var(--background-modifier-border); background: var(--interactive-normal); color: var(--text-normal); cursor: pointer; }
-  .qa-controls button.active { background: var(--interactive-accent); color: var(--text-on-accent); border-color: var(--interactive-accent); }
+  .qa-controls button { font-size: 12px; padding: 4px 10px; cursor: pointer; }
   .workspace-leaf-content { flex: 1; display: flex; flex-direction: column; }
-  .markdown-preview-view { flex: 1; padding: var(--file-margins); font-family: var(--font-text-theme); }
-  .inline-title { font-family: var(--inline-title-font); font-size: var(--inline-title-size); font-weight: var(--inline-title-weight); line-height: var(--inline-title-line-height); color: var(--inline-title-color); margin: 0 0 var(--inline-title-margin-bottom); }
-  .metadata-properties { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+  .markdown-preview-view { flex: 1; padding: var(--file-margins); }
+  .inline-title { font-size: var(--inline-title-size); font-weight: var(--inline-title-weight); line-height: var(--inline-title-line-height); color: var(--inline-title-color); margin: 0 0 var(--inline-title-margin-bottom); }
+  .metadata-properties { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; }
   .metadata-property { display: flex; align-items: center; gap: 6px; }
   .markdown-rendered h1 { font-size: var(--h1-size); font-weight: var(--h1-weight); line-height: var(--h1-line-height); color: var(--h1-color); }
   .markdown-rendered h2 { font-size: var(--h2-size); font-weight: var(--h2-weight); line-height: var(--h2-line-height); color: var(--h2-color); }
   .markdown-rendered h3 { font-size: var(--h3-size); font-weight: var(--h3-weight); line-height: var(--h3-line-height); color: var(--h3-color); }
-  .markdown-rendered h4 { font-size: var(--h4-size); font-weight: var(--h4-weight); line-height: var(--h4-line-height); color: var(--h4-color); }
   .markdown-rendered img { max-width: 100%; height: auto; }
   .callout-title { display: flex; align-items: center; }
   .callout-icon { display: inline-flex; width: 16px; height: 16px; }
-  .status-bar { display: flex; justify-content: flex-end; gap: 16px; font-size: 12px; }
+  .markdown-rendered pre button.copy-code-button { position: absolute; top: 10px; right: 10px; cursor: pointer; }
+  .status-bar { display: flex; justify-content: flex-end; align-items: center; }
   .clickable-icon { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
-  .task-list-item { list-style: none; margin-left: -1.4em; display: flex; align-items: baseline; gap: 8px; }
+  .task-list-item { list-style: none; margin-left: -1.4em; display: flex; align-items: center; gap: 9px; }
+  .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); align-items: center; justify-content: center; z-index: 50; padding: 32px; }
+  .modal-backdrop.open { display: flex; }
+  .modal.mod-settings { width: 780px; height: 480px; display: flex; }
+  .vertical-tab-header { width: 210px; flex-shrink: 0; }
+  .vertical-tab-content-container { flex: 1; overflow-y: auto; }
+  .setting-item { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+  .setting-item-info { flex: 1; }
+  .checkbox-container { width: 38px; height: 22px; border-radius: 999px; position: relative; display: inline-block; }
+  .checkbox-container::after { content: ''; position: absolute; width: 16px; height: 16px; border-radius: 50%; top: 3px; left: 3px; }
+  .checkbox-container.is-enabled::after { left: 19px; }
+  .prompt { width: 560px; overflow: hidden; }
+  .prompt-input { width: 100%; }
+  .suggestion-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .prompt-instructions { display: flex; gap: 18px; }
   body.hide-chrome .workspace-ribbon,
   body.hide-chrome .workspace-split.mod-left-split,
   body.hide-chrome .workspace-tab-header-container,
@@ -47,29 +62,40 @@
 <body class="theme-dark yomi-width-article yomi-leading-article">
 <div class="app-shell">
   <aside class="workspace-ribbon mod-left" aria-label="Ribbon">
-    <span class="clickable-icon" title="Search">⌕</span>
-    <span class="clickable-icon is-active" title="Reading">▤</span>
-    <span class="clickable-icon" title="Bookmarks">☆</span>
+    <span class="clickable-icon side-dock-ribbon-action" title="Search">⌕</span>
+    <span class="clickable-icon side-dock-ribbon-action is-active" title="Reading">▤</span>
+    <span class="clickable-icon side-dock-ribbon-action" title="Bookmarks">☆</span>
   </aside>
 
   <nav class="workspace-split mod-left-split" aria-label="Vault files">
-    <div class="nav-header">READING VAULT</div>
-    <a class="nav-file-title is-active">On Reading Well in a Vault</a>
-    <a class="nav-file-title">Notes on Typography</a>
-    <a class="nav-file-title">2026 Reading Highlights</a>
-    <a class="nav-file-title">Clipped Essays</a>
+    <div class="nav-header-label">Reading Vault</div>
+    <div class="nav-files-container">
+      <a class="nav-file-title is-active">On Reading Well in a Vault</a>
+      <a class="nav-file-title">Notes on Typography</a>
+      <a class="nav-file-title">2026 Reading Highlights</a>
+      <a class="nav-file-title">Clipped Essays</a>
+    </div>
+    <div class="sidebar-section-divider"></div>
+    <div class="nav-header-label">Backlinks · 2</div>
+    <div class="backlink-pane">
+      <div class="search-result-file-title">Yomi Design Grammar</div>
+      <div class="search-result-file-matches">
+        <div class="search-result-file-match">Inspired by <span class="search-result-file-matched-text">X Articles</span> monochrome reading layout.</div>
+        <div class="search-result-file-match">Centered 600px column with whisper-dim links.</div>
+      </div>
+    </div>
   </nav>
 
   <div class="workspace-main">
     <header class="workspace-tab-header-container">
-      <div class="workspace-tab-header is-active">On Reading Well in a Vault</div>
-      <div class="workspace-tab-header">2026 Reading Highlights</div>
+      <div class="workspace-tab-header is-active"><span>On Reading Well in a Vault</span><span class="workspace-tab-header-inner-close-button">×</span></div>
+      <div class="workspace-tab-header"><span>2026 Reading Highlights</span><span class="workspace-tab-header-inner-close-button">×</span></div>
       <div class="qa-controls" id="qa-controls">
-        <button data-mode="theme-dark" class="active">Dark (Black)</button>
-        <button data-mode="theme-light">Light (White)</button>
+        <button data-mode="theme-dark" class="mod-cta">Dark</button>
+        <button data-mode="theme-light">Light</button>
+        <button data-modal="settings">Settings</button>
+        <button data-modal="palette">Palette</button>
         <button data-toggle="yomi-focus-chrome">Focus</button>
-        <button data-toggle="yomi-hl-underline">HL Underline</button>
-        <button data-toggle="yomi-hl-mono">HL Mono</button>
       </div>
     </header>
 
@@ -81,18 +107,18 @@
           <div class="metadata-container">
             <div class="metadata-properties">
               <div class="metadata-property"><span class="metadata-property-key">Author</span><span class="metadata-property-value">Yomi Reading</span></div>
-              <div class="metadata-property"><span class="metadata-property-key">Date</span><span class="metadata-property-value">Dec 24, 2026</span></div>
-              <div class="metadata-property"><span class="metadata-property-key">Tags</span><a class="tag">#reading</a> <a class="tag">#typography</a></div>
+              <div class="metadata-property"><span class="metadata-property-key">Date</span><span class="metadata-property-value">Dec 25, 2026</span></div>
+              <div class="metadata-property"><span class="metadata-property-key">Tags</span><span class="multi-select-pill">#reading</span> <span class="multi-select-pill">#typography</span></div>
             </div>
           </div>
 
           <article class="markdown-rendered">
-            <p>Consider this a year's worth of reading lessons in one place. When a screen drops all decorative noise—pure white paper in daylight, pure black void at night, a single centered column, and links that stay quiet in body ink with a crisp underline—you stop noticing the interface and start absorbing the words.</p>
+            <p>Consider this a year's worth of reading lessons in one place. When a screen drops all decorative noise—pure white paper in daylight, pure black void at night, a single centered column, and links that stay quiet in body ink—you stop noticing the interface and start absorbing the words.</p>
 
             <img alt="Minimal editorial banner" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1280' height='520' viewBox='0 0 1280 520'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23F7F9F9'/%3E%3Cstop offset='100%25' stop-color='%23E8EEF2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1280' height='520' fill='url(%23bg)'/%3E%3Ccircle cx='780' cy='260' r='145' fill='%230F1419' opacity='0.08'/%3E%3Ccircle cx='760' cy='250' r='110' fill='%230F1419' opacity='0.92'/%3E%3Ctext x='180' y='295' font-family='-apple-system,Helvetica,Arial,sans-serif' font-size='116' font-weight='700' letter-spacing='-4' fill='%230F1419'%3ERead%3C/text%3E%3C/svg%3E">
 
-            <p><strong>1. Let monochrome links stay in rhythm with your prose.</strong><br>
-            Read long essays without neon distractions. <a class="internal-link" href="#">Yomi Reading keeps links in body ink</a> with a steady hairline underline, while <a class="internal-link is-unresolved" href="#">Unresolved Notes</a> step back subtly with a dashed rule.</p>
+            <p><strong>1. Let whisper-dim links stay in rhythm with your prose.</strong><br>
+            Read long essays without neon distractions. <a class="internal-link" href="#">Yomi Reading keeps links in body ink</a> with a subtle dotted underline, while <a class="internal-link is-unresolved" href="#">Unresolved Notes</a> step back quietly with a dashed rule.</p>
 
             <p><strong>2. Mixed Latin and CJK reading without awkward shifts.</strong><br>
             好的阅读界面不会抢走文字的风头。纯白与纯黑的画布、克制的留白、清晰的对比度，以及恰到好处的行距，让长时间阅读变得安静而自然。読書のためのテーマは、装飾ではなく呼吸を整える道具である。</p>
@@ -115,7 +141,7 @@
               <div class="callout-title"><span class="callout-icon">◈</span><div class="callout-title-inner">Quiet Editorial Callout</div></div>
               <div class="callout-content">
                 <p>Callouts sit on one subtle tonal surface with generous optical corner clearance and zero double borders—even when code appears inside:</p>
-                <pre><code>const columnWidth = '640px';</code></pre>
+                <pre><code>const columnWidth = '600px';</code></pre>
               </div>
             </div>
 
@@ -130,14 +156,14 @@
             </table>
 
             <ul>
-              <li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" checked> <span>Verify monochrome contrast across Light and Dark</span></li>
-              <li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"> <span>Test in a live Obsidian vault with Style Settings</span></li>
+              <li class="task-list-item is-checked"><input class="task-list-item-checkbox" type="checkbox" checked> <span>Verify monochrome contrast across Light and Dark</span></li>
+              <li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"> <span>Review unified modals, tabs, and sidebars in Obsidian</span></li>
             </ul>
 
-            <pre><code>export const yomiReading = {
+            <pre><button class="copy-code-button">Copy</button><code>export const yomiReading = {
   modes: ['light', 'dark'],
-  measure: '640px',
-  lineHeight: 1.65,
+  measure: '600px',
+  lineHeight: 1.6875,
 };</code></pre>
 
             <section class="footnotes" id="fn-1">
@@ -151,9 +177,62 @@
     </main>
 
     <footer class="status-bar">
-      <span>412 words</span>
-      <span>Reading View</span>
+      <span class="status-bar-item">428 words</span>
+      <span class="status-bar-item">Reading View</span>
     </footer>
+  </div>
+</div>
+
+<!-- Settings Modal QA Preview -->
+<div class="modal-backdrop" id="modal-settings">
+  <div class="modal mod-settings">
+    <div class="vertical-tab-header">
+      <div class="vertical-tab-header-group-title">Options</div>
+      <div class="vertical-tab-nav-item">Editor</div>
+      <div class="vertical-tab-nav-item is-active">Appearance</div>
+      <div class="vertical-tab-nav-item">Hotkeys</div>
+      <div class="vertical-tab-header-group-title">Community</div>
+      <div class="vertical-tab-nav-item">Style Settings</div>
+    </div>
+    <div class="vertical-tab-content-container">
+      <div class="vertical-tab-content">
+        <div class="setting-item setting-item-heading"><div class="setting-item-info"><div class="setting-item-name">Yomi Reading</div></div></div>
+        <div class="setting-item">
+          <div class="setting-item-info">
+            <div class="setting-item-name">Quiet Focus chrome</div>
+            <div class="setting-item-description">Gently dims sidebars, ribbon, and status bar until hovered.</div>
+          </div>
+          <div class="checkbox-container is-enabled"></div>
+        </div>
+        <div class="setting-item">
+          <div class="setting-item-info">
+            <div class="setting-item-name">Column width</div>
+            <div class="setting-item-description">Centered reading column width matching X Articles at 600px.</div>
+          </div>
+          <select class="dropdown"><option>X Article (600px)</option></select>
+        </div>
+        <div class="setting-item">
+          <div class="setting-item-info">
+            <div class="setting-item-name">Theme actions</div>
+            <div class="setting-item-description">Reset or apply reading defaults across the workspace.</div>
+          </div>
+          <div style="display:flex;gap:8px"><button>Reset</button><button class="mod-cta">Apply</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Command Palette QA Preview -->
+<div class="modal-backdrop" id="modal-palette">
+  <div class="prompt">
+    <div class="prompt-input-container"><input class="prompt-input" type="text" value="Toggle reading view" readonly></div>
+    <div class="prompt-results">
+      <div class="suggestion-item is-selected"><span>Toggle reading view</span><span class="suggestion-hotkey">⌘ E</span></div>
+      <div class="suggestion-item"><span>Toggle left sidebar</span><span class="suggestion-hotkey">⌘ ⌥ ←</span></div>
+      <div class="suggestion-item"><span>Open Style Settings</span><span class="suggestion-aux">Yomi Reading</span></div>
+    </div>
+    <div class="prompt-instructions"><span>↑↓ to navigate</span><span>↵ to use</span><span>esc to dismiss</span></div>
   </div>
 </div>
 
@@ -164,12 +243,9 @@
     body.classList.remove('theme-dark');
     body.classList.add('theme-light');
   }
-  if (params.get('chrome') === 'none') {
-    body.classList.add('hide-chrome');
-  }
-  if (params.get('focus') === '1') {
-    body.classList.add('yomi-focus-chrome');
-  }
+  if (params.get('chrome') === 'none') body.classList.add('hide-chrome');
+  if (params.get('modal') === 'settings') document.getElementById('modal-settings').classList.add('open');
+  if (params.get('modal') === 'palette') document.getElementById('modal-palette').classList.add('open');
   const controls = document.getElementById('qa-controls');
   if (params.get('shot') === '1') controls.style.display = 'none';
   controls.addEventListener('click', (e) => {
@@ -178,11 +254,16 @@
     if (btn.dataset.mode) {
       body.classList.remove('theme-dark', 'theme-light');
       body.classList.add(btn.dataset.mode);
-      controls.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('active', b === btn));
+      controls.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('mod-cta', b === btn));
+    } else if (btn.dataset.modal) {
+      document.getElementById('modal-' + btn.dataset.modal).classList.toggle('open');
     } else if (btn.dataset.toggle) {
       body.classList.toggle(btn.dataset.toggle);
-      btn.classList.toggle('active', body.classList.contains(btn.dataset.toggle));
+      btn.classList.toggle('mod-cta', body.classList.contains(btn.dataset.toggle));
     }
+  });
+  document.querySelectorAll('.modal-backdrop').forEach((el) => {
+    el.addEventListener('click', (e) => { if (e.target === el) el.classList.remove('open'); });
   });
 </script>
 </body>
