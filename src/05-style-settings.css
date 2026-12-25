@@ -58,17 +58,36 @@ body.yomi-title-center .markdown-rendered h1:first-child {
   text-align: center;
 }
 
-/* Link underline preference */
+/* Link underline styles */
+body.yomi-links-hairline .markdown-rendered a,
+body.yomi-links-hairline .markdown-rendered a.internal-link,
+body.yomi-links-hairline .markdown-rendered a.external-link,
+body.yomi-links-hairline .cm-s-obsidian span.cm-hmd-internal-link,
+body.yomi-links-hairline .cm-s-obsidian span.cm-link,
+body.yomi-links-hairline .cm-s-obsidian span.cm-url,
+body.yomi-links-hairline .cm-s-obsidian .cm-underline {
+  text-decoration-style: solid;
+}
+
 body.yomi-links-hover .markdown-rendered a,
 body.yomi-links-hover .markdown-rendered a.internal-link,
-body.yomi-links-hover .markdown-rendered a.external-link {
+body.yomi-links-hover .markdown-rendered a.external-link,
+body.yomi-links-hover .cm-s-obsidian span.cm-hmd-internal-link,
+body.yomi-links-hover .cm-s-obsidian span.cm-link,
+body.yomi-links-hover .cm-s-obsidian span.cm-url,
+body.yomi-links-hover .cm-s-obsidian .cm-underline {
   text-decoration-color: transparent;
 }
 
 body.yomi-links-hover .markdown-rendered a:hover,
 body.yomi-links-hover .markdown-rendered a.internal-link:hover,
-body.yomi-links-hover .markdown-rendered a.external-link:hover {
-  text-decoration-color: var(--yomi-ink);
+body.yomi-links-hover .markdown-rendered a.external-link:hover,
+body.yomi-links-hover .cm-s-obsidian span.cm-hmd-internal-link:hover,
+body.yomi-links-hover .cm-s-obsidian span.cm-link:hover,
+body.yomi-links-hover .cm-s-obsidian span.cm-url:hover,
+body.yomi-links-hover .cm-s-obsidian .cm-underline:hover {
+  text-decoration-style: solid;
+  text-decoration-color: var(--yomi-link-underline-hover);
 }
 
 /* Highlight presentation modes */

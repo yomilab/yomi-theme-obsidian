@@ -70,11 +70,18 @@ settings:
     title: Center note title
     type: class-toggle
     default: false
-  - id: yomi-links-hover
-    title: Underline links only on hover
-    description: Off keeps monochrome underlined links like X Articles.
-    type: class-toggle
-    default: false
+  - id: yomi-links
+    title: Link underline style
+    description: Subtle dotted underline at rest by default; lifts cleanly on hover.
+    type: class-select
+    default: yomi-links-dotted
+    options:
+      - label: Whisper dotted (default)
+        value: yomi-links-dotted
+      - label: Soft hairline
+        value: yomi-links-hairline
+      - label: Underline on hover only
+        value: yomi-links-hover
   - id: yomi-section-elements
     title: Reading Elements & Highlights
     type: heading
@@ -139,7 +146,8 @@ settings:
   --yomi-solid-hover: #272C30;
   --yomi-on-solid: #FFFFFF;
   --yomi-selection: #DCE3E8;
-  --yomi-link-underline: #0F14198C;
+  --yomi-link-underline: #0F14193D;
+  --yomi-link-underline-hover: #0F1419A6;
   --yomi-shadow: #00000014;
   --yomi-hl-yellow: #FEF3B0;
   --yomi-hl-blue: #D4EAFC;
@@ -194,10 +202,11 @@ settings:
   --link-external-color: #0F1419;
   --link-external-color-hover: #0F1419;
   --link-unresolved-color: #657786;
-  --link-decoration: underline;
-  --link-decoration-hover: underline;
-  --link-external-decoration: underline;
-  --link-external-decoration-hover: underline;
+  --link-decoration: underline dotted;
+  --link-decoration-hover: underline solid;
+  --link-decoration-thickness: 1px;
+  --link-external-decoration: underline dotted;
+  --link-external-decoration-hover: underline solid;
   --blockquote-border-color: #CFD9DE;
   --blockquote-color: #536471;
   --hr-color: #EFF3F4;
@@ -261,7 +270,8 @@ settings:
   --yomi-solid-hover: #D7DBDC;
   --yomi-on-solid: #0F1419;
   --yomi-selection: #2F363D;
-  --yomi-link-underline: #E7E9EA8C;
+  --yomi-link-underline: #E7E9EA42;
+  --yomi-link-underline-hover: #E7E9EAA6;
   --yomi-shadow: #0000007A;
   --yomi-hl-yellow: #4D3E0E;
   --yomi-hl-blue: #163854;
@@ -316,10 +326,11 @@ settings:
   --link-external-color: #E7E9EA;
   --link-external-color-hover: #E7E9EA;
   --link-unresolved-color: #71767B;
-  --link-decoration: underline;
-  --link-decoration-hover: underline;
-  --link-external-decoration: underline;
-  --link-external-decoration-hover: underline;
+  --link-decoration: underline dotted;
+  --link-decoration-hover: underline solid;
+  --link-decoration-thickness: 1px;
+  --link-external-decoration: underline dotted;
+  --link-external-decoration-hover: underline solid;
   --blockquote-border-color: #3E4144;
   --blockquote-color: #888E94;
   --hr-color: #2F3336;
@@ -869,38 +880,45 @@ select.dropdown:focus {
    03. Reading Elements: Links, Media, Properties, Quotes, Callouts, Code
    ========================================================================== */
 
-/* Prose links: pure monochrome body ink with crisp underline (X Articles) */
+/* Prose links: pure monochrome body ink with a whisper-dim dotted underline (Reading View + Live Preview) */
 .markdown-rendered a,
 .markdown-rendered a.internal-link,
 .markdown-rendered a.external-link,
 .cm-s-obsidian span.cm-hmd-internal-link,
 .cm-s-obsidian span.cm-link,
-.cm-s-obsidian span.cm-url {
+.cm-s-obsidian span.cm-url,
+.cm-s-obsidian .cm-underline {
   color: var(--yomi-ink);
-  text-decoration: underline;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.28em;
+  text-decoration-skip-ink: auto;
   text-decoration-color: var(--yomi-link-underline);
   background-image: none;
   padding-inline-end: 0;
-  transition: text-decoration-color 140ms ease, opacity 140ms ease;
+  transition: text-decoration-color 150ms ease, opacity 150ms ease;
 }
 
 .markdown-rendered a:hover,
 .markdown-rendered a.internal-link:hover,
 .markdown-rendered a.external-link:hover,
 .cm-s-obsidian span.cm-hmd-internal-link:hover,
-.cm-s-obsidian span.cm-link:hover {
+.cm-s-obsidian span.cm-link:hover,
+.cm-s-obsidian span.cm-url:hover,
+.cm-s-obsidian .cm-underline:hover {
   color: var(--yomi-ink);
-  text-decoration-color: var(--yomi-ink);
-  text-decoration-thickness: 1.5px;
+  text-decoration-style: solid;
+  text-decoration-color: var(--yomi-link-underline-hover);
+  text-decoration-thickness: 1px;
 }
 
 .markdown-rendered a.internal-link.is-unresolved,
-.cm-s-obsidian .is-unresolved .cm-hmd-internal-link {
+.cm-s-obsidian .is-unresolved .cm-hmd-internal-link,
+.cm-s-obsidian .is-unresolved .cm-underline {
   color: var(--yomi-ink-muted);
   text-decoration-style: dashed;
-  text-decoration-color: var(--yomi-rule-strong);
+  text-decoration-color: var(--yomi-rule);
   opacity: 1;
 }
 
@@ -1267,17 +1285,36 @@ body.yomi-title-center .markdown-rendered h1:first-child {
   text-align: center;
 }
 
-/* Link underline preference */
+/* Link underline styles */
+body.yomi-links-hairline .markdown-rendered a,
+body.yomi-links-hairline .markdown-rendered a.internal-link,
+body.yomi-links-hairline .markdown-rendered a.external-link,
+body.yomi-links-hairline .cm-s-obsidian span.cm-hmd-internal-link,
+body.yomi-links-hairline .cm-s-obsidian span.cm-link,
+body.yomi-links-hairline .cm-s-obsidian span.cm-url,
+body.yomi-links-hairline .cm-s-obsidian .cm-underline {
+  text-decoration-style: solid;
+}
+
 body.yomi-links-hover .markdown-rendered a,
 body.yomi-links-hover .markdown-rendered a.internal-link,
-body.yomi-links-hover .markdown-rendered a.external-link {
+body.yomi-links-hover .markdown-rendered a.external-link,
+body.yomi-links-hover .cm-s-obsidian span.cm-hmd-internal-link,
+body.yomi-links-hover .cm-s-obsidian span.cm-link,
+body.yomi-links-hover .cm-s-obsidian span.cm-url,
+body.yomi-links-hover .cm-s-obsidian .cm-underline {
   text-decoration-color: transparent;
 }
 
 body.yomi-links-hover .markdown-rendered a:hover,
 body.yomi-links-hover .markdown-rendered a.internal-link:hover,
-body.yomi-links-hover .markdown-rendered a.external-link:hover {
-  text-decoration-color: var(--yomi-ink);
+body.yomi-links-hover .markdown-rendered a.external-link:hover,
+body.yomi-links-hover .cm-s-obsidian span.cm-hmd-internal-link:hover,
+body.yomi-links-hover .cm-s-obsidian span.cm-link:hover,
+body.yomi-links-hover .cm-s-obsidian span.cm-url:hover,
+body.yomi-links-hover .cm-s-obsidian .cm-underline:hover {
+  text-decoration-style: solid;
+  text-decoration-color: var(--yomi-link-underline-hover);
 }
 
 /* Highlight presentation modes */

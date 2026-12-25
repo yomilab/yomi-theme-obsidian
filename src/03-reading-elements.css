@@ -2,38 +2,45 @@
    03. Reading Elements: Links, Media, Properties, Quotes, Callouts, Code
    ========================================================================== */
 
-/* Prose links: pure monochrome body ink with crisp underline (X Articles) */
+/* Prose links: pure monochrome body ink with a whisper-dim dotted underline (Reading View + Live Preview) */
 .markdown-rendered a,
 .markdown-rendered a.internal-link,
 .markdown-rendered a.external-link,
 .cm-s-obsidian span.cm-hmd-internal-link,
 .cm-s-obsidian span.cm-link,
-.cm-s-obsidian span.cm-url {
+.cm-s-obsidian span.cm-url,
+.cm-s-obsidian .cm-underline {
   color: var(--yomi-ink);
-  text-decoration: underline;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.28em;
+  text-decoration-skip-ink: auto;
   text-decoration-color: var(--yomi-link-underline);
   background-image: none;
   padding-inline-end: 0;
-  transition: text-decoration-color 140ms ease, opacity 140ms ease;
+  transition: text-decoration-color 150ms ease, opacity 150ms ease;
 }
 
 .markdown-rendered a:hover,
 .markdown-rendered a.internal-link:hover,
 .markdown-rendered a.external-link:hover,
 .cm-s-obsidian span.cm-hmd-internal-link:hover,
-.cm-s-obsidian span.cm-link:hover {
+.cm-s-obsidian span.cm-link:hover,
+.cm-s-obsidian span.cm-url:hover,
+.cm-s-obsidian .cm-underline:hover {
   color: var(--yomi-ink);
-  text-decoration-color: var(--yomi-ink);
-  text-decoration-thickness: 1.5px;
+  text-decoration-style: solid;
+  text-decoration-color: var(--yomi-link-underline-hover);
+  text-decoration-thickness: 1px;
 }
 
 .markdown-rendered a.internal-link.is-unresolved,
-.cm-s-obsidian .is-unresolved .cm-hmd-internal-link {
+.cm-s-obsidian .is-unresolved .cm-hmd-internal-link,
+.cm-s-obsidian .is-unresolved .cm-underline {
   color: var(--yomi-ink-muted);
   text-decoration-style: dashed;
-  text-decoration-color: var(--yomi-rule-strong);
+  text-decoration-color: var(--yomi-rule);
   opacity: 1;
 }
 

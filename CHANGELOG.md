@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ### Changed
 
+- Softened prose link underlines in both Reading View and Live Preview (`.cm-underline`): reduced rest opacity from `55%` to `24%` (Light) / `26%` (Dark), switched the default style to a whisper-quiet `1px dotted` underline (`0.28em` offset, `text-decoration-skip-ink: auto`) that transitions cleanly to a `65%` solid underline on hover, and expanded Style Settings **Link underline style** to `Whisper dotted` (default), `Soft hairline`, and `Underline on hover only`.
 - Calibrated **Yomi Reading** v0.1.0 content typography, layout width, and background directly against X Articles screenshots:
   - Enforced the `600px` centered column across Reading View and Live Preview unconditionally (even when Obsidian's `readableLineLength` setting is disabled), relaxing only when `Full width` is picked in Style Settings.
   - Overrode `body.is-translucent` and workspace view containers to preserve exact opaque `#000000` (Dark) and `#FFFFFF` (Light) backgrounds even when macOS translucency is enabled.

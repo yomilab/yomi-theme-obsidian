@@ -118,11 +118,18 @@ settings:
     title: Center note title
     type: class-toggle
     default: false
-  - id: yomi-links-hover
-    title: Underline links only on hover
-    description: Off keeps monochrome underlined links like X Articles.
-    type: class-toggle
-    default: false
+  - id: yomi-links
+    title: Link underline style
+    description: Subtle dotted underline at rest by default; lifts cleanly on hover.
+    type: class-select
+    default: yomi-links-dotted
+    options:
+      - label: Whisper dotted (default)
+        value: yomi-links-dotted
+      - label: Soft hairline
+        value: yomi-links-hairline
+      - label: Underline on hover only
+        value: yomi-links-hover
   - id: yomi-section-elements
     title: Reading Elements & Highlights
     type: heading
@@ -158,7 +165,8 @@ settings:
 
 function modeVars(m) {
   const [h, s, l] = m.accentHsl;
-  const linkUnderline = alphaHex(m.ink, 0.55);
+  const linkUnderline = alphaHex(m.ink, m.linkUnderlineAlpha);
+  const linkUnderlineHover = alphaHex(m.ink, m.linkUnderlineHoverAlpha);
   const hoverBg = alphaHex(m.ink, m.hoverAlpha);
   const shadow = alphaHex('#000000', m.shadowAlpha);
   const scrollThumb = alphaHex(m.ink, m.scrollAlpha);
@@ -179,6 +187,7 @@ function modeVars(m) {
     `--yomi-on-solid: ${m.onSolid};`,
     `--yomi-selection: ${m.selection};`,
     `--yomi-link-underline: ${linkUnderline};`,
+    `--yomi-link-underline-hover: ${linkUnderlineHover};`,
     `--yomi-shadow: ${shadow};`,
 
     /* Five book-highlight colors + monochrome highlight */
@@ -246,10 +255,11 @@ function modeVars(m) {
     `--link-external-color: ${m.ink};`,
     `--link-external-color-hover: ${m.ink};`,
     `--link-unresolved-color: ${m.inkMuted};`,
-    `--link-decoration: underline;`,
-    `--link-decoration-hover: underline;`,
-    `--link-external-decoration: underline;`,
-    `--link-external-decoration-hover: underline;`,
+    `--link-decoration: underline dotted;`,
+    `--link-decoration-hover: underline solid;`,
+    `--link-decoration-thickness: 1px;`,
+    `--link-external-decoration: underline dotted;`,
+    `--link-external-decoration-hover: underline solid;`,
 
     `--blockquote-border-color: ${m.ruleStrong};`,
     `--blockquote-color: ${m.inkSoft};`,

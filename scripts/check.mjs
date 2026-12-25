@@ -215,6 +215,19 @@ if (!failures.some((f) => f.startsWith('X Articles parity:'))) {
   pass('X Articles parity invariants (600px width regardless of readableLineLength, opaque translucency override, 16px/27px typography override)');
 }
 
+// 9. Quiet link underline invariants (dim rest opacity, dotted style, Live Preview coverage)
+for (const [mode, m] of Object.entries(palette.modes)) {
+  if (typeof m.linkUnderlineAlpha !== 'number' || m.linkUnderlineAlpha > 0.32) {
+    fail(`Link underline (${mode}): linkUnderlineAlpha must be <= 0.32 for quiet rest emphasis, got ${m.linkUnderlineAlpha}`);
+  }
+}
+if (!actualCss.includes('text-decoration-style: dotted;') || !actualCss.includes('.cm-s-obsidian .cm-underline')) {
+  fail('Link underline: expected dotted underline style covering both Reading View and Live Preview (.cm-underline)');
+}
+if (!failures.some((f) => f.startsWith('Link underline'))) {
+  pass('quiet link underline invariants (dim <= 0.32 alpha, dotted default style, Live Preview .cm-underline covered)');
+}
+
 if (failures.length) {
   console.error('\nChecks failed:\n  - ' + failures.join('\n  - '));
   process.exit(1);
