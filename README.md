@@ -1,11 +1,11 @@
 # Yomi Reading
 
-**A pure white-and-black reading theme for Obsidian** — inspired by X / Twitter Articles, built as a standalone sub-project of [Yomi Theme](https://theme.yomilab.app).
+**A Minimal pure white-and-black reading theme for Obsidian** — built as a standalone sub-project of [Yomi Theme](https://theme.yomilab.app).
 
 Designed for long-form reading, essays, clipped articles, and book highlights without visual clutter:
 
-- **Pure white and black monochrome:** Seamless `#FFFFFF` light canvas and `#000000` (Lights Out) dark canvas (overriding macOS translucency) with no competing default chromatic accent; cursor text selection follows Obsidian's native accent color (with a neutral monochrome option).
-- **X Articles & bilingual CJK reading layout:** Centered `600px` editorial column (enforced in both Reading View and Live Preview even if Obsidian's Readable Line Length setting is off), native macOS font smoothing (`auto`) for full stroke presence on `#000000`, dedicated `unicode-range` Simplified Chinese font mapping (`PingFang SC` + native `Hiragino Sans GB W6` bold in Sans mode; `Songti SC` in Book Serif mode), `17px` / `1.75` (`~30px`, ~35 Hanzi or ~70 Latin chars per line) bilingual prose rhythm, Reading View `text-autospace` + strict kinsoku line breaking, whisper-dim dotted link underlines, crisp `1px` hairlines, and borderless `16px` rounded article imagery.
+- **Minimal white and black monochrome:** Seamless `#FFFFFF` light canvas and pure `#000000` dark canvas (overriding macOS translucency) with no competing default chromatic accent; cursor text selection follows Obsidian's native accent color (with a neutral monochrome option).
+- **Minimal bilingual reading layout:** Centered `600px` editorial column (enforced in both Reading View and Live Preview even if Obsidian's Readable Line Length setting is off), native macOS font smoothing (`auto`) for full stroke presence on `#000000`, dedicated `unicode-range` Simplified Chinese font mapping (`PingFang SC` + native `Hiragino Sans GB W6` bold in Sans mode; `Songti SC` in Book Serif mode), `17px` / `1.75` (`~30px`, ~35 Hanzi or ~70 Latin chars per line) bilingual prose rhythm, Reading View `text-autospace` + strict kinsoku line breaking, whisper-dim dotted link underlines, crisp `1px` hairlines, and borderless `16px` rounded article imagery.
 - **Five book-highlight colors:** Yellow, blue, pink, orange, and green aligned with Kindle, Apple Books, and [Yomi Highlights](https://highlights.yomilab.app) — with Soft Wash, Colored Underline, and Monochrome Gray options.
 - **Focused Style Settings:** 11 reading-focused controls across 3 clean sections (*Reading Layout*, *Typography*, *Reading Elements & Highlights*).
 

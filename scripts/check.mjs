@@ -191,28 +191,28 @@ if (!settingsMatch) {
   }
 }
 
-// 8. X Articles parity invariants (prevent live Obsidian override regressions)
+// 8. Minimal reading baseline invariants (prevent live Obsidian override regressions)
 if (palette.typography.measure !== '600px') {
-  fail(`X Articles parity: typography.measure expected "600px", got "${palette.typography.measure}"`);
+  fail(`Minimal baseline: typography.measure expected "600px", got "${palette.typography.measure}"`);
 }
 if (palette.typography.bodySize !== '17px') {
-  fail(`X Articles parity: typography.bodySize expected "17px", got "${palette.typography.bodySize}"`);
+  fail(`Minimal baseline: typography.bodySize expected "17px", got "${palette.typography.bodySize}"`);
 }
 if (palette.typography.lineHeight !== 1.75) {
-  fail(`X Articles parity: typography.lineHeight expected 1.75 (~30px @ 17px), got ${palette.typography.lineHeight}`);
+  fail(`Minimal baseline: typography.lineHeight expected 1.75 (~30px @ 17px), got ${palette.typography.lineHeight}`);
 }
 if (!actualCss.includes('body:not(.yomi-width-full) .markdown-preview-view .markdown-preview-sizer') ||
     !actualCss.includes('body:not(.yomi-width-full) .markdown-source-view.mod-cm6 .cm-sizer')) {
-  fail('X Articles parity: reading column width must apply unconditionally to Reading View and Live Preview even when readableLineLength is off');
+  fail('Minimal baseline: reading column width must apply unconditionally to Reading View and Live Preview even when readableLineLength is off');
 }
 if (!actualCss.includes('body.theme-dark.is-translucent') || !actualCss.includes('body.theme-light.is-translucent')) {
-  fail('X Articles parity: must explicitly override body.is-translucent so background stays pure #000000 / #FFFFFF');
+  fail('Minimal baseline: must explicitly override body.is-translucent so background stays pure #000000 / #FFFFFF');
 }
 if (!actualCss.includes('body:not(.yomi-font-obsidian)')) {
-  fail('X Articles parity: must enforce X Articles sans font stack unless user picks Obsidian default');
+  fail('Minimal baseline: must enforce Minimal sans font stack unless user picks Obsidian default');
 }
-if (!failures.some((f) => f.startsWith('X Articles parity:'))) {
-  pass('X Articles parity invariants (600px width regardless of readableLineLength, opaque translucency override, 17px/1.75 bilingual typography override)');
+if (!failures.some((f) => f.startsWith('Minimal baseline:'))) {
+  pass('Minimal reading baseline invariants (600px width regardless of readableLineLength, opaque translucency override, 17px/1.75 bilingual typography override)');
 }
 
 // 9. Quiet link underline invariants (dim rest opacity, dotted style, Live Preview coverage)
@@ -314,6 +314,19 @@ if (!actualCss.includes('text-autospace: normal;') || !actualCss.includes('text-
 }
 if (!failures.some((f) => f.startsWith('Typography craft:'))) {
   pass('typography & CJK craft invariants (Yomi CJK Sans/Serif unicode-range, native smoothing, Reading View autospace + CM6 guard, line-break: strict, 11–14px UI scale)');
+}
+
+// 14. Third-party brand-free naming check (keep Yomi Reading free of X / Twitter / Chirp brand labels)
+const brandPattern = /\b(?:x\s+articles?|twitter|chirp|lights\s+out)\b/i;
+for (const rel of ['theme.css', 'tokens/palette.json', 'README.md', 'package.json', 'preview/index.html']) {
+  const content = readFileSync(join(root, rel), 'utf8');
+  const m = content.match(brandPattern);
+  if (m) {
+    fail(`Brand hygiene (${rel}): unexpected third-party brand reference "${m[0]}" — use "Minimal" or Yomi Reading naming instead`);
+  }
+}
+if (!failures.some((f) => f.startsWith('Brand hygiene'))) {
+  pass('brand hygiene (0 third-party X / Twitter / Chirp references in theme, tokens, README, or preview)');
 }
 
 if (failures.length) {

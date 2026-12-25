@@ -60,14 +60,14 @@ settings:
     level: 2
   - id: yomi-width
     title: Column width
-    description: Centered reading column width (default matches X Articles at 600px).
+    description: Centered reading column width (Minimal default is 600px).
     type: class-select
-    default: yomi-width-article
+    default: yomi-width-minimal
     options:
       - label: Compact (560px)
         value: yomi-width-compact
-      - label: X Article (600px)
-        value: yomi-width-article
+      - label: Minimal (600px)
+        value: yomi-width-minimal
       - label: Wide (700px)
         value: yomi-width-wide
       - label: Full width
@@ -75,12 +75,12 @@ settings:
   - id: yomi-leading
     title: Line height
     type: class-select
-    default: yomi-leading-article
+    default: yomi-leading-minimal
     options:
       - label: Compact (1.55)
         value: yomi-leading-compact
-      - label: X Article (1.75 / 30px)
-        value: yomi-leading-article
+      - label: Minimal (1.75 / 30px)
+        value: yomi-leading-minimal
       - label: Airy (1.9)
         value: yomi-leading-airy
   - id: yomi-focus-chrome
@@ -108,7 +108,7 @@ settings:
     type: class-select
     default: yomi-font-sans
     options:
-      - label: Editorial Sans (X Articles)
+      - label: Minimal Sans
         value: yomi-font-sans
       - label: Book Serif
         value: yomi-font-serif

@@ -1,9 +1,9 @@
 /* ==========================================================================
-   01. Typography & Centered Reading Measure (X Articles + Refined CJK)
+   01. Typography & Centered Reading Measure (Minimal + Refined CJK)
    ========================================================================== */
 
 /* Dedicated Simplified Chinese font mapping scoped via unicode-range so Latin keeps
-   native SF Pro / Chirp while Hanzi & CJK punctuation always use crisp Simplified
+   native SF Pro while Hanzi & CJK punctuation always use crisp Simplified
    Chinese faces (never leaking Japanese Hiragino fallbacks under lang="en" or
    smearing faux-bold strokes on PingFang SC at weight 700/800). */
 @font-face {
@@ -150,12 +150,12 @@ body {
   --bold-color: var(--yomi-ink);
   --italic-color: var(--yomi-ink);
 
-  /* Preserve native macOS font smoothing (matches X Articles; avoids thinning Chinese strokes on #000) */
+  /* Preserve native macOS font smoothing (avoids thinning Chinese strokes on #000) */
   -webkit-font-smoothing: auto;
   font-kerning: normal;
 }
 
-/* Enforce X Articles font stack out of the box even when appearance.json sets custom fonts.
+/* Enforce the Minimal font stack out of the box even when appearance.json sets custom fonts.
    Users can opt back into their Obsidian Appearance fonts via Style Settings (yomi-font-obsidian). */
 body:not(.yomi-font-obsidian) {
   --font-interface: var(--yomi-font-sans);
@@ -398,7 +398,7 @@ body:not(.yomi-font-obsidian) .markdown-source-view.mod-cm6 .HyperMD-header-4 {
   opacity: 1;
 }
 
-/* Enforce centered X Articles 600px column in BOTH Reading View and Live Preview / Source View,
+/* Enforce centered Minimal 600px column in BOTH Reading View and Live Preview / Source View,
    regardless of Obsidian's Readable Line Length toggle (relaxed only via Style Settings Full width). */
 body:not(.yomi-width-full) .markdown-preview-view .markdown-preview-sizer,
 body:not(.yomi-width-full) .markdown-source-view.mod-cm6 .cm-sizer {

@@ -20,6 +20,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ### Changed
 
+- Removed third-party X / Twitter / Chirp / Lights Out brand names across Style Settings labels, tokens, CSS comments, README, package metadata, and preview UI, renaming the default reading presets to **Minimal** (`Minimal (600px)`, `Minimal (1.75 / 30px)`, `Minimal Sans`; keeping backward-compatible `.yomi-width-article` / `.yomi-leading-article` aliases) and adding Check #14 brand-hygiene lint in `scripts/check.mjs`.
 - Optimized and polished Chinese & bilingual CJK typography to match and refine X Articles' reading clarity (`tokens/palette.json`, `src/01-typography.css`, `src/05-style-settings.css`, `scripts/build.mjs`, `scripts/check.mjs`):
   - **Native macOS font smoothing:** Replaced `-webkit-font-smoothing: antialiased` / `grayscale` with `-webkit-font-smoothing: auto` so `PingFang SC` Chinese strokes no longer thin out or lose bold contrast on `#000000` dark canvas (matching X Articles).
   - **Dedicated Simplified Chinese `unicode-range` font mapping (`Yomi CJK Sans` & `Yomi CJK Serif`):** Mapped CJK Ideographs and punctuation explicitly to `PingFang SC` (`Regular` / `Medium` / `Semibold`) + true native `Hiragino Sans GB W6` bold (`700–900`) in Sans mode and `Songti SC` (`Regular` / `Bold`) in Book Serif mode—eliminating Japanese glyph leakage (`门`/`直`/`骨`) under Obsidian's `lang="en"` and eliminating blurry faux-bold synthesis while keeping English on native `SF Pro` / `Chirp`.

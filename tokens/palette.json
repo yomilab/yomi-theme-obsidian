@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "homepage": "https://theme.yomilab.app",
   "typography": {
-    "sans": "'Chirp', 'Yomi CJK Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', 'Inter', 'Segoe UI', Roboto, Arial, sans-serif",
+    "sans": "'Yomi CJK Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', 'Inter', 'Segoe UI', Roboto, Arial, sans-serif",
     "serif": "'Yomi CJK Serif', 'Literata', 'Source Serif 4', 'Newsreader', 'Charter', Georgia, 'Songti SC', 'Noto Serif CJK SC', 'STSong', 'Hiragino Mincho ProN', 'Noto Serif CJK JP', serif",
     "mono": "'SF Mono', 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace",
     "bodySize": "17px",

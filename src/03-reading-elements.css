@@ -44,7 +44,7 @@
   opacity: 1;
 }
 
-/* Borderless rounded article imagery (matches X Articles hero media: 32px vertical margin) */
+/* Borderless rounded article imagery (32px vertical margin) */
 .markdown-rendered img,
 .markdown-source-view.mod-cm6 img {
   display: block;

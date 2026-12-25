@@ -12,14 +12,14 @@ settings:
     level: 2
   - id: yomi-width
     title: Column width
-    description: Centered reading column width (default matches X Articles at 600px).
+    description: Centered reading column width (Minimal default is 600px).
     type: class-select
-    default: yomi-width-article
+    default: yomi-width-minimal
     options:
       - label: Compact (560px)
         value: yomi-width-compact
-      - label: X Article (600px)
-        value: yomi-width-article
+      - label: Minimal (600px)
+        value: yomi-width-minimal
       - label: Wide (700px)
         value: yomi-width-wide
       - label: Full width
@@ -27,12 +27,12 @@ settings:
   - id: yomi-leading
     title: Line height
     type: class-select
-    default: yomi-leading-article
+    default: yomi-leading-minimal
     options:
       - label: Compact (1.55)
         value: yomi-leading-compact
-      - label: X Article (1.75 / 30px)
-        value: yomi-leading-article
+      - label: Minimal (1.75 / 30px)
+        value: yomi-leading-minimal
       - label: Airy (1.9)
         value: yomi-leading-airy
   - id: yomi-focus-chrome
@@ -60,7 +60,7 @@ settings:
     type: class-select
     default: yomi-font-sans
     options:
-      - label: Editorial Sans (X Articles)
+      - label: Minimal Sans
         value: yomi-font-sans
       - label: Book Serif
         value: yomi-font-serif
@@ -126,7 +126,7 @@ settings:
 */
 
 :root {
-  --yomi-font-sans: 'Chirp', 'Yomi CJK Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
+  --yomi-font-sans: 'Yomi CJK Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
   --yomi-font-serif: 'Yomi CJK Serif', 'Literata', 'Source Serif 4', 'Newsreader', 'Charter', Georgia, 'Songti SC', 'Noto Serif CJK SC', 'STSong', 'Hiragino Mincho ProN', 'Noto Serif CJK JP', serif;
   --yomi-font-mono: 'SF Mono', 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
   --yomi-body-size: 17px;
@@ -391,11 +391,11 @@ settings:
 }
 
 /* ==========================================================================
-   01. Typography & Centered Reading Measure (X Articles + Refined CJK)
+   01. Typography & Centered Reading Measure (Minimal + Refined CJK)
    ========================================================================== */
 
 /* Dedicated Simplified Chinese font mapping scoped via unicode-range so Latin keeps
-   native SF Pro / Chirp while Hanzi & CJK punctuation always use crisp Simplified
+   native SF Pro while Hanzi & CJK punctuation always use crisp Simplified
    Chinese faces (never leaking Japanese Hiragino fallbacks under lang="en" or
    smearing faux-bold strokes on PingFang SC at weight 700/800). */
 @font-face {
@@ -542,12 +542,12 @@ body {
   --bold-color: var(--yomi-ink);
   --italic-color: var(--yomi-ink);
 
-  /* Preserve native macOS font smoothing (matches X Articles; avoids thinning Chinese strokes on #000) */
+  /* Preserve native macOS font smoothing (avoids thinning Chinese strokes on #000) */
   -webkit-font-smoothing: auto;
   font-kerning: normal;
 }
 
-/* Enforce X Articles font stack out of the box even when appearance.json sets custom fonts.
+/* Enforce the Minimal font stack out of the box even when appearance.json sets custom fonts.
    Users can opt back into their Obsidian Appearance fonts via Style Settings (yomi-font-obsidian). */
 body:not(.yomi-font-obsidian) {
   --font-interface: var(--yomi-font-sans);
@@ -790,7 +790,7 @@ body:not(.yomi-font-obsidian) .markdown-source-view.mod-cm6 .HyperMD-header-4 {
   opacity: 1;
 }
 
-/* Enforce centered X Articles 600px column in BOTH Reading View and Live Preview / Source View,
+/* Enforce centered Minimal 600px column in BOTH Reading View and Live Preview / Source View,
    regardless of Obsidian's Readable Line Length toggle (relaxed only via Style Settings Full width). */
 body:not(.yomi-width-full) .markdown-preview-view .markdown-preview-sizer,
 body:not(.yomi-width-full) .markdown-source-view.mod-cm6 .cm-sizer {
@@ -1337,7 +1337,7 @@ input[type='number']:not(.metadata-input-number):focus {
   opacity: 1;
 }
 
-/* Borderless rounded article imagery (matches X Articles hero media: 32px vertical margin) */
+/* Borderless rounded article imagery (32px vertical margin) */
 .markdown-rendered img,
 .markdown-source-view.mod-cm6 img {
   display: block;
@@ -1770,12 +1770,14 @@ mark.yomi-hl-green {
 
 /* Column width presets (wider columns pair automatically with slightly roomier leading for eye-return comfort) */
 body.yomi-width-compact { --file-line-width: 560px; }
+body.yomi-width-minimal,
 body.yomi-width-article { --file-line-width: 600px; }
 body.yomi-width-wide { --file-line-width: 700px; --line-height-normal: 1.8; --p-spacing: 1.6em; }
 body.yomi-width-full { --file-line-width: 100%; --line-height-normal: 1.85; --p-spacing: 1.65em; }
 
 /* Explicit line height presets (placed after width presets so explicit user choice always wins) */
 body.yomi-leading-compact { --line-height-normal: 1.55; --p-spacing: 1.35em; }
+body.yomi-leading-minimal,
 body.yomi-leading-article { --line-height-normal: 1.75; --p-spacing: 1.55em; }
 body.yomi-leading-airy { --line-height-normal: 1.9; --p-spacing: 1.75em; }
 

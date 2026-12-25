@@ -1,7 +1,7 @@
 {
   "name": "@yomilab/yomi-theme-obsidian",
   "version": "0.1.0",
-  "description": "Yomi Reading — a pure white-and-black monochrome Obsidian theme inspired by X Articles for calm, long-form reading.",
+  "description": "Yomi Reading — a Minimal pure white-and-black monochrome Obsidian theme for calm, long-form bilingual reading.",
   "license": "MIT",
   "private": true,
   "type": "module",
