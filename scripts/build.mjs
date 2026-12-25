@@ -351,9 +351,14 @@ export function compileTheme() {
   --yomi-font-serif: ${t.serif};
   --yomi-font-mono: ${t.mono};
   --yomi-body-size: ${t.bodySize};
+  --yomi-serif-body-size: ${t.serifBodySize};
   --yomi-line-height: ${t.lineHeight};
   --yomi-p-spacing: ${t.paragraphSpacing};
   --yomi-measure: ${t.measure};
+  --yomi-ui-xs: ${t.uiXs};
+  --yomi-ui-sm: ${t.uiSm};
+  --yomi-ui-md: ${t.uiMd};
+  --yomi-ui-lg: ${t.uiLg};
   --yomi-radius-sm: ${g.radiusSm};
   --yomi-radius-md: ${g.radiusMd};
   --yomi-radius-lg: ${g.radiusLg};

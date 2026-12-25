@@ -15,10 +15,10 @@ body {
   --tab-radius-active: var(--yomi-radius-sm);
   --tab-curve: 0px;
   --tab-divider-color: transparent;
-  --tab-font-size: 12.5px;
+  --tab-font-size: var(--yomi-ui-sm);
   --tab-font-weight: 500;
 
-  --nav-item-size: 13px;
+  --nav-item-size: var(--yomi-ui-md);
   --nav-item-weight: 450;
   --nav-item-weight-active: 600;
   --nav-indentation-guide-width: 1px;
@@ -26,9 +26,9 @@ body {
 
   --ribbon-width: 42px;
   --header-height: 38px;
-  --status-bar-border-width: 1px 0 0 0;
+  --status-bar-border-width: 0;
   --status-bar-radius: 0;
-  --status-bar-font-size: 11.5px;
+  --status-bar-font-size: var(--yomi-ui-xs);
 }
 
 /* Guarantee exact pure #FFFFFF (Light) and #000000 (Dark) background even when
@@ -137,6 +137,7 @@ body.is-translucent .status-bar {
   padding: 4px 10px;
   font-size: var(--tab-font-size);
   font-weight: var(--tab-font-weight);
+  line-height: 1.45;
   box-shadow: none;
   transition: color 140ms ease, background-color 140ms ease;
 }
@@ -231,7 +232,7 @@ body.is-translucent .status-bar {
   border-radius: var(--yomi-radius-sm);
   padding: 6px 10px;
   font-size: var(--nav-item-size);
-  line-height: 1.4;
+  line-height: 1.45;
   color: var(--yomi-ink-soft);
   transition: color 140ms ease, background-color 140ms ease;
 }
@@ -282,10 +283,11 @@ body.is-translucent .status-bar {
   background-color: var(--yomi-well);
 }
 
-/* Unified monochrome buttons, toggles, and form fields */
+/* Unified monochrome buttons, toggles, and form fields (descender-safe line-height) */
 button {
   border-radius: var(--yomi-radius-sm);
   font-weight: 500;
+  line-height: 1.45;
   box-shadow: none;
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
@@ -393,15 +395,16 @@ select.dropdown:focus {
   outline: none;
 }
 
-/* Quiet status bar with crisp tabular counters */
+/* Quiet borderless status bar with crisp tabular counters */
 .status-bar {
   color: var(--yomi-ink-muted);
-  border-top: 1px solid var(--yomi-rule);
+  border-top: none;
   padding: 4px 14px;
   font-size: var(--status-bar-font-size);
+  line-height: 1.45;
   font-variant-numeric: tabular-nums;
   gap: 14px;
-  opacity: 0.78;
+  opacity: 0.72;
   transition: opacity 160ms ease;
 }
 

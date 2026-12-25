@@ -144,14 +144,15 @@ input[type='checkbox'].task-list-item-checkbox:checked {
   margin: 2.25em 0;
 }
 
-/* Blockquotes: quiet editorial left bar, no boxed card chrome */
+/* Blockquotes: quiet editorial voice via left bar, symmetric inset, and 0.95em scale */
 .markdown-rendered blockquote {
   background-color: transparent;
   border: none;
   border-inline-start: 2.5px solid var(--yomi-rule-strong);
   border-radius: 0;
   margin: 1.65em 0;
-  padding: 0.15em 0 0.15em 1.2em;
+  padding: 0.15em 1em 0.15em 1.25em;
+  font-size: 0.95em;
   color: var(--yomi-ink-soft);
   font-style: normal;
 }
@@ -253,15 +254,15 @@ input[type='checkbox'].task-list-item-checkbox:checked {
   border-bottom: none;
 }
 
-/* Code blocks and inline code: quiet monochrome well */
+/* Code blocks and inline code: quiet monochrome well, borderless inline code for smooth typographic color */
 .markdown-rendered code {
   font-family: var(--font-monospace-theme);
   font-size: 0.86em;
   background-color: var(--yomi-well);
   color: var(--yomi-ink);
-  border: 1px solid var(--yomi-rule);
+  border: none;
   border-radius: var(--yomi-radius-sm);
-  padding: 0.12em 0.4em;
+  padding: 0.12em 0.42em;
 }
 
 .markdown-rendered pre {

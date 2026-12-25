@@ -130,9 +130,14 @@ settings:
   --yomi-font-serif: 'Literata', 'Source Serif 4', 'Newsreader', 'Charter', Georgia, 'Hiragino Mincho ProN', 'Noto Serif CJK SC', 'Noto Serif CJK JP', serif;
   --yomi-font-mono: 'SF Mono', 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
   --yomi-body-size: 16px;
+  --yomi-serif-body-size: 17.5px;
   --yomi-line-height: 1.6875;
   --yomi-p-spacing: 1.6875em;
   --yomi-measure: 600px;
+  --yomi-ui-xs: 11px;
+  --yomi-ui-sm: 12px;
+  --yomi-ui-md: 13px;
+  --yomi-ui-lg: 14px;
   --yomi-radius-sm: 6px;
   --yomi-radius-md: 12px;
   --yomi-radius-lg: 14px;
@@ -408,13 +413,13 @@ body {
   --indentation-guide-color: var(--yomi-rule);
   --indentation-guide-color-active: var(--yomi-rule-strong);
 
-  /* Strictly monochrome heading hierarchy matching X Articles */
+  /* Strictly monochrome heading hierarchy matching X Articles with tight display leading */
   --inline-title-font: var(--font-text);
   --inline-title-size: 2.125rem;
   --inline-title-weight: 800;
-  --inline-title-line-height: 1.24;
+  --inline-title-line-height: 1.16;
   --inline-title-color: var(--yomi-ink);
-  --inline-title-margin-bottom: 0.55em;
+  --inline-title-margin-bottom: 0.5em;
 
   --h1-font: var(--font-text);
   --h2-font: var(--font-text);
@@ -426,20 +431,20 @@ body {
   --h1-size: 2.125rem;
   --h2-size: 1.45rem;
   --h3-size: 1.1875rem;
-  --h4-size: 1.0625rem;
+  --h4-size: 1rem;
   --h5-size: 0.9375rem;
   --h6-size: 0.875rem;
 
   --h1-weight: 800;
   --h2-weight: 700;
   --h3-weight: 700;
-  --h4-weight: 700;
+  --h4-weight: 600;
   --h5-weight: 600;
   --h6-weight: 600;
 
-  --h1-line-height: 1.24;
-  --h2-line-height: 1.28;
-  --h3-line-height: 1.35;
+  --h1-line-height: 1.16;
+  --h2-line-height: 1.24;
+  --h3-line-height: 1.32;
   --h4-line-height: 1.45;
   --h5-line-height: 1.5;
   --h6-line-height: 1.5;
@@ -472,6 +477,7 @@ body:not(.yomi-font-obsidian) {
 body.yomi-font-serif:not(.yomi-font-obsidian) {
   --font-text: var(--yomi-font-serif);
   --font-text-override: var(--yomi-font-serif);
+  --yomi-body-size: var(--yomi-serif-body-size);
 }
 
 body:not(.yomi-font-obsidian) .markdown-preview-view,
@@ -525,8 +531,18 @@ body:not(.yomi-font-obsidian) .markdown-source-view.mod-cm6 .HyperMD-header-4 {
 
 .inline-title,
 .markdown-rendered h1,
+.markdown-rendered h2,
+.markdown-rendered h3,
+.markdown-rendered h4,
+.markdown-rendered h5,
+.markdown-rendered h6 {
+  text-wrap: balance;
+}
+
+.inline-title,
+.markdown-rendered h1,
 .HyperMD-header-1 {
-  letter-spacing: -0.025em;
+  letter-spacing: -0.028em;
 }
 
 .markdown-rendered h2,
@@ -541,29 +557,37 @@ body:not(.yomi-font-obsidian) .markdown-source-view.mod-cm6 .HyperMD-header-4 {
 
 .markdown-rendered h1 {
   margin-top: 1.9em;
-  margin-bottom: 0.6em;
+  margin-bottom: 0.55em;
 }
 
 .markdown-rendered h2 {
   margin-top: 2.2em;
-  margin-bottom: 0.55em;
+  margin-bottom: 0.5em;
 }
 
 .markdown-rendered h3 {
   margin-top: 1.8em;
-  margin-bottom: 0.45em;
+  margin-bottom: 0.4em;
 }
 
+/* Proximity-driven H4–H6: calm body-scale heading grouped tightly to its following paragraph */
 .markdown-rendered h4,
 .markdown-rendered h5,
 .markdown-rendered h6 {
-  margin-top: 1.45em;
-  margin-bottom: 0.4em;
+  margin-top: 1.65em;
+  margin-bottom: 0.35em;
 }
 
 .markdown-rendered h1:first-child,
 .markdown-rendered h2:first-child {
   margin-top: 0;
+}
+
+.markdown-rendered p,
+.markdown-rendered li,
+.markdown-rendered blockquote,
+.callout-content p {
+  text-wrap: pretty;
 }
 
 .markdown-rendered p {
@@ -650,10 +674,10 @@ body {
   --tab-radius-active: var(--yomi-radius-sm);
   --tab-curve: 0px;
   --tab-divider-color: transparent;
-  --tab-font-size: 12.5px;
+  --tab-font-size: var(--yomi-ui-sm);
   --tab-font-weight: 500;
 
-  --nav-item-size: 13px;
+  --nav-item-size: var(--yomi-ui-md);
   --nav-item-weight: 450;
   --nav-item-weight-active: 600;
   --nav-indentation-guide-width: 1px;
@@ -661,9 +685,9 @@ body {
 
   --ribbon-width: 42px;
   --header-height: 38px;
-  --status-bar-border-width: 1px 0 0 0;
+  --status-bar-border-width: 0;
   --status-bar-radius: 0;
-  --status-bar-font-size: 11.5px;
+  --status-bar-font-size: var(--yomi-ui-xs);
 }
 
 /* Guarantee exact pure #FFFFFF (Light) and #000000 (Dark) background even when
@@ -772,6 +796,7 @@ body.is-translucent .status-bar {
   padding: 4px 10px;
   font-size: var(--tab-font-size);
   font-weight: var(--tab-font-weight);
+  line-height: 1.45;
   box-shadow: none;
   transition: color 140ms ease, background-color 140ms ease;
 }
@@ -866,7 +891,7 @@ body.is-translucent .status-bar {
   border-radius: var(--yomi-radius-sm);
   padding: 6px 10px;
   font-size: var(--nav-item-size);
-  line-height: 1.4;
+  line-height: 1.45;
   color: var(--yomi-ink-soft);
   transition: color 140ms ease, background-color 140ms ease;
 }
@@ -917,10 +942,11 @@ body.is-translucent .status-bar {
   background-color: var(--yomi-well);
 }
 
-/* Unified monochrome buttons, toggles, and form fields */
+/* Unified monochrome buttons, toggles, and form fields (descender-safe line-height) */
 button {
   border-radius: var(--yomi-radius-sm);
   font-weight: 500;
+  line-height: 1.45;
   box-shadow: none;
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
@@ -1028,15 +1054,16 @@ select.dropdown:focus {
   outline: none;
 }
 
-/* Quiet status bar with crisp tabular counters */
+/* Quiet borderless status bar with crisp tabular counters */
 .status-bar {
   color: var(--yomi-ink-muted);
-  border-top: 1px solid var(--yomi-rule);
+  border-top: none;
   padding: 4px 14px;
   font-size: var(--status-bar-font-size);
+  line-height: 1.45;
   font-variant-numeric: tabular-nums;
   gap: 14px;
-  opacity: 0.78;
+  opacity: 0.72;
   transition: opacity 160ms ease;
 }
 
@@ -1219,14 +1246,15 @@ input[type='checkbox'].task-list-item-checkbox:checked {
   margin: 2.25em 0;
 }
 
-/* Blockquotes: quiet editorial left bar, no boxed card chrome */
+/* Blockquotes: quiet editorial voice via left bar, symmetric inset, and 0.95em scale */
 .markdown-rendered blockquote {
   background-color: transparent;
   border: none;
   border-inline-start: 2.5px solid var(--yomi-rule-strong);
   border-radius: 0;
   margin: 1.65em 0;
-  padding: 0.15em 0 0.15em 1.2em;
+  padding: 0.15em 1em 0.15em 1.25em;
+  font-size: 0.95em;
   color: var(--yomi-ink-soft);
   font-style: normal;
 }
@@ -1328,15 +1356,15 @@ input[type='checkbox'].task-list-item-checkbox:checked {
   border-bottom: none;
 }
 
-/* Code blocks and inline code: quiet monochrome well */
+/* Code blocks and inline code: quiet monochrome well, borderless inline code for smooth typographic color */
 .markdown-rendered code {
   font-family: var(--font-monospace-theme);
   font-size: 0.86em;
   background-color: var(--yomi-well);
   color: var(--yomi-ink);
-  border: 1px solid var(--yomi-rule);
+  border: none;
   border-radius: var(--yomi-radius-sm);
-  padding: 0.12em 0.4em;
+  padding: 0.12em 0.42em;
 }
 
 .markdown-rendered pre {
@@ -1549,13 +1577,13 @@ mark.yomi-hl-green {
    05. Focused Style Settings Controls
    ========================================================================== */
 
-/* Column width presets */
+/* Column width presets (wider columns pair automatically with slightly roomier leading for eye-return comfort) */
 body.yomi-width-compact { --file-line-width: 560px; }
 body.yomi-width-article { --file-line-width: 600px; }
-body.yomi-width-wide { --file-line-width: 700px; }
-body.yomi-width-full { --file-line-width: 100%; }
+body.yomi-width-wide { --file-line-width: 700px; --line-height-normal: 1.72; --p-spacing: 1.72em; }
+body.yomi-width-full { --file-line-width: 100%; --line-height-normal: 1.75; --p-spacing: 1.75em; }
 
-/* Line height presets */
+/* Explicit line height presets (placed after width presets so explicit user choice always wins) */
 body.yomi-leading-compact { --line-height-normal: 1.5; --p-spacing: 1.4em; }
 body.yomi-leading-article { --line-height-normal: 1.6875; --p-spacing: 1.6875em; }
 body.yomi-leading-airy { --line-height-normal: 1.85; --p-spacing: 1.85em; }
@@ -1767,18 +1795,20 @@ body.yomi-sel-mono {
 
 .vertical-tab-header-group-title {
   color: var(--yomi-ink-muted);
-  font-size: 11px;
+  font-size: var(--yomi-ui-xs);
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.085em;
+  line-height: 1.45;
   text-transform: uppercase;
-  padding: 16px 10px 6px;
+  padding: 18px 10px 6px;
 }
 
 .vertical-tab-nav-item {
   border-radius: var(--yomi-radius-sm);
   padding: 7px 10px;
   gap: 10px;
-  font-size: 13px;
+  font-size: var(--yomi-ui-md);
+  line-height: 1.45;
   color: var(--yomi-ink-soft);
   transition: color 140ms ease, background-color 140ms ease;
 }
@@ -1815,14 +1845,14 @@ body.yomi-sel-mono {
   padding: 0;
 }
 
-/* Obsidian 1.16+ standalone setting cards: full optical corner clearance on all 4 sides */
+/* Obsidian 1.16+ standalone setting cards: proximity + calm surface, generous optical clearance */
 .setting-item,
 .vertical-tab-content .setting-item {
   background-color: var(--yomi-well);
   border: 1px solid var(--yomi-rule);
   border-radius: var(--yomi-radius-md);
   padding: 16px 20px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   gap: 20px;
 }
 
@@ -1831,7 +1861,7 @@ body.yomi-sel-mono {
   background-color: transparent;
   border: none;
   border-radius: 0;
-  padding: 20px 0 8px 0;
+  padding: 26px 0 10px 0;
   margin: 0;
 }
 
@@ -1840,13 +1870,13 @@ body.yomi-sel-mono {
   padding-top: 0;
 }
 
-/* Obsidian 1.16+ grouped settings containers (.setting-items): single-owner card framing */
+/* Obsidian 1.16+ grouped settings containers (.setting-items): single-owner card, proximity over dividers */
 .setting-items {
   background-color: var(--yomi-well);
   border: 1px solid var(--yomi-rule);
   border-radius: var(--yomi-radius-md);
   overflow: hidden;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
 .setting-items > .setting-item,
@@ -1860,7 +1890,7 @@ body.yomi-sel-mono {
 
 .setting-items > .setting-item + .setting-item,
 .vertical-tab-content .setting-items > .setting-item + .setting-item {
-  border-top: 1px solid var(--yomi-rule);
+  border-top: none;
 }
 
 /* Style Settings collapsible group container: keep flat so inner .setting-item cards never double-nest */
@@ -1891,13 +1921,14 @@ body.yomi-sel-mono {
 
 .setting-item-name {
   color: var(--yomi-ink);
-  font-size: 14px;
+  font-size: var(--yomi-ui-lg);
   font-weight: 600;
+  line-height: 1.4;
 }
 
 .setting-item-description {
   color: var(--yomi-ink-soft);
-  font-size: 12.5px;
+  font-size: var(--yomi-ui-sm);
   line-height: 1.5;
   margin-top: 4px;
 }
@@ -1964,7 +1995,8 @@ body.yomi-sel-mono {
 .menu-item {
   border-radius: var(--yomi-radius-sm);
   padding: 6px 10px;
-  font-size: 13px;
+  font-size: var(--yomi-ui-md);
+  line-height: 1.45;
   color: var(--yomi-ink-soft);
 }
 

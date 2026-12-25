@@ -270,6 +270,17 @@ if (!failures.some((f) => f.startsWith('Settings'))) {
   pass('Obsidian 1.16 Settings card padding, grouped framing, and search icon clearance invariants');
 }
 
+// 13. Typography craft invariants (text-wrap balance/pretty, serif x-height compensation, UI type scale)
+if (!actualCss.includes('text-wrap: balance;') || !actualCss.includes('text-wrap: pretty;')) {
+  fail('Typography craft: expected text-wrap: balance on headings and text-wrap: pretty on prose');
+}
+if (!actualCss.includes('--yomi-serif-body-size: 17.5px;') || !actualCss.includes('--yomi-ui-xs: 11px;')) {
+  fail('Typography craft: expected serif x-height compensation (17.5px) and tokenized micro UI type scale');
+}
+if (!failures.some((f) => f.startsWith('Typography craft:'))) {
+  pass('typography craft invariants (text-wrap balance/pretty, serif x-height match, 11/12/13/14px UI scale)');
+}
+
 if (failures.length) {
   console.error('\nChecks failed:\n  - ' + failures.join('\n  - '));
   process.exit(1);

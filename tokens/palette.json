@@ -7,9 +7,14 @@
     "serif": "'Literata', 'Source Serif 4', 'Newsreader', 'Charter', Georgia, 'Hiragino Mincho ProN', 'Noto Serif CJK SC', 'Noto Serif CJK JP', serif",
     "mono": "'SF Mono', 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace",
     "bodySize": "16px",
+    "serifBodySize": "17.5px",
     "lineHeight": 1.6875,
     "paragraphSpacing": "1.6875em",
-    "measure": "600px"
+    "measure": "600px",
+    "uiXs": "11px",
+    "uiSm": "12px",
+    "uiMd": "13px",
+    "uiLg": "14px"
   },
   "geometry": {
     "radiusSm": "6px",

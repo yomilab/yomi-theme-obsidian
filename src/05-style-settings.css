@@ -2,13 +2,13 @@
    05. Focused Style Settings Controls
    ========================================================================== */
 
-/* Column width presets */
+/* Column width presets (wider columns pair automatically with slightly roomier leading for eye-return comfort) */
 body.yomi-width-compact { --file-line-width: 560px; }
 body.yomi-width-article { --file-line-width: 600px; }
-body.yomi-width-wide { --file-line-width: 700px; }
-body.yomi-width-full { --file-line-width: 100%; }
+body.yomi-width-wide { --file-line-width: 700px; --line-height-normal: 1.72; --p-spacing: 1.72em; }
+body.yomi-width-full { --file-line-width: 100%; --line-height-normal: 1.75; --p-spacing: 1.75em; }
 
-/* Line height presets */
+/* Explicit line height presets (placed after width presets so explicit user choice always wins) */
 body.yomi-leading-compact { --line-height-normal: 1.5; --p-spacing: 1.4em; }
 body.yomi-leading-article { --line-height-normal: 1.6875; --p-spacing: 1.6875em; }
 body.yomi-leading-airy { --line-height-normal: 1.85; --p-spacing: 1.85em; }
