@@ -3,15 +3,15 @@
    ========================================================================== */
 
 /* Column width presets */
-body.yomi-width-compact { --file-line-width: 580px; }
-body.yomi-width-article { --file-line-width: 640px; }
-body.yomi-width-wide { --file-line-width: 740px; }
+body.yomi-width-compact { --file-line-width: 560px; }
+body.yomi-width-article { --file-line-width: 600px; }
+body.yomi-width-wide { --file-line-width: 700px; }
 body.yomi-width-full { --file-line-width: 100%; }
 
 /* Line height presets */
-body.yomi-leading-compact { --line-height-normal: 1.5; }
-body.yomi-leading-article { --line-height-normal: 1.65; }
-body.yomi-leading-airy { --line-height-normal: 1.8; }
+body.yomi-leading-compact { --line-height-normal: 1.5; --p-spacing: 1.4em; }
+body.yomi-leading-article { --line-height-normal: 1.6875; --p-spacing: 1.6875em; }
+body.yomi-leading-airy { --line-height-normal: 1.85; --p-spacing: 1.85em; }
 
 /* Quiet Focus chrome: gently dim sidebars, ribbon, and status bar until hover */
 body.yomi-focus-chrome .workspace-ribbon,
@@ -48,6 +48,8 @@ body.yomi-font-serif {
 body.yomi-font-obsidian {
   --font-interface-theme: initial;
   --font-text-theme: initial;
+  --font-interface: var(--font-interface-override), var(--font-interface-default);
+  --font-text: var(--font-text-override), var(--font-text-default);
 }
 
 /* Title alignment */

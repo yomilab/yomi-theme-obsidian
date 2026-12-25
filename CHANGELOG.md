@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Changed
+
+- Calibrated **Yomi Reading** v0.1.0 content typography, layout width, and background directly against X Articles screenshots:
+  - Enforced the `600px` centered column across Reading View and Live Preview unconditionally (even when Obsidian's `readableLineLength` setting is disabled), relaxing only when `Full width` is picked in Style Settings.
+  - Overrode `body.is-translucent` and workspace view containers to preserve exact opaque `#000000` (Dark) and `#FFFFFF` (Light) backgrounds even when macOS translucency is enabled.
+  - Applied X Articles' clean sans stack (`Chirp` / `-apple-system` / `SF Pro Text` / `Helvetica Neue` + CJK sans) and exact measured `16px` body size, `1.6875` (`27px`) line-height, and `1.6875em` (`27px`) paragraph spacing by default (overriding legacy vault `appearance.json` custom fonts unless `Obsidian default` is selected in Style Settings).
+  - Added automated X Articles parity regression assertions in `scripts/check.mjs`.
+
 ### Added
 
 - Added automated post-task Obsidian vault sync (`npm run sync:obsidian` / `scripts/sync-obsidian.mjs` + `scripts/sync-obsidian.test.mjs`): builds and validates `theme.css`, resolves the active Obsidian vault from `obsidian.json` (or `--vault` / `OBSIDIAN_VAULT`), atomically syncs `manifest.json` and `theme.css` to `.obsidian/themes/Yomi Reading/`, and activates `"cssTheme": "Yomi Reading"` in `appearance.json` while preserving all existing settings.

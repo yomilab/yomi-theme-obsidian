@@ -1,5 +1,5 @@
 /* ==========================================================================
-   02. Seamless White / Black Workspace Chrome & Geometry Invariants
+   02. Seamless White / Black Workspace Chrome & Pure Opaque Background
    ========================================================================== */
 
 body {
@@ -23,16 +23,69 @@ body {
   --status-bar-radius: 0;
 }
 
-/* Seamless pure canvas across titlebar, ribbon, tabs, sidebars, and note */
-.titlebar,
-.workspace-ribbon,
-.workspace-tab-header-container,
-.workspace-split.mod-left-split,
-.workspace-split.mod-right-split,
-.workspace-leaf-content,
-.view-header,
-.status-bar {
-  background-color: var(--yomi-chrome);
+/* Guarantee exact pure #FFFFFF (Light) and #000000 (Dark) background even when
+   Obsidian's macOS translucency option (body.is-translucent) is turned on. */
+body.theme-light,
+body.theme-light.is-translucent,
+body.theme-dark,
+body.theme-dark.is-translucent {
+  --background-primary: var(--yomi-page);
+  --background-primary-alt: var(--yomi-well);
+  --background-secondary: var(--yomi-chrome);
+  --background-secondary-alt: var(--yomi-well);
+  --titlebar-background: var(--yomi-chrome);
+  --titlebar-background-focused: var(--yomi-chrome);
+  --ribbon-background: var(--yomi-chrome);
+  --ribbon-background-collapsed: var(--yomi-chrome);
+  --tab-container-background: var(--yomi-chrome);
+  background-color: var(--yomi-page);
+}
+
+/* Seamless pure canvas across app root, reading view, live preview, sidebars, tabs, ribbon.
+   Higher specificity under body.is-translucent beats Obsidian's macOS vibrancy transparent rules. */
+body .app-container,
+body .horizontal-main-container,
+body .workspace,
+body .workspace-split,
+body .workspace-split.mod-root,
+body .workspace-split.mod-left-split,
+body .workspace-split.mod-right-split,
+body .workspace-tabs,
+body .workspace-tab-container,
+body .workspace-leaf,
+body .workspace-leaf-content,
+body .view-content,
+body .markdown-preview-view,
+body .markdown-source-view,
+body .markdown-source-view.mod-cm6 .cm-editor,
+body .markdown-source-view.mod-cm6 .cm-scroller,
+body .titlebar,
+body .workspace-ribbon,
+body .workspace-tab-header-container,
+body .view-header,
+body .status-bar,
+body.is-translucent .app-container,
+body.is-translucent .horizontal-main-container,
+body.is-translucent .workspace,
+body.is-translucent .workspace-split,
+body.is-translucent .workspace-split.mod-root,
+body.is-translucent .workspace-split.mod-left-split,
+body.is-translucent .workspace-split.mod-right-split,
+body.is-translucent .workspace-tabs,
+body.is-translucent .workspace-tab-container,
+body.is-translucent .workspace-leaf,
+body.is-translucent .workspace-leaf-content,
+body.is-translucent .view-content,
+body.is-translucent .markdown-preview-view,
+body.is-translucent .markdown-source-view,
+body.is-translucent .markdown-source-view.mod-cm6 .cm-editor,
+body.is-translucent .markdown-source-view.mod-cm6 .cm-scroller,
+body.is-translucent .titlebar,
+body.is-translucent .workspace-ribbon,
+body.is-translucent .workspace-tab-header-container,
+body.is-translucent .view-header,
+body.is-translucent .status-bar {
+  background-color: var(--yomi-page);
 }
 
 .view-header {

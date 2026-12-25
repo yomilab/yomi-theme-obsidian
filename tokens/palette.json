@@ -3,12 +3,13 @@
   "version": "0.1.0",
   "homepage": "https://theme.yomilab.app",
   "typography": {
-    "sans": "'Chirp', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, 'Hiragino Sans', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans CJK JP', sans-serif",
+    "sans": "'Chirp', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Inter', 'Segoe UI', Roboto, Arial, 'PingFang SC', 'Hiragino Sans', 'Noto Sans CJK SC', 'Noto Sans CJK JP', sans-serif",
     "serif": "'Literata', 'Source Serif 4', 'Newsreader', 'Charter', Georgia, 'Hiragino Mincho ProN', 'Noto Serif CJK SC', 'Noto Serif CJK JP', serif",
     "mono": "'SF Mono', 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace",
-    "bodySize": "17px",
-    "lineHeight": 1.65,
-    "measure": "640px"
+    "bodySize": "16px",
+    "lineHeight": 1.6875,
+    "paragraphSpacing": "1.6875em",
+    "measure": "600px"
   },
   "geometry": {
     "radiusSm": "6px",

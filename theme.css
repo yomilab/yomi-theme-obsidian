@@ -12,15 +12,15 @@ settings:
     level: 2
   - id: yomi-width
     title: Column width
-    description: Centered reading column width (default matches X Articles at 640px).
+    description: Centered reading column width (default matches X Articles at 600px).
     type: class-select
     default: yomi-width-article
     options:
-      - label: Compact (580px)
+      - label: Compact (560px)
         value: yomi-width-compact
-      - label: Article (640px)
+      - label: X Article (600px)
         value: yomi-width-article
-      - label: Wide (740px)
+      - label: Wide (700px)
         value: yomi-width-wide
       - label: Full width
         value: yomi-width-full
@@ -31,9 +31,9 @@ settings:
     options:
       - label: Compact (1.5)
         value: yomi-leading-compact
-      - label: Article (1.65)
+      - label: X Article (1.69 / 27px)
         value: yomi-leading-article
-      - label: Airy (1.8)
+      - label: Airy (1.85)
         value: yomi-leading-airy
   - id: yomi-focus-chrome
     title: Quiet Focus chrome
@@ -109,12 +109,13 @@ settings:
 */
 
 :root {
-  --yomi-font-sans: 'Chirp', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, 'Hiragino Sans', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans CJK JP', sans-serif;
+  --yomi-font-sans: 'Chirp', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Inter', 'Segoe UI', Roboto, Arial, 'PingFang SC', 'Hiragino Sans', 'Noto Sans CJK SC', 'Noto Sans CJK JP', sans-serif;
   --yomi-font-serif: 'Literata', 'Source Serif 4', 'Newsreader', 'Charter', Georgia, 'Hiragino Mincho ProN', 'Noto Serif CJK SC', 'Noto Serif CJK JP', serif;
   --yomi-font-mono: 'SF Mono', 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
-  --yomi-body-size: 17px;
-  --yomi-line-height: 1.65;
-  --yomi-measure: 640px;
+  --yomi-body-size: 16px;
+  --yomi-line-height: 1.6875;
+  --yomi-p-spacing: 1.6875em;
+  --yomi-measure: 600px;
   --yomi-radius-sm: 6px;
   --yomi-radius-md: 12px;
   --yomi-radius-lg: 14px;
@@ -368,7 +369,7 @@ settings:
 }
 
 /* ==========================================================================
-   01. Typography & Centered Reading Measure (X Articles Rhythm)
+   01. Typography & Centered Reading Measure (Exact X Articles Metrics)
    ========================================================================== */
 
 body {
@@ -380,28 +381,29 @@ body {
   --line-height-normal: var(--yomi-line-height);
   --line-height-tight: 1.3;
   --file-line-width: var(--yomi-measure);
-  --file-margins: clamp(24px, 4vw, 48px) clamp(20px, 4vw, 36px);
+  --file-margins: clamp(28px, 4.5vw, 52px) clamp(20px, 4vw, 36px);
 
-  --p-spacing: 1.25em;
+  /* X Articles vertical rhythm: 16px body, 27px line-height (1.6875), 27px paragraph break (54px step) */
+  --p-spacing: var(--yomi-p-spacing);
   --list-spacing: 0.45em;
   --list-indent: 1.6em;
 
-  /* Strictly monochrome heading hierarchy */
-  --inline-title-font: var(--font-text-theme);
+  /* Strictly monochrome heading hierarchy matching X Articles */
+  --inline-title-font: var(--font-text);
   --inline-title-size: 2.125rem;
   --inline-title-weight: 800;
-  --inline-title-line-height: 1.18;
+  --inline-title-line-height: 1.24;
   --inline-title-color: var(--yomi-ink);
   --inline-title-margin-bottom: 0.55em;
 
-  --h1-font: var(--font-text-theme);
-  --h2-font: var(--font-text-theme);
-  --h3-font: var(--font-text-theme);
-  --h4-font: var(--font-text-theme);
-  --h5-font: var(--font-text-theme);
-  --h6-font: var(--font-text-theme);
+  --h1-font: var(--font-text);
+  --h2-font: var(--font-text);
+  --h3-font: var(--font-text);
+  --h4-font: var(--font-text);
+  --h5-font: var(--font-text);
+  --h6-font: var(--font-text);
 
-  --h1-size: 2rem;
+  --h1-size: 2.125rem;
   --h2-size: 1.5rem;
   --h3-size: 1.22rem;
   --h4-size: 1.0625rem;
@@ -415,12 +417,12 @@ body {
   --h5-weight: 600;
   --h6-weight: 600;
 
-  --h1-line-height: 1.18;
+  --h1-line-height: 1.24;
   --h2-line-height: 1.28;
-  --h3-line-height: 1.32;
-  --h4-line-height: 1.4;
-  --h5-line-height: 1.45;
-  --h6-line-height: 1.45;
+  --h3-line-height: 1.35;
+  --h4-line-height: 1.45;
+  --h5-line-height: 1.5;
+  --h6-line-height: 1.5;
 
   --h1-color: var(--yomi-ink);
   --h2-color: var(--yomi-ink);
@@ -438,10 +440,65 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Enforce X Articles font stack out of the box even when appearance.json sets custom fonts.
+   Users can opt back into their Obsidian Appearance fonts via Style Settings (yomi-font-obsidian). */
+body:not(.yomi-font-obsidian) {
+  --font-interface: var(--yomi-font-sans);
+  --font-text: var(--yomi-font-sans);
+  --font-text-override: var(--yomi-font-sans);
+  --font-interface-override: var(--yomi-font-sans);
+}
+
+body.yomi-font-serif:not(.yomi-font-obsidian) {
+  --font-text: var(--yomi-font-serif);
+  --font-text-override: var(--yomi-font-serif);
+}
+
+body:not(.yomi-font-obsidian) .markdown-preview-view,
+body:not(.yomi-font-obsidian) .markdown-source-view.mod-cm6 .cm-scroller,
+body:not(.yomi-font-obsidian) .markdown-source-view.mod-cm6 .cm-content,
+body:not(.yomi-font-obsidian) .inline-title {
+  font-family: var(--font-text);
+}
+
+body:not(.yomi-font-obsidian) .markdown-preview-view,
+body:not(.yomi-font-obsidian) .markdown-rendered,
+body:not(.yomi-font-obsidian) .markdown-source-view.mod-cm6 .cm-scroller,
+body:not(.yomi-font-obsidian) .markdown-source-view.mod-cm6 .cm-content {
+  font-size: var(--yomi-body-size);
+  line-height: var(--line-height-normal);
+  color: var(--yomi-ink);
+}
+
+/* Explicit Live Preview heading sizing so headings keep full X Articles scale */
+body:not(.yomi-font-obsidian) .markdown-source-view.mod-cm6 .HyperMD-header-1 {
+  font-size: var(--h1-size);
+  line-height: var(--h1-line-height);
+  font-weight: var(--h1-weight);
+}
+
+body:not(.yomi-font-obsidian) .markdown-source-view.mod-cm6 .HyperMD-header-2 {
+  font-size: var(--h2-size);
+  line-height: var(--h2-line-height);
+  font-weight: var(--h2-weight);
+}
+
+body:not(.yomi-font-obsidian) .markdown-source-view.mod-cm6 .HyperMD-header-3 {
+  font-size: var(--h3-size);
+  line-height: var(--h3-line-height);
+  font-weight: var(--h3-weight);
+}
+
+body:not(.yomi-font-obsidian) .markdown-source-view.mod-cm6 .HyperMD-header-4 {
+  font-size: var(--h4-size);
+  line-height: var(--h4-line-height);
+  font-weight: var(--h4-weight);
+}
+
 .inline-title,
 .markdown-rendered h1,
 .HyperMD-header-1 {
-  letter-spacing: -0.028em;
+  letter-spacing: -0.025em;
 }
 
 .markdown-rendered h2,
@@ -455,8 +512,8 @@ body {
 }
 
 .markdown-rendered h1 {
-  margin-top: 1.8em;
-  margin-bottom: 0.65em;
+  margin-top: 1.75em;
+  margin-bottom: 0.6em;
 }
 
 .markdown-rendered h2 {
@@ -479,13 +536,6 @@ body {
 .markdown-rendered h1:first-child,
 .markdown-rendered h2:first-child {
   margin-top: 0;
-}
-
-.markdown-preview-view,
-.markdown-source-view.mod-cm6 .cm-content {
-  font-size: var(--font-text-size);
-  line-height: var(--line-height-normal);
-  color: var(--yomi-ink);
 }
 
 .markdown-rendered p {
@@ -517,15 +567,29 @@ body {
   color: var(--yomi-ink-soft);
 }
 
-/* Readable column enforcement in Reading View and Live Preview */
-.markdown-preview-view.is-readable-line-width .markdown-preview-sizer,
-.markdown-source-view.mod-cm6.is-readable-line-width .cm-sizer {
+/* Enforce centered X Articles 600px column in BOTH Reading View and Live Preview / Source View,
+   regardless of Obsidian's Readable Line Length toggle (relaxed only via Style Settings Full width). */
+body:not(.yomi-width-full) .markdown-preview-view .markdown-preview-sizer,
+body:not(.yomi-width-full) .markdown-source-view.mod-cm6 .cm-sizer {
   max-width: var(--file-line-width);
+  width: 100%;
   margin-inline: auto;
 }
 
+body:not(.yomi-width-full) .markdown-source-view.mod-cm6 .cm-contentContainer,
+body:not(.yomi-width-full) .markdown-source-view.mod-cm6 .cm-content {
+  max-width: var(--file-line-width);
+  width: 100%;
+}
+
+/* Keep embedded notes full-width inside their parent reading column */
+.markdown-embed .markdown-preview-view .markdown-preview-sizer {
+  max-width: 100%;
+  margin-inline: 0;
+}
+
 /* ==========================================================================
-   02. Seamless White / Black Workspace Chrome & Geometry Invariants
+   02. Seamless White / Black Workspace Chrome & Pure Opaque Background
    ========================================================================== */
 
 body {
@@ -549,16 +613,69 @@ body {
   --status-bar-radius: 0;
 }
 
-/* Seamless pure canvas across titlebar, ribbon, tabs, sidebars, and note */
-.titlebar,
-.workspace-ribbon,
-.workspace-tab-header-container,
-.workspace-split.mod-left-split,
-.workspace-split.mod-right-split,
-.workspace-leaf-content,
-.view-header,
-.status-bar {
-  background-color: var(--yomi-chrome);
+/* Guarantee exact pure #FFFFFF (Light) and #000000 (Dark) background even when
+   Obsidian's macOS translucency option (body.is-translucent) is turned on. */
+body.theme-light,
+body.theme-light.is-translucent,
+body.theme-dark,
+body.theme-dark.is-translucent {
+  --background-primary: var(--yomi-page);
+  --background-primary-alt: var(--yomi-well);
+  --background-secondary: var(--yomi-chrome);
+  --background-secondary-alt: var(--yomi-well);
+  --titlebar-background: var(--yomi-chrome);
+  --titlebar-background-focused: var(--yomi-chrome);
+  --ribbon-background: var(--yomi-chrome);
+  --ribbon-background-collapsed: var(--yomi-chrome);
+  --tab-container-background: var(--yomi-chrome);
+  background-color: var(--yomi-page);
+}
+
+/* Seamless pure canvas across app root, reading view, live preview, sidebars, tabs, ribbon.
+   Higher specificity under body.is-translucent beats Obsidian's macOS vibrancy transparent rules. */
+body .app-container,
+body .horizontal-main-container,
+body .workspace,
+body .workspace-split,
+body .workspace-split.mod-root,
+body .workspace-split.mod-left-split,
+body .workspace-split.mod-right-split,
+body .workspace-tabs,
+body .workspace-tab-container,
+body .workspace-leaf,
+body .workspace-leaf-content,
+body .view-content,
+body .markdown-preview-view,
+body .markdown-source-view,
+body .markdown-source-view.mod-cm6 .cm-editor,
+body .markdown-source-view.mod-cm6 .cm-scroller,
+body .titlebar,
+body .workspace-ribbon,
+body .workspace-tab-header-container,
+body .view-header,
+body .status-bar,
+body.is-translucent .app-container,
+body.is-translucent .horizontal-main-container,
+body.is-translucent .workspace,
+body.is-translucent .workspace-split,
+body.is-translucent .workspace-split.mod-root,
+body.is-translucent .workspace-split.mod-left-split,
+body.is-translucent .workspace-split.mod-right-split,
+body.is-translucent .workspace-tabs,
+body.is-translucent .workspace-tab-container,
+body.is-translucent .workspace-leaf,
+body.is-translucent .workspace-leaf-content,
+body.is-translucent .view-content,
+body.is-translucent .markdown-preview-view,
+body.is-translucent .markdown-source-view,
+body.is-translucent .markdown-source-view.mod-cm6 .cm-editor,
+body.is-translucent .markdown-source-view.mod-cm6 .cm-scroller,
+body.is-translucent .titlebar,
+body.is-translucent .workspace-ribbon,
+body.is-translucent .workspace-tab-header-container,
+body.is-translucent .view-header,
+body.is-translucent .status-bar {
+  background-color: var(--yomi-page);
 }
 
 .view-header {
@@ -787,12 +904,12 @@ select.dropdown:focus {
   opacity: 1;
 }
 
-/* Borderless rounded article imagery (matches X Articles hero media) */
+/* Borderless rounded article imagery (matches X Articles hero media: 32px vertical margin) */
 .markdown-rendered img,
 .markdown-source-view.mod-cm6 img {
   display: block;
   border-radius: var(--yomi-media-radius);
-  margin: 1.75em auto;
+  margin: 2em auto;
   border: none;
   box-shadow: none;
 }
@@ -1095,15 +1212,15 @@ mark.yomi-hl-green {
    ========================================================================== */
 
 /* Column width presets */
-body.yomi-width-compact { --file-line-width: 580px; }
-body.yomi-width-article { --file-line-width: 640px; }
-body.yomi-width-wide { --file-line-width: 740px; }
+body.yomi-width-compact { --file-line-width: 560px; }
+body.yomi-width-article { --file-line-width: 600px; }
+body.yomi-width-wide { --file-line-width: 700px; }
 body.yomi-width-full { --file-line-width: 100%; }
 
 /* Line height presets */
-body.yomi-leading-compact { --line-height-normal: 1.5; }
-body.yomi-leading-article { --line-height-normal: 1.65; }
-body.yomi-leading-airy { --line-height-normal: 1.8; }
+body.yomi-leading-compact { --line-height-normal: 1.5; --p-spacing: 1.4em; }
+body.yomi-leading-article { --line-height-normal: 1.6875; --p-spacing: 1.6875em; }
+body.yomi-leading-airy { --line-height-normal: 1.85; --p-spacing: 1.85em; }
 
 /* Quiet Focus chrome: gently dim sidebars, ribbon, and status bar until hover */
 body.yomi-focus-chrome .workspace-ribbon,
@@ -1140,6 +1257,8 @@ body.yomi-font-serif {
 body.yomi-font-obsidian {
   --font-interface-theme: initial;
   --font-text-theme: initial;
+  --font-interface: var(--font-interface-override), var(--font-interface-default);
+  --font-text: var(--font-text-override), var(--font-text-default);
 }
 
 /* Title alignment */

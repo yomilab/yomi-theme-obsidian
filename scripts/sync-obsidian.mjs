@@ -157,11 +157,6 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
       console.log(
         `Synced ${res.themeName} v${res.version} (${res.bytes} bytes) -> ${res.themeDir} [${res.activationStatus}]`
       );
-      if (res.customFontNotice) {
-        console.log(
-          `  Note: vault appearance.json sets textFontFamily ("${res.customFontNotice.slice(0, 48)}${res.customFontNotice.length > 48 ? '...' : ''}"), which overrides Obsidian theme text fonts unless cleared in Appearance -> Font.`
-        );
-      }
     }
   } catch (err) {
     console.error('Obsidian sync failed:', err.message);

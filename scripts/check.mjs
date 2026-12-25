@@ -191,6 +191,30 @@ if (!settingsMatch) {
   }
 }
 
+// 8. X Articles parity invariants (prevent live Obsidian override regressions)
+if (palette.typography.measure !== '600px') {
+  fail(`X Articles parity: typography.measure expected "600px", got "${palette.typography.measure}"`);
+}
+if (palette.typography.bodySize !== '16px') {
+  fail(`X Articles parity: typography.bodySize expected "16px", got "${palette.typography.bodySize}"`);
+}
+if (palette.typography.lineHeight !== 1.6875) {
+  fail(`X Articles parity: typography.lineHeight expected 1.6875 (27px @ 16px), got ${palette.typography.lineHeight}`);
+}
+if (!actualCss.includes('body:not(.yomi-width-full) .markdown-preview-view .markdown-preview-sizer') ||
+    !actualCss.includes('body:not(.yomi-width-full) .markdown-source-view.mod-cm6 .cm-sizer')) {
+  fail('X Articles parity: reading column width must apply unconditionally to Reading View and Live Preview even when readableLineLength is off');
+}
+if (!actualCss.includes('body.theme-dark.is-translucent') || !actualCss.includes('body.theme-light.is-translucent')) {
+  fail('X Articles parity: must explicitly override body.is-translucent so background stays pure #000000 / #FFFFFF');
+}
+if (!actualCss.includes('body:not(.yomi-font-obsidian)')) {
+  fail('X Articles parity: must enforce X Articles sans font stack unless user picks Obsidian default');
+}
+if (!failures.some((f) => f.startsWith('X Articles parity:'))) {
+  pass('X Articles parity invariants (600px width regardless of readableLineLength, opaque translucency override, 16px/27px typography override)');
+}
+
 if (failures.length) {
   console.error('\nChecks failed:\n  - ' + failures.join('\n  - '));
   process.exit(1);

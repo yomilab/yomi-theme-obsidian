@@ -5,7 +5,7 @@
 Designed for long-form reading, essays, clipped articles, and book highlights without visual clutter:
 
 - **Pure white and black monochrome:** Seamless `#FFFFFF` light canvas and `#000000` (Lights Out) dark canvas with no competing default chromatic accent.
-- **X Articles reading layout:** Centered `640px` editorial column, commanding heavy sans-serif title, calm `17px` / `1.65` prose rhythm, monochrome underlined links, crisp `1px` hairlines, and borderless `16px` rounded article imagery.
+- **X Articles reading layout:** Centered `600px` editorial column (enforced in both Reading View and Live Preview even if Obsidian's Readable Line Length setting is off), commanding `34px` heavy sans-serif title, exact X Articles `16px` / `27px` (`1.6875`) prose rhythm with `27px` paragraph spacing, monochrome underlined links, crisp `1px` hairlines, and borderless `16px` rounded article imagery.
 - **Five book-highlight colors:** Yellow, blue, pink, orange, and green aligned with Kindle, Apple Books, and [Yomi Highlights](https://highlights.yomilab.app) — with Soft Wash, Colored Underline, and Monochrome Gray options.
 - **Focused Style Settings:** 10 reading-focused controls across 3 clean sections (*Reading Layout*, *Typography*, *Reading Elements & Highlights*).
 

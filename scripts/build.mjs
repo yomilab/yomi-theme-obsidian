@@ -60,15 +60,15 @@ settings:
     level: 2
   - id: yomi-width
     title: Column width
-    description: Centered reading column width (default matches X Articles at 640px).
+    description: Centered reading column width (default matches X Articles at 600px).
     type: class-select
     default: yomi-width-article
     options:
-      - label: Compact (580px)
+      - label: Compact (560px)
         value: yomi-width-compact
-      - label: Article (640px)
+      - label: X Article (600px)
         value: yomi-width-article
-      - label: Wide (740px)
+      - label: Wide (700px)
         value: yomi-width-wide
       - label: Full width
         value: yomi-width-full
@@ -79,9 +79,9 @@ settings:
     options:
       - label: Compact (1.5)
         value: yomi-leading-compact
-      - label: Article (1.65)
+      - label: X Article (1.69 / 27px)
         value: yomi-leading-article
-      - label: Airy (1.8)
+      - label: Airy (1.85)
         value: yomi-leading-airy
   - id: yomi-focus-chrome
     title: Quiet Focus chrome
@@ -331,6 +331,7 @@ export function compileTheme() {
   --yomi-font-mono: ${t.mono};
   --yomi-body-size: ${t.bodySize};
   --yomi-line-height: ${t.lineHeight};
+  --yomi-p-spacing: ${t.paragraphSpacing};
   --yomi-measure: ${t.measure};
   --yomi-radius-sm: ${g.radiusSm};
   --yomi-radius-md: ${g.radiusMd};
