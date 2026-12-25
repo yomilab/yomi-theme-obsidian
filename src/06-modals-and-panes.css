@@ -43,7 +43,11 @@
 .vertical-tab-header {
   background-color: var(--yomi-page);
   border-right: 1px solid var(--yomi-rule);
-  padding: 18px 12px;
+  padding: 16px 12px 24px;
+}
+
+.vertical-tab-header .search-input-container {
+  margin-bottom: 12px;
 }
 
 .vertical-tab-header-group-title {
@@ -52,12 +56,13 @@
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 10px 10px 4px;
+  padding: 16px 10px 6px;
 }
 
 .vertical-tab-nav-item {
   border-radius: var(--yomi-radius-sm);
-  padding: 6px 10px;
+  padding: 7px 10px;
+  gap: 10px;
   font-size: 13px;
   color: var(--yomi-ink-soft);
   transition: color 140ms ease, background-color 140ms ease;
@@ -80,18 +85,86 @@
 
 .vertical-tab-content {
   background-color: var(--yomi-page);
-  padding: 28px 36px;
+  padding: 28px 36px 36px;
 }
 
-.setting-item {
+/* Flush-left alignment for section and plugin headings inside Settings */
+.vertical-tab-content > h1,
+.vertical-tab-content > h2,
+.vertical-tab-content > h3,
+.vertical-tab-content > h4 {
+  color: var(--yomi-ink);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 0 0 16px 0;
+  padding: 0;
+}
+
+/* Obsidian 1.16+ standalone setting cards: full optical corner clearance on all 4 sides */
+.setting-item,
+.vertical-tab-content .setting-item {
+  background-color: var(--yomi-well);
+  border: 1px solid var(--yomi-rule);
+  border-radius: var(--yomi-radius-md);
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  gap: 20px;
+}
+
+.setting-item.setting-item-heading,
+.vertical-tab-content .setting-item.setting-item-heading {
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 20px 0 8px 0;
+  margin: 0;
+}
+
+.setting-item.setting-item-heading:first-child,
+.vertical-tab-content .setting-item.setting-item-heading:first-child {
+  padding-top: 0;
+}
+
+/* Obsidian 1.16+ grouped settings containers (.setting-items): single-owner card framing */
+.setting-items {
+  background-color: var(--yomi-well);
+  border: 1px solid var(--yomi-rule);
+  border-radius: var(--yomi-radius-md);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.setting-items > .setting-item,
+.vertical-tab-content .setting-items > .setting-item {
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  margin: 0;
+  padding: 16px 20px;
+}
+
+.setting-items > .setting-item + .setting-item,
+.vertical-tab-content .setting-items > .setting-item + .setting-item {
   border-top: 1px solid var(--yomi-rule);
-  padding: 16px 0;
 }
 
-.setting-item-heading {
-  border-top: none;
-  padding-top: 22px;
-  padding-bottom: 6px;
+/* Style Settings collapsible group container: keep flat so inner .setting-item cards never double-nest */
+.style-settings-container {
+  background-color: transparent;
+  border: none;
+  padding: 6px 0 12px 0;
+}
+
+/* Inputs and dropdowns inside setting cards sit cleanly on --yomi-page for crisp hierarchy */
+.setting-item input[type='text'],
+.setting-item input[type='search'],
+.setting-item input[type='number'],
+.setting-item textarea,
+.setting-item select.dropdown {
+  background-color: var(--yomi-page);
+  border: 1px solid var(--yomi-rule-strong);
+  border-radius: var(--yomi-radius-sm);
+  padding: 7px 12px;
 }
 
 .setting-item-heading .setting-item-name {
@@ -104,13 +177,14 @@
 .setting-item-name {
   color: var(--yomi-ink);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .setting-item-description {
   color: var(--yomi-ink-soft);
   font-size: 12.5px;
   line-height: 1.5;
+  margin-top: 4px;
 }
 
 /* Command Palette & Quick Switcher: concentric 6px items inside 14px container with 8px inset */

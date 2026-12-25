@@ -8,6 +8,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ### Fixed
 
+- Fixed Obsidian 1.16 Settings & search-field UI bugs caught in live screenshot inspection (`src/02-chrome.css`, `src/06-modals-and-panes.css`, `scripts/check.mjs`):
+  - Restored `padding-inline-start: 34px` / `padding-inline-end: 30px` on `.search-input-container input` so the magnifying-glass icon never overlaps `"Search settings..."` (or Global Search / Hotkeys / Plugin search inputs).
+  - Replaced zero-horizontal-padding `.setting-item { padding: 16px 0 }` with full `16px 20px` optical corner clearance and single-owner card framing for standalone plugin `.setting-item` cards and flat grouped rows inside Obsidian 1.16's `.setting-items` containers (plus flat `.style-settings-container`).
+  - Elevated inputs and dropdowns inside `.setting-item` cards onto `var(--yomi-page)` with crisp `var(--yomi-rule-strong)` borders and concentric `6px` radii, aligned Settings headings flush left, increased sidebar bottom breathing room, and refined OFF/ON `.checkbox-container` toggle knob contrast in Dark and Light modes.
 - Fixed gray text-selection highlight in Obsidian on macOS: Chromium/Electron does not resolve macOS `AppleHighlightColor` reliably inside `color-mix(in srgb, Highlight ...)`, so switched default `--text-selection` directly to Obsidian's native accent selection formula (`hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.28)` Light / `0.35` Dark), removed monochrome `accent-color` from `body`, and covered CodeMirror 6's `.cm-selectionLayer .cm-selectionBackground` selector with full specificity.
 
 ### Changed

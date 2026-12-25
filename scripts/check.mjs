@@ -256,6 +256,20 @@ if (!actualCss.includes('--yomi-obsidian-selection: hsla(var(--accent-h)') ||
   pass('text selection highlight invariants (Obsidian native accent HSL default + CM6 selectionLayer covered)');
 }
 
+// 12. Obsidian 1.16 Settings & search-input clearance invariants
+if (!actualCss.includes('.search-input-container input') || !actualCss.includes('padding-inline-start: 34px;')) {
+  fail('Settings/Search UI: .search-input-container input must reserve >= 34px leading padding so text never overlaps the search icon');
+}
+if (/\.setting-item\s*\{[^}]*padding:\s*16px\s+0\s*;/.test(actualCss)) {
+  fail('Settings UI: .setting-item must never zero horizontal padding on rounded setting cards');
+}
+if (!actualCss.includes('.setting-items > .setting-item')) {
+  fail('Settings UI: missing single-owner grouped reset for .setting-items > .setting-item');
+}
+if (!failures.some((f) => f.startsWith('Settings'))) {
+  pass('Obsidian 1.16 Settings card padding, grouped framing, and search icon clearance invariants');
+}
+
 if (failures.length) {
   console.error('\nChecks failed:\n  - ' + failures.join('\n  - '));
   process.exit(1);

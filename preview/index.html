@@ -38,12 +38,15 @@
   .task-list-item { list-style: none; margin-left: -1.4em; display: flex; align-items: center; gap: 9px; }
   .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); align-items: center; justify-content: center; z-index: 50; padding: 32px; }
   .modal-backdrop.open { display: flex; }
-  .modal.mod-settings { width: 780px; height: 480px; display: flex; }
-  .vertical-tab-header { width: 210px; flex-shrink: 0; }
+  .modal.mod-settings { width: 820px; height: 560px; display: flex; }
+  .vertical-tab-header { width: 224px; flex-shrink: 0; overflow-y: auto; }
   .vertical-tab-content-container { flex: 1; overflow-y: auto; }
-  .setting-item { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+  .search-input-container { position: relative; }
+  .search-input-container::before { content: '⌕'; position: absolute; left: 11px; top: 50%; transform: translateY(-50%); font-size: 16px; color: var(--text-faint); pointer-events: none; }
+  .search-input-container input { width: 100%; font-size: 13px; }
+  .setting-item { display: flex; justify-content: space-between; align-items: center; }
   .setting-item-info { flex: 1; }
-  .checkbox-container { width: 38px; height: 22px; border-radius: 999px; position: relative; display: inline-block; }
+  .checkbox-container { width: 38px; height: 22px; border-radius: 999px; position: relative; display: inline-block; flex-shrink: 0; }
   .checkbox-container::after { content: ''; position: absolute; width: 16px; height: 16px; border-radius: 50%; top: 3px; left: 3px; }
   .checkbox-container.is-enabled::after { left: 19px; }
   .prompt { width: 560px; overflow: hidden; }
@@ -183,40 +186,52 @@
   </div>
 </div>
 
-<!-- Settings Modal QA Preview -->
+<!-- Settings Modal QA Preview (Obsidian 1.16 standalone cards + grouped .setting-items + search box) -->
 <div class="modal-backdrop" id="modal-settings">
   <div class="modal mod-settings">
     <div class="vertical-tab-header">
-      <div class="vertical-tab-header-group-title">Options</div>
-      <div class="vertical-tab-nav-item">Editor</div>
-      <div class="vertical-tab-nav-item is-active">Appearance</div>
-      <div class="vertical-tab-nav-item">Hotkeys</div>
-      <div class="vertical-tab-header-group-title">Community</div>
+      <div class="search-input-container"><input type="search" placeholder="Search settings..."></div>
+      <div class="vertical-tab-header-group-title">Core Plugins</div>
+      <div class="vertical-tab-nav-item">Backlinks</div>
+      <div class="vertical-tab-nav-item">Command palette</div>
+      <div class="vertical-tab-nav-item">Daily notes</div>
+      <div class="vertical-tab-header-group-title">Community Plugins</div>
       <div class="vertical-tab-nav-item">Style Settings</div>
+      <div class="vertical-tab-nav-item is-active">TODO | Text-based GTD</div>
     </div>
     <div class="vertical-tab-content-container">
       <div class="vertical-tab-content">
-        <div class="setting-item setting-item-heading"><div class="setting-item-info"><div class="setting-item-name">Yomi Reading</div></div></div>
+        <h2>Obsidian TODO Settings</h2>
         <div class="setting-item">
           <div class="setting-item-info">
-            <div class="setting-item-name">Quiet Focus chrome</div>
-            <div class="setting-item-description">Gently dims sidebars, ribbon, and status bar until hovered.</div>
+            <div class="setting-item-name">Date tag format</div>
+            <div class="setting-item-description">The format in which the due date is included in the task description.</div>
+          </div>
+          <input type="text" value="#%date%">
+        </div>
+        <div class="setting-item">
+          <div class="setting-item-info">
+            <div class="setting-item-name">Open files in a new leaf</div>
+            <div class="setting-item-description">When opening the file containing a TODO, open it in a new leaf.</div>
           </div>
           <div class="checkbox-container is-enabled"></div>
         </div>
-        <div class="setting-item">
-          <div class="setting-item-info">
-            <div class="setting-item-name">Column width</div>
-            <div class="setting-item-description">Centered reading column width matching X Articles at 600px.</div>
+        <div class="setting-item setting-item-heading"><div class="setting-item-info"><div class="setting-item-name">Grouped Controls (Obsidian 1.16)</div></div></div>
+        <div class="setting-items">
+          <div class="setting-item">
+            <div class="setting-item-info">
+              <div class="setting-item-name">Quiet Focus chrome</div>
+              <div class="setting-item-description">Gently dims sidebars, ribbon, and status bar until hovered.</div>
+            </div>
+            <div class="checkbox-container"></div>
           </div>
-          <select class="dropdown"><option>X Article (600px)</option></select>
-        </div>
-        <div class="setting-item">
-          <div class="setting-item-info">
-            <div class="setting-item-name">Theme actions</div>
-            <div class="setting-item-description">Reset or apply reading defaults across the workspace.</div>
+          <div class="setting-item">
+            <div class="setting-item-info">
+              <div class="setting-item-name">Column width</div>
+              <div class="setting-item-description">Centered reading column width matching X Articles at 600px.</div>
+            </div>
+            <select class="dropdown"><option>X Article (600px)</option></select>
           </div>
-          <div style="display:flex;gap:8px"><button>Reset</button><button class="mod-cta">Apply</button></div>
         </div>
       </div>
     </div>
