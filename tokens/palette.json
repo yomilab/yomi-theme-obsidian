@@ -1,6 +1,6 @@
 {
   "name": "Yomi Reading",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "homepage": "https://theme.yomilab.app",
   "typography": {
     "sans": "'Yomi CJK Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', 'Inter', 'Segoe UI', Roboto, Arial, sans-serif",

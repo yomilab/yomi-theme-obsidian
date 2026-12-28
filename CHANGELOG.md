@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-28
+
+First public Obsidian Community Themes release of **Yomi Reading**.
+
+### Added
+
+- Added 16:9 Dark & Light showcase `screenshot.png` and automated tag-triggered GitHub Release workflow (`.github/workflows/release.yml`).
+- Added split-surface translucent frosted glass sidebar (`is-translucent` macOS vibrancy) paired with a pure opaque `#000000` / `#FFFFFF` reading sheet, compact single-line `~26px` sidebar tree rows, seamless tab merging, compact corner status chip, and `Sidebar surface` / `Sidebar item density` Style Settings controls.
+
 ### Fixed
 
 - Fixed dropdown chevron text overlap (`Base color scheme`, `Themes`, and all `<select class="dropdown">` controls) and audited all similar icon-bearing Obsidian 1.16 controls (`src/02-chrome.css`, `src/06-modals-and-panes.css`, `scripts/check.mjs`):

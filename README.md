@@ -2,26 +2,34 @@
 
 **A Minimal pure white-and-black reading theme for Obsidian** — built as a standalone sub-project of [Yomi Theme](https://theme.yomilab.app).
 
+![Yomi Reading in Dark and Light modes](./screenshot.png)
+
 Designed for long-form reading, essays, clipped articles, and book highlights without visual clutter:
 
-- **Minimal white and black monochrome:** Seamless `#FFFFFF` light canvas and pure `#000000` dark canvas (overriding macOS translucency) with no competing default chromatic accent; cursor text selection follows Obsidian's native accent color (with a neutral monochrome option).
-- **Minimal bilingual reading layout:** Centered `600px` editorial column (enforced in both Reading View and Live Preview even if Obsidian's Readable Line Length setting is off), native macOS font smoothing (`auto`) for full stroke presence on `#000000`, dedicated `unicode-range` Simplified Chinese font mapping (`PingFang SC` + native `Hiragino Sans GB W6` bold in Sans mode; `Songti SC` in Book Serif mode), `17px` / `1.75` (`~30px`, ~35 Hanzi or ~70 Latin chars per line) bilingual prose rhythm, Reading View `text-autospace` + strict kinsoku line breaking, whisper-dim dotted link underlines, crisp `1px` hairlines, and borderless `16px` rounded article imagery.
+- **Minimal white and black monochrome:** Pure `#FFFFFF` light reading canvas and pure `#000000` dark reading canvas with no competing default chromatic accent; cursor text selection follows Obsidian's native accent color (with a neutral monochrome option).
+- **Frosted sidebar + solid reading sheet:** Preserves native macOS frosted glass vibrancy on sidebars and compact single-line `~26px` file tree rows while keeping the main reading sheet 100% solid opaque (plus a `Solid monochrome` sidebar toggle in Style Settings).
+- **Minimal bilingual reading layout:** Centered `600px` editorial column (enforced in both Reading View and Live Preview even if Obsidian's Readable Line Length setting is off), native macOS font smoothing (`auto`) for crisp strokes on `#000000`, dedicated `unicode-range` Simplified Chinese font mapping (`PingFang SC` + native `Hiragino Sans GB W6` bold in Sans mode; `Songti SC` in Book Serif mode), `17px` / `1.75` bilingual prose rhythm, Reading View `text-autospace` + strict kinsoku line breaking, whisper-dim dotted link underlines, crisp `1px` hairlines, and borderless `16px` rounded article imagery.
 - **Five book-highlight colors:** Yellow, blue, pink, orange, and green aligned with Kindle, Apple Books, and [Yomi Highlights](https://highlights.yomilab.app) — with Soft Wash, Colored Underline, and Monochrome Gray options.
-- **Focused Style Settings:** 11 reading-focused controls across 3 clean sections (*Reading Layout*, *Typography*, *Reading Elements & Highlights*).
+- **Focused Style Settings:** 13 reading-focused controls across 3 clean sections (*Reading Layout*, *Typography*, *Reading Elements & Highlights*).
 
 ## Install
 
-### Live local sync (automatic)
+### Community Themes (Obsidian)
+
+1. Open **Settings → Appearance → Themes → Manage**.
+2. Search for **Yomi Reading** and click **Install and use**.
+3. *(Optional)* Install the **Style Settings** community plugin to customize width, line height, sidebar surface/density, fonts, link style, highlights, and selection color.
+
+### Beta / Manual Install (BRAT or Local Sync)
+
+- **BRAT:** Add `yomilab/yomi-theme-obsidian` in the BRAT plugin's *Add Beta Theme* dialog.
+- **Local development sync:**
 
 ```bash
 npm run sync:obsidian
 ```
 
-Runs `build` + `check`, copies `manifest.json` and `theme.css` into your active Obsidian vault's `.obsidian/themes/Yomi Reading/`, and activates **Yomi Reading** in `appearance.json` (preserving all other appearance settings). Obsidian hot-reloads the updated theme automatically. Pass `--vault <path>` or `OBSIDIAN_VAULT=<path>` to target a specific vault, or `--no-activate` to copy without switching themes.
-
-### Community Themes
-
-Once screenshots and vault QA are finalized, this repository can be submitted directly to Obsidian Community Themes (root `manifest.json` + compiled root `theme.css`).
+Runs `build` + `check`, copies `manifest.json` and `theme.css` into your active Obsidian vault's `.obsidian/themes/Yomi Reading/`, and activates **Yomi Reading** in `appearance.json` (preserving all other appearance settings). Pass `--vault <path>` or `OBSIDIAN_VAULT=<path>` to target a specific vault, or `--no-activate` to copy without switching themes.
 
 ## Highlights
 
