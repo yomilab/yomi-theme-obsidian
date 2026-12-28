@@ -376,7 +376,7 @@ export function compileTheme() {
   const { typography: t, geometry: g, modes } = palette;
   const header = `/* ${manifest.name} ${manifest.version} — generated from tokens/palette.json + src/*.css.
    Do not edit theme.css by hand; run \`npm run build\`.
-   https://theme.yomilab.app */`;
+   https://github.com/yomilab/yomi-theme-obsidian */`;
 
   const rootBlock = `:root {
   --yomi-font-sans: ${t.sans};

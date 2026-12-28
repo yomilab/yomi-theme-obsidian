@@ -6,7 +6,7 @@ tags:
   - reading
   - typography
   - book-notes
-source: https://theme.yomilab.app
+source: https://github.com/yomilab/yomi-theme-obsidian
 status: reading
 ---
 

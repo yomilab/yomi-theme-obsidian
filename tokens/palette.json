@@ -1,7 +1,7 @@
 {
   "name": "Yomi Reading",
   "version": "1.0.0",
-  "homepage": "https://theme.yomilab.app",
+  "homepage": "https://github.com/yomilab/yomi-theme-obsidian",
   "typography": {
     "sans": "'Yomi CJK Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', 'Inter', 'Segoe UI', Roboto, Arial, sans-serif",
     "serif": "'Yomi CJK Serif', 'Literata', 'Source Serif 4', 'Newsreader', 'Charter', Georgia, 'Songti SC', 'Noto Serif CJK SC', 'STSong', 'Hiragino Mincho ProN', 'Noto Serif CJK JP', serif",
