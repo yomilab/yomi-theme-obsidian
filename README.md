@@ -2,7 +2,9 @@
 
 **A Minimal pure white-and-black reading theme for Obsidian** — built as a standalone sub-project of [Yomi Theme](https://theme.yomilab.app).
 
-![Yomi Reading in Dark and Light modes](./screenshot.png)
+![Yomi Reading — Dark Mode](./screenshot.png)
+
+![Yomi Reading — Light Mode](./screenshots/light.png)
 
 Designed for long-form reading, essays, clipped articles, and book highlights without visual clutter:
 
