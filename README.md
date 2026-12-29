@@ -1,6 +1,6 @@
 # Yomi Reading
 
-A quiet, pure black-and-white Obsidian theme designed for focused long-form reading.
+A quiet, pure black-and-white Obsidian theme designed for focused long-form reading. Learn more on the [Yomi Reading website](https://theme.yomilab.app/obsidian/).
 
 ![Yomi Reading — Dark Mode](./screenshot.png)
 
